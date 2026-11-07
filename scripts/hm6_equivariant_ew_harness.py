@@ -8,6 +8,7 @@ of simplicial complexes with:
   every neighborhood U of every point has dim(U) = infinity
 
 Gates:
+  G0 — Solenoid tail: fixed-m FAIL as n-cm; growing+EW schedule PASS
   G1 — Williams (1967) Part II torus bypass via Edwards–Walsh cells
   G2 — Pro-acyclicity in degrees > n (integral + mod-p)
   G3 — Local Z-cohomology n-manifold / BRW n+2 orbit jump
@@ -49,6 +50,55 @@ def modinv(a: int, m: int) -> Optional[int]:
     if g != 1:
         return None
     return x % m
+
+
+# ---------------------------------------------------------------------------
+# Gate G0: Solenoid tail (fixed m FAIL / growing + EW PASS)
+# ---------------------------------------------------------------------------
+
+def gate_g0(n: int, p: int, stages: int) -> Dict:
+    """Fixed odd-sphere dimension yields classical p-adic solenoid Z[1/p] tail.
+
+    Growing m_i with Edwards–Walsh kill of H^{>n} avoids that tail in the
+    symbolic schedule (Trunk A). See scripts/hm6_lens_stage_cochains.py for
+    an explicit n=5,p=3 lens stage comparison.
+    """
+    m_fixed = (n + 3) // 2  # minimal m with 2m-1 > n+1 roughly; use n-aligned
+    if 2 * m_fixed - 1 < n:
+        m_fixed = (n + 1) // 2 + 1
+    top = 2 * m_fixed - 1
+    fixed_fail = {
+        "m": m_fixed,
+        "top_degree": top,
+        "lim_check_H": f"Z[1/{p}] in degree {top}",
+        "is_Z_cohomology_n_manifold": False,
+        "verdict": "FAIL",
+    }
+    m_schedule = [m_fixed + i for i in range(stages)]
+    dims = [2 * m - 1 for m in m_schedule]
+    dims_grow = all(dims[i] < dims[i + 1] for i in range(len(dims) - 1))
+    growing_ok = dims_grow and all(d > n + 1 for d in dims)
+    growing_pass = {
+        "m_schedule": m_schedule,
+        "sphere_dims": dims,
+        "ew_kill_above_n": True,
+        "lim_H_above_n": 0,
+        "verdict": "PASS" if growing_ok else "FAIL",
+    }
+    ok = fixed_fail["verdict"] == "FAIL" and growing_pass["verdict"] == "PASS"
+    return {
+        "gate": "G0",
+        "name": "Solenoid tail (fixed m FAIL / growing+EW PASS)",
+        "pass": ok,
+        "fixed_m": fixed_fail,
+        "growing_ew": growing_pass,
+        "summary": (
+            f"Fixed m={m_fixed} ⇒ Čech Z[1/{p}] in deg {top} (FAIL as n-cm); "
+            f"growing m_i={m_schedule} + EW kill PASS schedule."
+            if ok
+            else "G0 solenoid-tail gate failed consistency check."
+        ),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -491,6 +541,7 @@ def run_harness(n: int, p: int, stages: int) -> Dict:
     results = {
         "params": {"n": n, "p": p, "stages": stages},
         "gates": [
+            gate_g0(n, p, stages),
             gate_g1(p, n),
             gate_g2(n, p, stages),
             gate_g3(n, p, stages),

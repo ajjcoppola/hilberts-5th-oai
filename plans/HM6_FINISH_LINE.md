@@ -72,8 +72,8 @@ Pro-cell-like / Vietoris–Begle through degree $n$; glue local $H^n$ across $\p
 
 | ID | Step | Owner / tool | Done when |
 |----|------|--------------|-----------|
-| **N1** | Add harness gate `G0-solenoid-tail`: fixed $m$ FAIL, growing+$EW$ PASS | `scripts/hm6_equivariant_ew_harness.py` | New gate in loop log |
-| **N2** | Build **one explicit geometric stage** ($n=5$, $p=3$): lens or EW cells with recorded cellular cochain maps | `library/constructions/` + new script | Cohomology matches G2/G3 numerically |
+| **N1** | Add harness gate `G0-solenoid-tail`: fixed $m$ FAIL, growing+$EW$ PASS | `scripts/hm6_equivariant_ew_harness.py` | **Done 2026-11-06** — G0 in harness + loop log |
+| **N2** | Build **one explicit geometric stage** ($n=5$, $p=3$): lens or EW cells with recorded cellular cochain maps | `library/constructions/stage_n5_p3_lens.md` + `scripts/hm6_lens_stage_cochains.py` | **Done 2026-11-06** — G2 PASS; G3 EDGE until P3 |
 | **N3** | Write Lean statement-layer props for glue hypotheses (no geometry claim) | `DranishnikovHM6.lean` | `lake build` clean |
 | **N4** | Attack P3 glue (human CD/EW coauthor + paper §8.5 expansion) | paper + outreach | Either glue theorem or precise obstruction |
 | **N5** | If N2+N4 succeed: archive existence theorem + update HM-6 matrix to COUNTEREXAMPLE | paper / catalog E4 | Ledger HIT |

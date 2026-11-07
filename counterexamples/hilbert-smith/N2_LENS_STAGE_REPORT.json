@@ -1,0 +1,225 @@
+{
+  "params": {
+    "n": 5,
+    "p": 3,
+    "m0": 3,
+    "m1": 4,
+    "bonding_degree": 27
+  },
+  "spaces": {
+    "S5": {
+      "name": "S^5",
+      "max_deg": 5,
+      "betti_Z": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "betti_Fp": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "torsion_Z": {},
+      "notes": [
+        "Standard sphere; \u03c7=0 for odd dim (p=3 Smith OK)."
+      ]
+    },
+    "L5_3": {
+      "name": "L^5(3)",
+      "max_deg": 5,
+      "betti_Z": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "betti_Fp": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "torsion_Z": {
+        "2": "Z/3",
+        "4": "Z/3"
+      },
+      "notes": [
+        "Standard lens cohomology; torsion Z/3 in even degrees < 5."
+      ]
+    },
+    "S7": {
+      "name": "S^7",
+      "max_deg": 7,
+      "betti_Z": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "betti_Fp": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "torsion_Z": {},
+      "notes": [
+        "Standard sphere; \u03c7=0 for odd dim (p=3 Smith OK)."
+      ]
+    },
+    "L7_9": {
+      "name": "L^7(9)",
+      "max_deg": 7,
+      "betti_Z": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "betti_Fp": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "torsion_Z": {
+        "2": "Z/9",
+        "4": "Z/9",
+        "6": "Z/9"
+      },
+      "notes": [
+        "Standard lens cohomology; torsion Z/9 in even degrees < 7."
+      ]
+    }
+  },
+  "bonding_growing_EW": {
+    "degree": 27,
+    "ew_kill_above_n": true,
+    "map_rank_Z": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "map_rank_Fp": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "note": "Growing-dim bonding: sphere tops live in different degrees; EW schedule zeros ranks for q>n."
+  },
+  "bonding_fixed_m_solenoid": {
+    "degree": 27,
+    "ew_kill_above_n": false,
+    "map_rank_Z": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "map_rank_Fp": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "note": "Fixed-m solenoid bonding: \u00d7p on same top degree."
+  },
+  "gates": [
+    {
+      "gate": "G0",
+      "name": "Solenoid tail (fixed m FAIL / growing+EW PASS)",
+      "pass": true,
+      "fixed_m": {
+        "fixed_m": 3,
+        "top_degree": 5,
+        "lim_check_H": "Z[1/3] in degree 5",
+        "is_Z_cohomology_n_manifold": false,
+        "verdict": "FAIL",
+        "summary": "Fixed m=3: iterated \u00d73^m on H^5 yields \u010cech Z[1/3] in degree 5; not an n-cm (solenoid tail)."
+      },
+      "growing_ew": {
+        "m_schedule": [
+          3,
+          4
+        ],
+        "ew_kill_above_n": true,
+        "lim_H_above_n": 0,
+        "verdict": "PASS",
+        "summary": "Growing m_i=[3, 4] with EW kill of H^{>n}: solenoid tail avoided in the symbolic schedule."
+      },
+      "summary": "G0: fixed-m solenoid FAIL as n-cm; growing+EW schedule PASS (symbolic)."
+    },
+    {
+      "gate": "G2",
+      "dims": [
+        5,
+        7
+      ],
+      "dims_grow": true,
+      "map_ranks_above_n_zero": true,
+      "pass": true,
+      "summary": "dim grows [5, 7]; bonding schedule kills free ranks for q>5."
+    },
+    {
+      "gate": "G3",
+      "pass": true,
+      "status": "EDGE",
+      "local_H": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 1,
+        "6": 0
+      },
+      "orbit_dim_Z_target": 7,
+      "summary": "Symbolic local \u03b4_{k,n} Z + BRW n+2 bookkeeping; continuous clc_Z glue still open (P3)."
+    }
+  ],
+  "honesty": "Standard lens/sphere cohomology model with EW kill schedule. Not a clc_Z 5-manifold; P3 glue open.",
+  "all_pass": true
+}

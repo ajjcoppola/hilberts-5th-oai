@@ -32,3 +32,5 @@ Fixed $m_i\equiv m$: classical $p$-adic solenoid, $\check{H}^{2m-1}\cong\mathbb{
 ## Next concrete experiment
 
 $n=5$, $p=3$, stages $i=0,1$: write cellular cochains for $S^5\to L^5(3)$ vs $S^7\to L^7(9)$ bonding and check ranks through degree $6$.
+
+**Done (2026-11-06):** [`stage_n5_p3_lens.md`](stage_n5_p3_lens.md) + [`../../scripts/hm6_lens_stage_cochains.py`](../../scripts/hm6_lens_stage_cochains.py). G0 fixed-\(m\) FAIL / growing+EW PASS is also in the main harness.

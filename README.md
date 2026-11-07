@@ -48,6 +48,8 @@ Both 2026 arguments sit in the same family — **integrality versus $p$-divisibi
 | Blog lab notes (internal, longer) | [`docs/BLOG_HILBERT_SMITH_LAB_NOTES.md`](docs/BLOG_HILBERT_SMITH_LAB_NOTES.md) |
 | Ajjax–Alan voice samples | [`docs/AJJAX_VOICE_SAMPLES.md`](docs/AJJAX_VOICE_SAMPLES.md) |
 | Coppola voice pack (Gemini Notebook and other arenas) | [`docs/voice-pack/`](docs/voice-pack/) |
+| Geometric essence (light-open / SS condensation) | [`docs/SHERLOCK_GEOMETRIC_ESSENCE_2026-11-06.md`](docs/SHERLOCK_GEOMETRIC_ESSENCE_2026-11-06.md) |
+| N2 lens stage \(n=5\), \(p=3\) | [`library/constructions/stage_n5_p3_lens.md`](library/constructions/stage_n5_p3_lens.md) |
 
 ### Checkpoints (git tags)
 

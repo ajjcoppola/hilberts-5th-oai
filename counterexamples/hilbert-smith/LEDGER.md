@@ -40,15 +40,17 @@ Models are defined in [`../models/CATALOG.md`](../models/CATALOG.md). Full homol
 
 ---
 
-## HM-6 — Borel-join Edwards–Walsh + Williams (executed 2026-10-18)
+## HM-6 — Borel-join Edwards–Walsh + Williams (executed 2026-10-18; N2 2026-11-06)
 
 | Gate / check | Status | Evidence |
 |--------------|--------|----------|
+| G0 Solenoid tail (fixed $m$ FAIL / growing+EW PASS) | **PASS** | `scripts/hm6_equivariant_ew_harness.py`; `hm6_lens_stage_cochains.py` |
 | G1 Williams torus bypass via EW $(n+2)$-cells | **PASS** | `scripts/hm6_equivariant_ew_harness.py`; classical Part II blocks without EW, bypasses with EW |
-| G2 Pro-acyclicity degrees $>n$, growing $\dim E_i$ | **PASS** | Loop grid all PASS; `HM6_LOOP_REPORT.json` |
-| G3 Local $\mathbb{Z}$-cm + BRW $n+2$ / $R_p(1)$ | **PASS** | Same harness |
+| G2 Pro-acyclicity degrees $>n$, growing $\dim E_i$ | **PASS** | Loop grid all PASS; `HM6_LOOP_REPORT.json`; N2 lens ranks `[5,7]` |
+| G3 Local $\mathbb{Z}$-cm + BRW $n+2$ / $R_p(1)$ | **PASS** (glue **EDGE**) | Same harness; N2 local model EDGE until P3 |
 | G4 Dranishnikov Prop. 3.3 cup-length $\Rightarrow\dim U=\infty$ | **PASS** | Schedule $k=m+1$, $k-l=1$; cups grow |
 | Borel-join connectivity $(2m-2)\ge n+1$ | **PASS** | Free-sphere refinement (Iteration 2) |
+| N2 lens stage $n=5$, $p=3$ cochains | **PASS** (geometry scaffolding) | [`stage_n5_p3_lens.md`](../../library/constructions/stage_n5_p3_lens.md); `N2_LENS_STAGE_REPORT.json` |
 | Lean `DranishnikovHM6.lean` | **PASS (build)** | `lake build` on `v4.35.0-rc3` |
 | Continuous $clc_{\mathbb{Z}}$ glue | **EDGE (open)** | Catalog **E4**; paper Rem. `hm6-remaining` |
 

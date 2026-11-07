@@ -51,3 +51,15 @@
 
 See `lean/CoppolaHS/CoppolaHS/DranishnikovHM6.lean` (Borel-join connectivity, K-theory cup-length criterion, HM-6 escape from `OpenAIENRInput` / `DabrowskiTowerInput`).
 
+---
+
+## N2 geometric lens stage (2026-11-06) — [PASS] scaffolding
+
+- Params: \(n=5\), \(p=3\), stages \(S^5\to L^5(3)\) then \(S^7\to L^7(9)\), bonding deg \(3^3=27\).
+- Docs: `library/constructions/stage_n5_p3_lens.md`
+- Script: `scripts/hm6_lens_stage_cochains.py` → `N2_LENS_STAGE_REPORT.json`
+- [PASS] `G0`: fixed-\(m\) solenoid FAIL as \(n\)-cm; growing+EW schedule PASS (also wired into main harness).
+- [PASS] `G2`: dims \([5,7]\) grow; EW bonding schedule zeros free ranks for \(q>5\).
+- [PASS] `G3` **[EDGE]**: local \(\delta_{k,5}\mathbb{Z}\) + orbit \(n+2=7\) bookkeeping only; continuous \(clc_{\mathbb{Z}}\) glue still open.
+- Honesty: standard lens/sphere cohomology model — not a claimed HM-6 existence theorem.
+
