@@ -47,6 +47,7 @@ Both 2026 arguments sit in the same family — **integrality versus $p$-divisibi
 | Blog figures (p-adic solenoid) | [`docs/figures/`](docs/figures/) |
 | Blog lab notes (internal, longer) | [`docs/BLOG_HILBERT_SMITH_LAB_NOTES.md`](docs/BLOG_HILBERT_SMITH_LAB_NOTES.md) |
 | Ajjax–Alan voice samples | [`docs/AJJAX_VOICE_SAMPLES.md`](docs/AJJAX_VOICE_SAMPLES.md) |
+| Coppola voice pack (Gemini Notebook and other arenas) | [`docs/voice-pack/`](docs/voice-pack/) |
 
 ### Checkpoints (git tags)
 
