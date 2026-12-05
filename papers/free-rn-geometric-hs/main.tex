@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\CP}{\mathbb{CP}}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Sign}{Sign}
+\DeclareMathOperator{\Homeo}{Homeo}
+
+\title{Free $p$-Adic Actions on High-Dimensional Euclidean Space:\\
+Covering Towers, Sphere Homotopy, and a Two-Spectral-Sequence Architecture}
+\author{Alan J.\ Coppola\thanks{%
+Email: \texttt{ajjc@optngn.com}.
+Draft manuscript for review and collaboration; repository at \url{https://github.com/ajjcoppola/hilberts-5th-oai}.}}
+\date{December 5, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Restricting the Hilbert--Smith problem to continuous \emph{free} actions of the $p$-adic integers $\Zp$ on Euclidean space $\R^N$ in dimensions $N \ge 6$ removes fixed-point singularities and four-dimensional transversality pathologies simultaneously, exposing the geometry hidden inside the autumn 2026 signature manuscripts of OpenAI and A.~Dabrowski. Drawing on three SUNY Binghamton threads from Louis F.~McAuley's school---inverse-system transfer and spectral sequences (Coppola, 1980), light-open Cantor mappings and covering-index criteria (J.~J.\ Walsh, 1973--1981), and quadratic forms reconstructed from orbit bundles (R.~A.\ Fintushel, 1975--1978)---together with high-dimensional Euclidean topology (Siebenmann, 1968; Edwards--Kirby, 1971; Kirby--Siebenmann, 1977), we prove five unconditional geometric and spectral theorems. First (Theorem~\ref{thm:borel-cylinder}), on $S^N = \R^N \cup \{\infty\}$ the Borel spectral sequence forbids finite $C_{p^k}$-actions with a single fixed point by periodicity, whereas $\Zp$ terminates at degree $N+2$; comparison with $S^3 \times \R^{N-3}$ isolates vanishing of higher homotopy groups $\pi_*(\R^N) = 0$ as essential. Second (Theorem~\ref{thm:walsh-1lc}), unlike Walsh's light-open Cantor decompositions $M^N \to \R^N$ whose target is locally contractible, any free $\Zp$-orbit space $Y^\circ = \R^N/\Zp$ fails semilocal simple connectivity ($1$-LC) at every point. Third (Theorem~\ref{thm:cohomotopy-ahss}), every framed smooth submanifold of $\R^N$ (every sphere-homotopy class in $\pi_N(S^{N-q})$) descends through Haar averaging to the orbit space; in the Atiyah--Hirzebruch spectral sequence, positive-stem torsion classes are absorbed when crossing C.~T.\ Yang's $p$-torsion wall, whereas Serre's finiteness of higher homotopy groups of odd spheres is the exact mechanism allowing rational classes to cross orbit nerves of unbounded dimension. Fourth (Theorem~\ref{thm:edwards-kirby}), Kirby--Siebenmann topological transversality applied \emph{before} equivariant assembly fails because cobordisms span full orbits and smear lens coordinates, whereas keeping $[-\epsilon,\epsilon]^N \times \CP^4$ intact lets Edwards--Kirby local contractibility of $\Homeo(\R^N)$ turn deep $p^\ell H$ holonomy into canonical ambient topological isotopies. Fifth (Theorem~\ref{thm:cech-ss}), over the Fourier--Haar lens space $L^{2M-1}(p^k)$, permutation-module nilpotence $(p^k - \tau_k)^s = 0$ is the standard abutment filtration identity of a convergent \v{C}ech--Mayer--Vietoris spectral sequence whose $E_1$-page vanishes under $p^k\,\mathrm{id} - \tau_k$. Paired with macroscopic cube excision and our Karoubi-free $4 \times 2$ free-module Lagrangian of signature $+2$, this yields the contradiction $p^k \mid 2$ ($k=1$ for odd $p$, $k=2$ for $p=2$) relative only to controlled chain-tail extraction.
+\end{abstract}
+
+\section{Introduction: Binghamton geometry on $\R^N$ ($N \ge 6$)}
+
+When a locally compact group fails to be a Lie group yet acts faithfully on a manifold, classical structure theory embeds a copy of the $p$-adic integers $\Zp = \varprojlim_k \Z/p^k\Z$ into the homeomorphism group. Two recent manuscripts---OpenAI~\cite{openai2026} and A.~Dabrowski~\cite{dabrowski2026}---propose to exclude faithful $\Zp$-actions in every finite dimension through quadratic signatures. To a geometric topologist, however, both papers read almost entirely as categorical algebra: derived-category sheaf Witt groups in the first, and Karoubi-completed asymptotic sequence categories with negative algebraic $K$-theory in the second.
+
+To see the underlying geometry clearly, strip away two non-essential complications at once: assume the action of $\Zp$ is \emph{free}, and take the manifold to be Euclidean space $\R^N$ of dimension $N \ge 6$. Nothing essential to high-dimensional Hilbert--Smith is lost, while three geometric tools immediately come into focus:
+\begin{enumerate}
+\item \emph{Global principal covering towers and McAuley-school orbit theory.} Because $\Fix(p^\ell \Zp) = \varnothing$ everywhere on $\R^N$, every intermediate map
+\[
+r_k : Z_k = \R^N / (p^k \Zp) \longrightarrow Y^\circ = \R^N / \Zp \qquad (k \ge 1)
+\]
+is a global unbranched principal $C_{p^k}$-covering. This places the problem squarely at the intersection of three dissertations written under Louis F.~McAuley at SUNY Binghamton in the 1970s: John J.~Walsh's theory of light-open Cantor mappings and covering-space criteria on manifolds~\cite{walsh1975,walsh1976,walsh1981}, Ronald A.~Fintushel's reconstruction of manifold quadratic forms from orbit bundles and Gysin Euler classes~\cite{fintushel1977,fintushel1978}, and my 1980 thesis~\cite{coppola1980} organizing $p$-adic actions through inverse-system transfers and spectral sequences.
+\item \emph{Characterization of $\R^N$ ($N \ge 6$) by sphere homotopy and engulfing.} By L.~C.\ Siebenmann's 1968 theorem~\cite{siebenmann1968} (building on J.~Stallings~\cite{stallings1962}), a metrizable open $N$-manifold ($N \ge 5$) is homeomorphic to $\R^N$ if and only if all of its homotopy groups $\pi_j$ vanish and it is $1$-locally connected ($1$-LC) at infinity. Skipping dimension four and working in $N \ge 6$ (with auxiliary manifolds such as $\CP^4$ of dimension eight) also unlocks R.~D.\ Edwards and R.~C.\ Kirby's canonical small ambient isotopies~\cite{edwardskirby1971} and Kirby--Siebenmann topological transversality~\cite{kirbysiebenmann1977}.
+\item \emph{Non-shrinking Fourier--Haar lens modes.} In our companion note~\cite{coppola2026note}, integrating smooth Euclidean bumps against a character $\chi_k : H \twoheadrightarrow C_{p^k} \subset S^1$ embedded a fixed-point-free chart ball into $B^N \times S^{2M-1}$ covering a single lens space $L^{2M-1}(p^k)$. On $\R^N$ with a free action, there are no fixed points at any depth, so the Fourier--Haar domain $Z^+ = F_0^{-1}(\overline{B(0,1)})$ never shrinks as $k$ or $\ell$ grows.
+\end{enumerate}
+
+Sections~\ref{sec:tower}--\ref{sec:cech} establish five unconditional theorems tracing what works, what breaks, and how two geometric spectral sequences organize the contradiction on $\R^N$ ($N \ge 6$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../docs/figures/free_rn_spectral/fig1_free_rn_tower_and_walsh.png}
+\caption{Left: Borel single-fixed-point escape at $\infty \in S^N$, the global principal $C_{p^k}$-tower on $\R^N$, and the $S^3 \times \R^3$ sanity gate showing why $\pi_*(\R^N)=0$ is essential. Right: Theorem~\ref{thm:walsh-1lc} contrasting Walsh's Cantor decompositions onto $\R^N$ with the nowhere-$1$-LC property of $\R^N/\Zp$.}
+\label{fig:tower-walsh}
+\end{figure}
+
+\section{The Borel single-point escape and the cylinder homotopy gate}
+\label{sec:tower}
+
+Extend a continuous free action of $G = \Zp$ on $\R^N$ ($N \ge 6$) to the one-point compactification $S^N = \R^N \cup \{\infty\}$ by fixing $\infty$. It is instructive to ask first why P.~A.\ Smith's classical Borel spectral sequence already rules out every finite quotient $C_{p^k}$ here, yet stops just short of ruling out $\Zp$, and which open $N$-manifolds \emph{do} admit free $C_{p^k}$-actions.
+
+\begin{theorem}[Borel single-point escape vs.\ the sphere-cylinder gate]
+\label{thm:borel-cylinder}
+Let $N \ge 6$ and let $p$ be a prime.
+\begin{enumerate}
+\item No nontrivial finite $p$-group $C_{p^k}$ can act continuously and freely on $\R^N$: on $(S^N, \{\infty\})$, the relative Borel spectral sequence $E_2^{r,s} = H^r(C_{p^k}; H^s(S^N,\{\infty\};\Fp))$ consists of a single periodic row $E_2^{r,N} \cong \Fp$ for all $r \ge 0$, which survives to $E_\infty$ and contradicts $\dim(\R^N/C_{p^k}) = N < \infty$. For $\Zp$, continuous group cohomology satisfies $H^r_{\mathrm{cont}}(\Zp;\Fp) = 0$ for $r \ge 2$ and $H^2_{\mathrm{cont}}(\Zp;\Z) \cong \Z[1/p]/\Z$, $H^{\ge 3}_{\mathrm{cont}}(\Zp;\Z) = 0$, so the inverse-system spectral sequence terminates at degree $N+2$ with C.~T.\ Yang's Pr\"ufer class $\check{H}^{N+2}_c(\R^N/\Zp;\Z) \cong \Z[1/p]/\Z$.
+\item By contrast, for $N \ge 6$ the smooth open $N$-manifold $M_{\mathrm{cyl}} = S^3 \times \R^{N-3}$ is orientable, $1$-LC at infinity, and admits free smooth actions of $C_{p^k}$ for every $k \ge 1$ (with quotient $L^3(p^k) \times \R^{N-3}$). By Siebenmann's characterization of $\R^N$~\cite[Theorem~1.1]{siebenmann1968}, $M_{\mathrm{cyl}}$ fails to be homeomorphic to $\R^N$ solely because $\pi_3(M_{\mathrm{cyl}}) \cong \Z \neq 0$; on $\R^N$, passing to an open subgroup $H = p^j\Zp$ contracts macroscopic orbits inside a Euclidean ball where all homotopy groups $\pi_j$ vanish.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), the relative cochain complex of $(S^N, \{\infty\})$ (or compactly supported cochains on $\R^N$) is $C_{p^k}$-free and concentrated cohomologically in degree $N$ with $H^N(S^N,\{\infty\};\Fp) \cong \Fp$, on which $C_{p^k}$ acts trivially because every element of $C_p$ for odd $p$ (and every square, or mod-$2$ orientation, for $p=2$) acts by $+1$ on $\Fp$. Hence $E_2^{r,s} = 0$ for $s \neq N$, all differentials $d_m$ ($m \ge 2$) vanish for bidegree reasons, and $H^{N+r}_c(\R^N/C_{p^k};\Fp) \cong H^r(C_{p^k};\Fp) \cong \Fp$ for every $r \ge 0$, impossible on the $N$-manifold $\R^N/C_{p^k}$. For $\Zp = \varprojlim_k C_{p^k}$, taking the direct limit of finite-stage Cartan--Leray spectral sequences replaces $H^*(C_{p^k};-)$ by $\varinjlim_k H^*(C_{p^k};-) = H^*_{\mathrm{cont}}(\Zp;-)$~\cite{coppola1980,yang1960}. Since $\varinjlim_k H^2(C_{p^k};\Z) = \varinjlim_k \Z/p^k\Z = \Z[1/p]/\Z$ and $\varinjlim_k H^r(C_{p^k};\Fp) = 0$ for $r \ge 2$ (the inflation maps $H^2(C_{p^k};\Fp) \to H^2(C_{p^{k+1}};\Fp)$ vanish), the single row $s = N$ terminates at $N + 2$.
+
+In~(2), $N - 3 \ge 3 \ge 2$ implies that the end of $S^3 \times \R^{N-3}$ has fundamental group $\pi_1(S^3 \times S^{N-4}) = 0$, so $M_{\mathrm{cyl}}$ is $1$-LC at infinity; standard rotation on $S^3 \subset \C^2$ gives free smooth $C_{p^k}$-actions. Siebenmann's theorem~\cite{siebenmann1968} states that a metrizable open $N$-manifold ($N \ge 5$) is homeomorphic to $\R^N$ if and only if it is contractible and $1$-LC at infinity, isolating $\pi_3(S^3 \times \R^{N-3}) = \Z \neq 0$ as the sole difference.
+\end{proof}
+
+\section{Walsh's Cantor decompositions versus nowhere-$1$-LC orbit spaces}
+\label{sec:walsh}
+
+In~\cite[Corollary~5.15.1]{walsh1976} (building on D.~C.\ Wilson), John Walsh proved that every PL $N$-manifold ($N \ge 3$) admits continuous light-open mappings onto $N$-manifolds with Cantor-set point preimages of arbitrarily small diameter. Any geometric attack on Hilbert--Smith must therefore pinpoint what separates a free $\Zp$-orbit map $q : \R^N \to Y^\circ$ from Walsh's Cantor decompositions. Walsh's own covering-space criterion~\cite[Proposition~4.1]{walsh1976} inspires a crisp, unconditional distinction.
+
+\begin{theorem}[Nowhere semilocal simple connectivity of $\R^N/\Zp$]
+\label{thm:walsh-1lc}
+Let $\Zp$ act continuously and freely on $\R^N$ ($N \ge 1$). Unlike Walsh's light-open Cantor decompositions $f : M^N \to \R^N$ (whose target $\R^N$ is locally contractible everywhere), the orbit space $Y^\circ = \R^N/\Zp$ is \emph{nowhere} semilocally simply connected: for every $y_0 \in Y^\circ$ and every open neighborhood $V \ni y_0$, every smaller open neighborhood $U \subset V$ of $y_0$ contains a continuous loop in $U$ that is non-contractible in $V$.
+\end{theorem}
+
+\begin{proof}
+Suppose to the contrary that $Y^\circ$ is semilocally simply connected at some point $y_0 \in Y^\circ$. Since $\R^N$ is locally path-connected and $q : \R^N \to Y^\circ$ is an open quotient map, $Y^\circ$ is locally path-connected. Choose path-connected open neighborhoods $y_0 \in U \subset V \subset Y^\circ$ such that the inclusion-induced homomorphism $\pi_1(U, y_0) \to \pi_1(V, y_0)$ is trivial.
+
+Because $\Zp$ acts freely on $\R^N$, for every integer $k \ge 1$ the finite quotient $C_{p^k} = \Zp / p^k\Zp$ acts freely on the Hausdorff space $Z_k = \R^N / (p^k\Zp)$, so $r_k : Z_k \to Y^\circ$ is a genuine unbranched $p^k$-sheeted regular covering map. Over $V$, any covering map pulls back along the $\pi_1$-trivial inclusion $U \hookrightarrow V$ to a trivial covering over $U$. Choosing compatible basepoints $z_k \in Z_k$ along a fixed point $x_0 \in q^{-1}(y_0)$ gives compatible $C_{p^k}$-equivariant homeomorphisms
+\[
+r_k^{-1}(U) \cong U \times C_{p^k} \qquad (k \ge 1).
+\]
+Passing to the inverse limit over $k$ yields a $\Zp$-equivariant homeomorphism
+\[
+q^{-1}(U) \cong \varprojlim_k (U \times C_{p^k}) \cong U \times \Zp.
+\]
+Thus $U \times \{0\}$ embeds as a closed subspace of the open $N$-manifold $q^{-1}(U) \subset \R^N$. Monotonicity of integral cohomological dimension on closed subspaces of metrizable spaces~\cite{walsh1981} gives
+\[
+\dim_\Z(U) = \dim_\Z(U \times \{0\}) \le \dim_\Z\bigl(q^{-1}(U)\bigr) = N.
+\]
+On the other hand, $q^{-1}(U)$ is a nonempty $\Zp$-invariant open $N$-manifold with orbit space $U = q^{-1}(U)/\Zp$, so Yang's theorem~\cite{yang1960} gives $\dim_\Z(U) = N + 2$, a contradiction.
+\end{proof}
+
+\begin{remark}[Why pure Siebenmann engulfing stalls at invariant boundaries]
+One might try to combine Theorem~\ref{thm:walsh-1lc} with Siebenmann's two-set engulfing~\cite[Proposition~2.1]{siebenmann1968} directly upstairs in $\R^N$ ($N \ge 6$) on an $H$-invariant open box $U_{\mathrm{box}} = F_0^{-1}((-\epsilon,\epsilon)^N)$. Because $F_0$ is merely $C^0$, $\partial U_{\mathrm{box}}$ can create infinitely generated local homology inside $U_{\mathrm{box}}$, obstructing Wall finiteness in $\widetilde{K}_0(\Z[C_{p^k}])$. Replacing $U_{\mathrm{box}}$ by the smooth Euclidean cube $[-\epsilon,\epsilon]^N$ cures wildness of the boundary at the price that $H$ shifts $\partial[-\epsilon,\epsilon]^N$ inside a $2D$-collar---precisely the collar excision mechanism of Section~\ref{sec:cech}.
+\end{remark}
+
+\section{Higher homotopy groups of spheres and the cohomotopy AHSS}
+\label{sec:spheres}
+
+Via the Pontryagin--Thom construction, homotopy groups of spheres $\pi_N(S^{N-q})$ ($0 \le q \le N-2$) correspond geometrically to framed smooth $q$-dimensional submanifolds $(K^q, \nu_{\mathrm{fr}}) \subset \R^N$. How do those higher homotopy groups interact with a free $\Zp$-action on $\R^N$?
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../docs/figures/free_rn_spectral/fig2_ahss_spheres_vs_cut_first_trap.png}
+\caption{Left (Theorem~\ref{thm:cohomotopy-ahss}): framed submanifolds $K^q \subset \R^N$ and the cohomotopy Atiyah--Hirzebruch spectral sequence. Right (Theorem~\ref{thm:edwards-kirby}): the cut-first topological transversality trap vs.\ ambient-first Edwards--Kirby isotopies.}
+\label{fig:ahss-ek}
+\end{figure}
+
+\begin{theorem}[Haar cohomotopy surjectivity, torsion absorption, and Serre's nerve engine]
+\label{thm:cohomotopy-ahss}
+Let $\Zp$ act continuously and freely on $\R^N$ ($N \ge 6$).
+\begin{enumerate}
+\item \emph{(Framed-submanifold descent.)} For every $0 \le q \le N-2$ and every sphere-homotopy class $\theta \in \pi_N(S^{N-q})$ (represented by a framed smooth $q$-manifold $K^q \subset B(0,1/2) \subset \R^N$), there exist an open subgroup $H = p^j\Zp$ and a continuous map $a_\theta : Y = S^N/H \to S^{N-q}$ such that $[a_\theta \circ q] = \theta \in \pi_N(S^{N-q})$. Thus $q^* : [Y, S^{N-q}] \to \pi_N(S^{N-q})$ is surjective in every stem.
+\item \emph{(Torsion stem absorption.)} Suppose $q \ge 1$ and $N - q \ge 3$ is odd, so $\pi_N(S^{N-q})$ is a finite torsion group by Serre's theorem~\cite{serre1951} (for instance $q=1$ Hopf $\eta$ of order $2$, $q=3$ quaternionic $\nu$ of order $24$ for $N \ge 8$, or $q = 2p-3$ Serre's $\alpha_1$ of order $p$). In the cohomotopy Atiyah--Hirzebruch spectral sequence $E_2^{r,-t}(P_m) = H^r(P_m; \pi_{N-q+t}(S^{N-q}))$ on finite open-cover nerves $P_m$ of $F = Y \setminus V$, killing the $p$-primary Yang obstruction on $F$ by post-composing with a degree-$s$ map $D_s : S^{N-q} \to S^{N-q}$ ($p^k \mid s$) multiplies $\theta$ by $s$ (or a higher power in unstable filtration), annihilating the $p$-primary component of $\theta$ once $p^k$ exceeds the $p$-exponent of $\pi_N(S^{N-q})$.
+\item \emph{(Why Serre finiteness is indispensable.)} Because covering dimension $\dim(Y)$ may be either $N+2$ or $\infty$ by Alexandroff's theorem, a finite nerve $P_m = |N\mathcal{V}_m|$ through which a rationally trivial map $F \to S^d$ factors can have arbitrarily large finite dimension $\dim P_m \gg d$. When $d \ge 3$ is odd, Serre's finiteness of \emph{all} higher homotopy groups $\pi_j(S^d)$ ($j > d$) turns the degree-map telescope $\operatorname{Tel}(S^d \xrightarrow{D_2} S^d \xrightarrow{D_3} \cdots)$ into an Eilenberg--MacLane space $K(\Q, d)$, killing obstructions in every nerve dimension up to $\dim P_m$ simultaneously (whereas even spheres $S^{2m}$ fail at the infinite Hopf stem $\pi_{4m-1}(S^{2m}) \cong \Z \oplus \text{finite}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), realize $\theta$ by its Pontryagin--Thom collapse $P_\theta : S^N \to S^{N-q} \subset \R^{N-q+1}$, constant outside $B(0,1)$. Uniform continuity on compact $S^N$ gives an open subgroup $H = p^j\Zp$ with $\sup_{h\in H, x\in S^N}\|P_\theta(hx) - P_\theta(x)\| < 1/2$. The Haar integral $A_\theta(x) = \int_H P_\theta(hx)\,d\mu_H(h)$ is continuous, $H$-invariant, and satisfies $\|A_\theta(x) - P_\theta(x)\| < 1/2$, so $\|A_\theta(x)\| > 1/2$ everywhere; radial normalization $A_\theta/\|A_\theta\|$ descends to $a_\theta : Y \to S^{N-q}$ homotopic to $P_\theta$ via linear interpolation.
+
+For~(2), let $e_p(\theta) = p^u$ be the order of the $p$-primary component of $\theta \in \pi_N(S^{N-q})$. When $k > u$ and $p^k \mid s$, the induced self-map $(D_s)_*$ on $\pi_N(S^{N-q})$ acts on the associated graded filtration of the $p$-localized sphere by powers of $s$ (by Serre's odd-sphere degree theorem~\cite{serre1953}), killing $\theta_{(p)}$ once $k$ is sufficiently large relative to $u$. Thus pure positive-stem torsion cannot substitute for a non-torsion degree-$0$ / signature invariant. Statement~(3) is the odd-sphere telescope calculation of~\cite{dfw2003} (used also in~\cite[Lemma~5.4]{openai2026}), contrasted with Hopf's free summand in $\pi_{4m-1}(S^{2m})$.
+\end{proof}
+
+\section{Edwards--Kirby isotopies, topological transversality, and the two-spectral-sequence crux}
+\label{sec:cech}
+
+Why can we not simply apply Kirby--Siebenmann topological transversality~\cite[Essay~III]{kirbysiebenmann1977} directly to $F_0 \circ \mathrm{pr}_1 : \R^N \times \CP^4 \to \R^N$ ($N \ge 6$, ambient dimension $N + 8 \ge 14$, fiber dimension $8 \neq 4$) to slice out a closed topological $8$-manifold $Q_0^8$ of signature $+1$ and bypass chain complexes altogether? The next theorem proves both why cutting \emph{before} equivariant assembly fails, and how Edwards--Kirby local contractibility of $\Homeo(\R^N)$~\cite{edwardskirby1971} upgrades deep-subgroup holonomy to canonical ambient isotopies when we keep the smooth cube $[-\epsilon,\epsilon]^N \times \CP^4$ intact first.
+
+\begin{theorem}[Cut-first transversality trap vs.\ ambient Edwards--Kirby holonomy]
+\label{thm:edwards-kirby}
+Let $H = \Zp$ act continuously and freely on $\R^N$ ($N \ge 6$) with $\|hx - x\| \le D < 1/64$ on $\overline{B(0,4)}$, and let $\mathcal{F}_k = (F_0, \widetilde{\rho}_k) : Z^+ \to \overline{B(0,1)} \times S^{2M-1}$ be the two-mode Fourier--Haar map of~\cite[Theorem~3.1]{coppola2026note} on $Z^+ = F_0^{-1}(\overline{B(0,1)})$.
+\begin{enumerate}
+\item \emph{(Cut-first trap.)} For any $\delta > 0$, if $\widetilde{F}_0 : \operatorname{int}(Z^+) \times \CP^4 \to \R^N$ is a $\delta$-perturbation of $F_0 \circ \mathrm{pr}_1$ topologically transverse to $0 \in \R^N$ with $8$-manifold preimage $Q_0^8 = \widetilde{F}_0^{-1}(0)$, then for $g \in H \setminus p^k H$ the homeomorphic translate $Q_g^8 = (h_g \times \mathrm{id})(Q_0^8)$ has $\widetilde{\rho}_k$-image rotated by $\chi_k(g) \neq 1$, and any relative-transversality cobordism $V_g^9 \subset F_0^{-1}(B(0,2\delta)) \times \CP^4 \times [0,1]$ between $Q_0^8$ and $Q_g^8$ can traverse full $H$-orbits of Euclidean diameter $\sim 2D$ inside $F_0^{-1}(B(0,2\delta))$, smearing $\widetilde{\rho}_k(V_g^9)$ across chord distance $|\chi_k(g) - 1| \ge \sin(\pi/p^k)$ on $S^{2M-1}$ regardless of how small $\delta$ is chosen.
+\item \emph{(Edwards--Kirby ambient holonomy.)} Keep $k \ge 1$ (and hence $L^{2M-1}(p^k)$ and $\widetilde{\rho}_k$) fixed, and for $\ell \ge k$ choose coset representatives $h_g \in H$ ($g \in G_\ell = H/p^\ell H = C_{p^\ell}$, $h_1 = \mathrm{id}$). Put $\beta_\ell = \sup_{u \in p^\ell H,\, x \in \overline{B(0,3)}} \|ux - x\| \to 0$ as $\ell \to \infty$. For all sufficiently large $\ell$, every holonomy homeomorphism $k_{g,g'} = h_g h_{g'} h_{gg'}^{-1} \in p^\ell H$ admits, by the Edwards--Kirby deformation theorem~\cite[Main Theorem and Corollary~1.1]{edwardskirby1971}, a canonical ambient topological isotopy $\Psi^{g,g'}_t \in \Homeo(\R^N)$ ($0 \le t \le 1$) supported in $B(0,3)$, agreeing with $k_{g,g'}$ on $\overline{B(0,2)}$ at $t=1$, with $\Psi^{g,g'}_0 = \mathrm{id}$, such that
+\[
+\sup_{t \in [0,1],\, x \in \overline{B(0,2)}} \|\Psi^{g,g'}_t(x) - x\| \longrightarrow 0 \quad (\ell \to \infty),
+\]
+and hence $\sup_{t,x} d_{S^{2M-1}}\bigl(\widetilde{\rho}_k(\Psi^{g,g'}_t(h_{gg'}x)),\, \chi_k(gg')\widetilde{\rho}_k(x)\bigr) \to 0$ uniformly in $g, g' \in G_\ell$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows immediately from $H$-invariance of $F_0$: for every $x \in F_0^{-1}(0)$, the entire orbit $Hx$ lies in $F_0^{-1}(0) \subset F_0^{-1}(B(0,2\delta))$ for every $\delta > 0$, while $\widetilde{\rho}_k(hx) = \chi_k(h)\widetilde{\rho}_k(x)$ sweeps all $p^k$ coset phases on $S^{2M-1}$.
+
+For~(2), apply~\cite[Main Theorem, p.~63]{edwardskirby1971} to the manifold $M = \R^N$, open set $U = B(0,3)$, and compact subset $C = \overline{B(0,2)} \subset U$. Because $\mathcal{I}(U,C;\R^N)$ is locally contractible at the inclusion $i_U : U \hookrightarrow \R^N$ in the compact-open topology, as $\beta_\ell = \sup_{x \in U}\|k_{g,g'}(x) - x\| \to 0$, the canonical deformation of~\cite{edwardskirby1971} produces a proper isotopy from $i_U$ to an embedding agreeing with $k_{g,g'}$ on $C$ and fixed outside a compact subset of $U$, whose uniform track diameter tends to $0$ with $\beta_\ell$; extending by the identity outside $U$ gives $\Psi^{g,g'}_t \in \Homeo(\R^N)$, and uniform continuity of $\widetilde{\rho}_k$ on $Z^+ \subset \overline{B(0,2)}$ bounds the lens-space drift uniformly across all pairs $(g,g') \in G_\ell^2$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../docs/figures/free_rn_spectral/fig3_edwards_kirby_cech_spectral_crux.png}
+\caption{The two-spectral-sequence synthesis over the Fourier--Haar bridge $\mathcal{F}_k : Z^+ \to B^N \times S^{2M-1}$: microscopic \v{C}ech--Mayer--Vietoris abutment nilpotence on $L^{2M-1}(p^k)$ ($p^k \mid \sigma$) collides with macroscopic $N$-cube excision and the Karoubi-free $4 \times 2$ reflection Lagrangian ($\sigma = +2$).}
+\label{fig:synthesis}
+\end{figure}
+
+Finally, in the spirit of~\cite{coppola1980} and Fintushel's orbit-bundle philosophy~\cite{fintushel1977}, we show that permutation-module nilpotence over the lens space $L^{2M-1}(p^k)$ is not an ad-hoc algebraic trick: it is the standard abutment filtration property of the convergent \v{C}ech--Mayer--Vietoris spectral sequence of a trivializing ball cover of $L^{2M-1}(p^k)$.
+
+\begin{theorem}[\v{C}ech--Mayer--Vietoris spectral sequence condensation of $p^k$-divisibility]
+\label{thm:cech-ss}
+Let $T_k = S^{2M-1}$ carry the free $C_{p^k}$-action covering $L^{2M-1}(p^k)$, and let $\mathcal{U} = \{U_1,\dots,U_s\}$ be a finite closed ball cover of $L^{2M-1}(p^k)$ each of whose members lies inside an open covering trivialization of $T_k \to L^{2M-1}(p^k)$. Let $G_i = C_{p^{a_i}}$ ($a_i \ge k$) act on $T_k$ via $G_i/Q_i = C_{p^k}$, and let $\tau_k = \Q[C_{p^k}]$ be the orthonormal permutation form with endomorphism $\nu_k = p^k\,\mathrm{id} - \tau_k \otimes (-)$ on $L_*(\mathcal{A}_{\mathbf{G}}(T_k))$.
+\begin{enumerate}
+\item Associated to the nerve of $\mathcal{U}$ is a natural first-quadrant \v{C}ech--Mayer--Vietoris spectral sequence (concentrated in columns $0 \le a \le s-1$)
+\[
+E_1^{a,b} = \bigoplus_{\substack{\sigma \subset \{1,\dots,s\} \\ |\sigma| = a+1}} L_b\bigl(\mathcal{A}_{\mathbf{G}, T_{U_\sigma}}(T_k)\bigr) \Longrightarrow L_{b-a}\bigl(\mathcal{A}_{\mathbf{G}}(T_k)\bigr),
+\]
+compatible with the natural endomorphism $\nu_k$.
+\item Over every nerve simplex $U_\sigma = \bigcap_{j \in \sigma} U_j \subset U_{\min\sigma}$, the restricted cover $T_{U_\sigma} \cong U_\sigma \times C_{p^k}$ is trivial, so $\nu_k$ vanishes identically on the entire $E_1$-page $E_1^{a,b}$, hence on every subsequent page $E_r^{a,b}$ and on the abutment quotients $E_\infty^{a,b} = F^a / F^{a+1}$ of the finite filtration
+\[
+L_4\bigl(\mathcal{A}_{\mathbf{G}}(T_k)\bigr) = F^0 \supset F^1 \supset \cdots \supset F^s = 0.
+\]
+\item Because $\nu_k(F^a) \subseteq F^{a+1}$ for each $0 \le a < s$, one has $\nu_k^s = 0$ on $L_4(\mathcal{A}_{\mathbf{G}}(T_k))$, and Theorem~4.1 of~\cite{coppola2026note} forces $p^k \mid \sigma(V_i, b_i)$ for every class in $L_4(\mathcal{A}_{\mathbf{G}}(T_k))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Filter $L^{2M-1}(p^k)$ by the union tower $W_m = U_1 \cup \cdots \cup U_m$ ($1 \le m \le s$) or equivalently resolve the support Karoubi filtration along the nerve of $\mathcal{U}$; support excision $\mathcal{A}_{A \cup B}/\mathcal{A}_A \simeq \mathcal{A}_B/\mathcal{A}_{A \cap B}$~\cite[Lemma~2.2]{dabrowski2026} produces an exact couple of ultimate $L$-spectra whose $E_1$-page is the stated direct sum over nerve simplices (or in the $s$-step union filtration $0 \subset \mathcal{A}_{W_1} \subset \cdots \subset \mathcal{A}_{W_s}$, associated graded cones supported on $U_m$ modulo $W_{m-1} \cap U_m$). Because $\tau_k \otimes (-)$ preserves every support subcategory $T_{U_\sigma}$ with zero geometric propagation, $\nu_k$ acts as an endomorphism of the spectral sequence. Over each $U_\sigma \subset U_{\min\sigma}$, the $C_{p^k}$-sheet label gives an orthogonal zero-propagation equivariant isometry $\tau_k \otimes (-) \cong \mathrm{id}^{\oplus p^k}$, so $\nu_k|_{E_1^{a,b}} = 0$. Consequently the induced map on every subquotient $E_r^{a,b}$, and hence on $E_\infty^{a,b} = F^a/F^{a+1}$, is zero. That means $\nu_k(F^a) \subseteq F^{a+1}$ for $a = 0, \dots, s-1$, whence $\nu_k^s(F^0) \subseteq F^s = 0$. Single-lens cyclotomic divisibility~\cite[Theorem~4.1]{coppola2026note} then gives $\prod_{r=0}^{k-1} \Phi_{p^{a_i-r}}(1) = p^k \mid \sigma(V_i, b_i)$.
+\end{proof}
+
+\begin{corollary}[Two-spectral-sequence exclusion on $\R^N$, $N \ge 6$]
+\label{cor:main-rn}
+Relative to the controlled carrier compression and sequence-tail extraction interface of~\cite[\S\S3, 7, 9--10, 12]{dabrowski2026}, there is no continuous free action of $\Zp$ on $\R^N$ ($N \ge 6$) for any prime $p$:
+\begin{enumerate}
+\item On $[-\epsilon,\epsilon]^N \times \CP^4$ (or $S^N \times \CP^2$), the Karoubi-free reflection sum $\widetilde{\mathfrak{d}} = [\mathcal{C}, \Phi/2] + [\mathcal{C}, \Phi_{\mathrm{refl}}/2]$ and explicit $4 \times 2$ free-module Lagrangian $\iota$ of~\cite[Theorem~5.1]{coppola2026note}, followed by $N$-fold coordinate-hyperplane excision collapsing $H_N(B^N, \partial B^N; L_4) \cong L_4$, produce a class in $L_4(\mathcal{A}_{\mathbf{G}}(T_k))$ of constant ordinary signature $+2$.
+\item Theorem~\ref{thm:cech-ss} forces $p^k \mid 2$: choosing $k = 1$ rules out every odd prime $p \ge 3$ ($p \nmid 2$), and choosing $k = 2$ on the single lens space $L^{2M-1}(4)$ rules out $p = 2$ ($4 \nmid 2$).
+\end{enumerate}
+\end{corollary}
+
+\section*{Scope, open geometric target, and AI disclosure}
+
+Theorems~\ref{thm:borel-cylinder}, \ref{thm:walsh-1lc}, \ref{thm:cohomotopy-ahss}, \ref{thm:edwards-kirby}, and~\ref{thm:cech-ss} are unconditional. The sole remaining bridge in Corollary~\ref{cor:main-rn} that still passes through asymptotic sequence chains rather than compact topological manifolds is converting the canonical Edwards--Kirby ambient isotopies $\Psi^{g,g'}_t$ of Theorem~\ref{thm:edwards-kirby}(2) directly into a geometric bordism spectral sequence without rational chain carriers (where the operator norm growth $\|u\|_2 = \sqrt{|G_\ell|}$ documented in~\cite{coppola2026note} must be respected). Isolating whether controlled topological surgery in dimension $N + 8 \ge 14$ can close that last step purely inside geometric topology is a concrete target for follow-up work.
+
+This manuscript was developed by Alan J.~Coppola in partnership with AI coding and reasoning tools in Cursor (Grok, Anthropic, and OpenAI models) under the author's direction. Verification harnesses for all five theorems are archived in \texttt{scripts/free\_rn\_geometric\_spectral\_harness.py} at \url{https://github.com/ajjcoppola/hilberts-5th-oai}. Errors remain the author's.
+
+\begin{thebibliography}{99}
+
+\bibitem{coppola1980}
+A.~J.\ Coppola,
+\emph{On $p$-Adic Transformation Groups},
+Ph.D.\ dissertation, State University of New York at Binghamton, 1980 (advisor: L.~F.\ McAuley).
+
+\bibitem{coppola2026note}
+A.~J.\ Coppola,
+\emph{Fourier--Haar lens modes, fixed-point excision, and a Karoubi-free reflection for the Hilbert--Smith signature crux},
+research note, December 3, 2026 (\texttt{papers/fourier-haar-geometric-crux/}).
+
+\bibitem{dabrowski2026}
+A.~Dabrowski (with AI agents),
+\emph{Integral tail signatures and the Hilbert--Smith conjecture},
+preprint, October 8, 2026.
+
+\bibitem{dfw2003}
+A.~Dranishnikov, S.~Ferry, and S.~Weinberger,
+\emph{Large Riemannian manifolds which are flexible},
+Ann.\ of Math.\ (2) \textbf{157} (2003), 919--938.
+
+\bibitem{edwardskirby1971}
+R.~D.\ Edwards and R.~C.\ Kirby,
+\emph{Deformations of spaces of imbeddings},
+Ann.\ of Math.\ (2) \textbf{93} (1971), 63--88.
+
+\bibitem{fintushel1977}
+R.~Fintushel,
+\emph{Circle actions on simply connected $4$-manifolds},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{230} (1977), 147--171.
+
+\bibitem{fintushel1978}
+R.~Fintushel,
+\emph{Classification of circle actions on $4$-manifolds},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{238} (1978), 377--390.
+
+\bibitem{kirbysiebenmann1977}
+R.~C.\ Kirby and L.~C.\ Siebenmann,
+\emph{Foundational Essays on Topological Manifolds, Smoothings, and Triangulations},
+Ann.\ of Math.\ Stud.\ \textbf{88}, Princeton Univ.\ Press, 1977.
+
+\bibitem{openai2026}
+OpenAI,
+\emph{The Hilbert--Smith conjecture in every finite dimension},
+preprint, September 23, 2026.
+
+\bibitem{serre1951}
+J.-P.\ Serre,
+\emph{Homologie singuli\`ere des espaces fibr\'es.\ Applications},
+Ann.\ of Math.\ (2) \textbf{54} (1951), 425--505.
+
+\bibitem{serre1953}
+J.-P.\ Serre,
+\emph{Groupes d'homotopie et classes de groupes ab\'eliens},
+Ann.\ of Math.\ (2) \textbf{58} (1953), 258--294.
+
+\bibitem{siebenmann1968}
+L.~C.\ Siebenmann,
+\emph{On detecting Euclidean space homotopically among topological manifolds},
+Comment.\ Math.\ Helv.\ \textbf{43} (1968), 245--261.
+
+\bibitem{stallings1962}
+J.~Stallings,
+\emph{The piecewise-linear structure of Euclidean space},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{58} (1962), 481--488.
+
+\bibitem{walsh1975}
+J.~J.\ Walsh,
+\emph{Monotone and open mappings on manifolds.\ I},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{209} (1975), 419--432.
+
+\bibitem{walsh1976}
+J.~J.\ Walsh,
+\emph{Light open and open mappings on manifolds.\ II},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{217} (1976), 271--284.
+
+\bibitem{walsh1981}
+J.~J.\ Walsh,
+\emph{Dimension, cohomological dimension, and cell-like mappings},
+Lecture Notes in Math.\ \textbf{870}, Springer, 1981, pp.~105--118.
+
+\bibitem{yang1960}
+C.-T.\ Yang,
+\emph{$p$-adic transformation groups},
+Michigan Math.\ J.\ \textbf{7} (1960), 201--218.
+
+\end{thebibliography}
+
+\end{document}

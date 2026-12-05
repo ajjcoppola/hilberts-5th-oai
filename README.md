@@ -32,6 +32,7 @@ Both 2026 arguments sit in the same family — **integrality versus $p$-divisibi
 |-------------|------|
 | Paper PDF / TeX | [`papers/padic-homology-manifolds/`](papers/padic-homology-manifolds/) |
 | **Fourier–Haar geometric crux research note (PDF / TeX / checks)** | [`papers/fourier-haar-geometric-crux/`](papers/fourier-haar-geometric-crux/), [`docs/FOURIER_HAAR_GEOMETRIC_NOTE.md`](docs/FOURIER_HAAR_GEOMETRIC_NOTE.md) |
+| **Free $\mathbb{Z}_p$ on $\mathbb{R}^N$ ($N\ge 6$) geometric-spectral paper (PDF / TeX / 5-tick harness)** | [`papers/free-rn-geometric-hs/`](papers/free-rn-geometric-hs/), [`docs/FREE_RN_GEOMETRIC_SPECTRAL_PROOF.md`](docs/FREE_RN_GEOMETRIC_SPECTRAL_PROOF.md), [`docs/figures/free_rn_spectral/`](docs/figures/free_rn_spectral/) |
 | Main slides | [`presentations/padic-homology-2026/padic-homology-2026.pdf`](presentations/padic-homology-2026/padic-homology-2026.pdf) ([HTML](presentations/padic-homology-2026/index.html)) |
 | Invariants deck (Quinn / Witt / Dabrowski + geometric germ) | [`presentations/invariants-quinn-witt-dabrowski/invariants-quinn-witt-dabrowski.pdf`](presentations/invariants-quinn-witt-dabrowski/invariants-quinn-witt-dabrowski.pdf) ([HTML](presentations/invariants-quinn-witt-dabrowski/index.html)) |
 | Reviewer checklist / pack | [`presentations/padic-homology-2026/`](presentations/padic-homology-2026/) |
