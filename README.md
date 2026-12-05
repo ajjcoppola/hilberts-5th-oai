@@ -31,6 +31,7 @@ Both 2026 arguments sit in the same family — **integrality versus $p$-divisibi
 | Deliverable | Path |
 |-------------|------|
 | Paper PDF / TeX | [`papers/padic-homology-manifolds/`](papers/padic-homology-manifolds/) |
+| **Fourier–Haar geometric crux research note (PDF / TeX / checks)** | [`papers/fourier-haar-geometric-crux/`](papers/fourier-haar-geometric-crux/), [`docs/FOURIER_HAAR_GEOMETRIC_NOTE.md`](docs/FOURIER_HAAR_GEOMETRIC_NOTE.md) |
 | Main slides | [`presentations/padic-homology-2026/padic-homology-2026.pdf`](presentations/padic-homology-2026/padic-homology-2026.pdf) ([HTML](presentations/padic-homology-2026/index.html)) |
 | Invariants deck (Quinn / Witt / Dabrowski + geometric germ) | [`presentations/invariants-quinn-witt-dabrowski/invariants-quinn-witt-dabrowski.pdf`](presentations/invariants-quinn-witt-dabrowski/invariants-quinn-witt-dabrowski.pdf) ([HTML](presentations/invariants-quinn-witt-dabrowski/index.html)) |
 | Reviewer checklist / pack | [`presentations/padic-homology-2026/`](presentations/padic-homology-2026/) |
@@ -49,6 +50,10 @@ Both 2026 arguments sit in the same family — **integrality versus $p$-divisibi
 | Ajjax–Alan voice samples | [`docs/AJJAX_VOICE_SAMPLES.md`](docs/AJJAX_VOICE_SAMPLES.md) |
 | Coppola voice pack (Gemini Notebook and other arenas) | [`docs/voice-pack/`](docs/voice-pack/) |
 | Geometric essence (light-open / SS condensation) | [`docs/SHERLOCK_GEOMETRIC_ESSENCE_2026-11-06.md`](docs/SHERLOCK_GEOMETRIC_ESSENCE_2026-11-06.md) |
+| Geometric crux (Pardon blend + Haar + Yang \(N+2\)) | [`docs/GEOMETRIC_CRUX_PARDON_BLEND.md`](docs/GEOMETRIC_CRUX_PARDON_BLEND.md) |
+| Sherlock deep dive (characters, \(Z_k\) sheets, \(n+2\) vs \(\infty\), Loop 2) | [`docs/SHERLOCK_CRUX_DEEP_DIVE_2026-12-02.md`](docs/SHERLOCK_CRUX_DEEP_DIVE_2026-12-02.md), [`GEOMETRIC_CRUX_LOOP2_LOG.md`](counterexamples/hilbert-smith/GEOMETRIC_CRUX_LOOP2_LOG.md) |
+| Pardon-blend figures (Figs 1–7) | [`docs/figures/pardon_blend/`](docs/figures/pardon_blend/) |
+| Geometric crux /loop log | [`counterexamples/hilbert-smith/GEOMETRIC_CRUX_LOOP_LOG.md`](counterexamples/hilbert-smith/GEOMETRIC_CRUX_LOOP_LOG.md) |
 | N2 lens stage \(n=5\), \(p=3\) | [`library/constructions/stage_n5_p3_lens.md`](library/constructions/stage_n5_p3_lens.md) |
 
 ### Checkpoints (git tags)

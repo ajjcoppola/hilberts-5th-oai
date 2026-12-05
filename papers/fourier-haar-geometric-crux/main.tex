@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\CP}{\mathbb{CP}}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Sign}{Sign}
+\DeclareMathOperator{\MCG}{MCG}
+
+\title{Fourier--Haar Lens Modes, Fixed-Point Excision, and a Karoubi-Free Reflection\\
+for the Hilbert--Smith Signature Crux}
+\author{Alan J.\ Coppola\thanks{%
+Email: \texttt{ajjc@optngn.com}.
+Draft research note for review and collaboration; repository at \url{https://github.com/ajjcoppola/hilberts-5th-oai}.}}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two recent manuscripts---by OpenAI (September 2026) and by A.~Dabrowski (October 2026)---propose resolutions of the Hilbert--Smith conjecture in every finite dimension through quadratic signature obstructions rather than John Pardon's 2013 three-manifold surface argument. Both rely on categorical machinery at their core: derived-category sheaf Witt groups in the first, and Balmer--Schlichting idempotent splitting inside Karoubi-completed asymptotic categories in the second. This note supplies four unconditional geometric and algebraic results that clarify why the three-dimensional approach breaks and simplify the higher-dimensional signature crux. First, Pardon's two-scale hull $Z = K \cup L$ and invariant metric extend to every dimension $N \ge 3$ to produce strictly $\Zp$-invariant Urysohn level sets $\Sigma_t$ carrying a nontrivial action on first \v{C}ech cohomology $\check{H}^1(\Sigma_t;\Z)$; yet an explicit smooth cyclic $C_p$-action on $\Sigma^4 = \CP^2 \#_{C_p} (S^1 \times S^3)^{\# p}$ shows that Pardon's final intersection-form contradiction fails already for smooth four-manifolds unless fixed points are excised, because isolated fixed points balance Atiyah--Singer cotangent defects. Second, on a small ball disjoint from $\Fix(p^{k-1}H)$, integrating smooth Euclidean bump functions against both the trivial character and a nontrivial character $\chi_k : H \twoheadrightarrow C_{p^k} \subset S^1$ defines a two-mode Fourier--Haar map $\mathcal{F}_k : Z^+ \to B^n \times S^{2M-1}$ that simultaneously records macroscopic degree one and a free $C_{p^k}$ lens-space phase. Third, over a single lens space $L^{2M-1}(p^k)$, permutation-module nilpotence forces $p^k$ (not merely $p$) to divide the ordinary signature of every degree-four class. Fourth, an explicit $4 \times 2$ block Lagrangian on free based modules replaces Karoubi idempotent completion and Balmer--Schlichting splitting by a self-adjoint reflection sum of signature $+2$, contradicting $p^k \mid 2$ at $k=1$ for odd primes and at $k=2$ for $p=2$. Theorems~1--4 are proved unconditionally; full $p$-adic exclusion on topological manifolds remains relative to the shrinking-mesh carrier and sequence-tail framework of Dabrowski.
+\end{abstract}
+
+\section{Introduction: two scales, fixed points, and Fourier--Haar modes}
+
+Suppose the additive group of $p$-adic integers $\Zp$ acts faithfully and continuously on a connected topological $n$-manifold $M$. By M.~H.~A.\ Newman's theorem on periodic homeomorphisms~\cite{newman1931,pardon2019}, passing to a deep open subgroup $H = p^j \Zp \cong \Zp$ restricts the problem to a single Euclidean chart $B(0,4) \subset \R^n$ on which every element of $H$ moves points by less than a prescribed constant $\eta \ll 1$, while no open subgroup $p^k H$ fixes a neighborhood of the origin.
+
+How can one turn that barely visible motion into a topological contradiction? In dimension three, John Pardon~\cite{pardon2013} built a two-scale compact $H$-invariant set $Z = K \cup L \subset B(0,1)$: a coarse genus-two handlebody hull $K = (H K_0)^+$ whose macroscopic loops are fixed by $H$, joined to a tiny bridge $L = (H L_0)^+$ of diameter at most $4\eta$ along two orbits $H x_1 \cup H x_2$ so that $H$ acts nontrivially on $\check{H}^1(Z;\Z)$. Pardon then extracted an embedded incompressible surface $F^2$ inside a shell around $Z$, fixed up to ambient isotopy by $H$, and invoked Jakob Nielsen's realization theorem on the mapping class group $\MCG(F^2)$ to obtain a $p$-sheeted branched surface cover $F^2 \to F^2/C_p$ whose invariant intersection form modulo $p$ has rank at most two, contradicting the rank-four handlebody block.
+
+When $n \ge 4$, minimal hypersurfaces acquire singularities, homotopy of codimension-one submanifolds no longer implies ambient isotopy, and Nielsen realization fails in dimension three and above~\cite{raymondscott1977}. The September--October 2026 preprints of OpenAI~\cite{openai2026} and A.~Dabrowski~\cite{dabrowski2026} abandon codimension-one hypersurfaces altogether, replacing them with Haar averaging and quadratic signatures. Yet in both manuscripts the geometric mechanism disappears behind heavy categorical scaffolding---derived-category sheaf Witt localization in~\cite{openai2026}, and Karoubi idempotent completion with Balmer--Schlichting splitting~\cite{balmerschlichting2001} over asymptotic sequence categories in~\cite{dabrowski2026}.
+
+This note asks two concrete geometric questions and proves four unconditional theorems answering them:
+\begin{enumerate}
+\item \emph{If one bypasses minimal-surface singularities and Nielsen realization in higher dimensions, does Pardon's intersection-form obstruction survive?} Section~\ref{sec:pardon} proves that Pardon's two-scale hull and Haar-invariant metric extend to every dimension $N \ge 3$ to give strictly $H$-invariant Urysohn shells $\Sigma_t$ on whose $\check{H}^1(\Sigma_t;\Z)$ the group $H$ acts nontrivially (Theorem~\ref{thm:urysohn-shell}). Theorem~\ref{thm:4d-counterexample} then exhibits a smooth $C_p$-action on a closed four-manifold $\Sigma^4$ acting nontrivially on $H^1(\Sigma^4;\Z)$ while fixing a unimodular middle-dimensional class of signature $+1 \notin p\Z$. Isolated fixed points absorb the signature congruence via Atiyah--Singer cotangent defects. Excising fixed points of $p^{k-1}H$ is therefore a geometric necessity in dimension four and higher, not an artifact of proof technique.
+\item \emph{Once fixed points of $p^{k-1}H$ are excised on a small ball, can Haar integration do more than manufacture a degree-one map, and can idempotent splitting be eliminated?} Section~\ref{sec:fourier-haar} introduces the multi-mode Fourier--Haar map $\mathcal{F}_k = (F_0, F_{\chi_k}/\|F_{\chi_k}\|) : Z^+ \to B^n \times S^{2M-1}$ (Theorem~\ref{thm:fourier-haar}), integrating smooth Euclidean bumps against both the trivial character and a character $\chi_k : H \twoheadrightarrow C_{p^k} \subset S^1$. Section~\ref{sec:single-lens} proves that over a single lens space $L^{2M-1}(p^k)$, permutation nilpotence forces $p^k \mid \sigma$ in one step (Theorem~\ref{thm:single-lens-pk}). Section~\ref{sec:karoubi-free} constructs an explicit $4 \times 2$ free-module Lagrangian matrix $\iota$ (Theorem~\ref{thm:karoubi-free}) that replaces Karoubi completion and Balmer--Schlichting splitting by a self-adjoint reflection sum of signature $+2$, yielding $p^k \mid 2$ ($k=1$ for odd $p$, $k=2$ for $p=2$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../docs/figures/pardon_blend/fig7_fourier_haar_and_4manifold_trap.png}
+\caption{Overview of the three main geometric mechanisms: (A) the two-mode Fourier--Haar map $\mathcal{F}_k$ into $B^n \times S^{2M-1}$; (B) the smooth four-manifold $\Sigma^4 = \CP^2 \#_{C_p} (S^1 \times S^3)^{\# p}$ showing why fixed points defeat Pardon's Step~5 in dimension $\ge 4$; (C) the Karoubi-free reflection class and $4 \times 2$ free-module Lagrangian $\iota$.}
+\label{fig:main}
+\end{figure}
+
+\section{Higher-dimensional Pardon shells and the four-manifold fixed-point obstruction}
+\label{sec:pardon}
+
+Let $N \ge 3$ and suppose $H = \Zp$ acts faithfully on an open set $M \subset \R^N$ satisfying $B(0,1) \subset M \subset B(0,1+\eta)$ with $\|hx - x\| \le \eta = 2^{-10}$ for all $h \in H$, $x \in M$, and such that no open subgroup $p^k H$ fixes a neighborhood of $0$. For any bounded $X \subset \R^N$, define its hull $X^+$ as the complement of the unbounded connected component of $\R^N \setminus \overline{X}$; by Alexander duality in $S^N = \R^N \cup \{\infty\}$, a compact set $X \subset \R^N$ satisfies $X = X^+$ if and only if $\check{H}^{N-1}(X;\Z) = 0$. Equip $M$ with the $H$-invariant metric
+\[
+d_{\mathrm{inv}}(x,y) = \int_H \|hx - hy\|\,d\mu_H(h),
+\]
+where $\mu_H$ is normalized Haar probability measure on $H$.
+
+\begin{theorem}[Invariant Urysohn shells in every dimension $N \ge 3$]
+\label{thm:urysohn-shell}
+Let $K_0 \subset B(0,1) \subset \R^N$ ($N \ge 3$) be a compact connected smooth submanifold with boundary whose complement $\R^N \setminus K_0$ is connected and whose unique point of minimum $x_N$-coordinate lies in $B(0,\eta) \setminus \Fix(H)$. Then there exist a compact $H$-invariant set $Z = Z^+ \subset B(0,1)$, an open $H$-invariant neighborhood $V_\epsilon \subset B(0,1)$ of $Z$ with $\R^N \setminus V_\epsilon$ connected, and a continuous $H$-invariant Urysohn function $\Phi_{\mathrm{Ur}} : \R^N \to [0,1]$ with $\Phi_{\mathrm{Ur}}^{-1}(0) = Z$ and $\Phi_{\mathrm{Ur}}^{-1}(1) = \R^N \setminus V_\epsilon$, such that for every $t \in (0,1)$ the compact level set $\Sigma_t = \Phi_{\mathrm{Ur}}^{-1}(t) \subset V_\epsilon \setminus Z$ is strictly $H$-invariant and $H$ acts nontrivially on $\check{H}^1(\Sigma_t;\Z)$.
+\end{theorem}
+
+\begin{proof}
+Set $K = (H K_0)^+$. Because closed zero-dimensional subsets (in particular finite unions of $H$-orbits) do not locally separate $\R^N$ when $N \ge 2$~\cite[Lemma~3.9]{pardon2013}, $K \setminus H A$ is path-connected for every finite $A \subset \partial K$. Choosing a point $x_1 \in K$ of minimum $x_N$-coordinate guarantees $x_1 \notin \Fix(H)$; joining $x_1$ straight downward in $B(x_1,\eta)$ and back to $K^\circ$ inside $B(x_1,\eta) \setminus H x_1$ up to its first hit $x_2 \in K$ yields an arc $L_0$ such that $L = (H L_0)^+$ has diameter at most $4\eta$ and $K \cap L = H x_1 \cup H x_2$. Since $\dim(K \cap L) = 0$ and $N - 2 \ge 1$, the \v{C}ech Mayer--Vietoris sequence for $Z = K \cup L$ gives $\check{H}^{N-1}(Z;\Z) \cong \check{H}^{N-1}(K;\Z) \oplus \check{H}^{N-1}(L;\Z) = 0$, so $Z = Z^+$. The degree-zero connecting map $\check{H}^0(K) \oplus \check{H}^0(L) \to \check{H}^0(H x_1 \cup H x_2) \to \check{H}^1(Z;\Z)$ sends the indicator function of $(pH)x_1$ to a class moved by any generator $g \in 1 + pH$, exactly as in~\cite[Lemma~4.7]{pardon2013}.
+
+By continuity of \v{C}ech cohomology on nested $d_{\mathrm{inv}}$-neighborhoods, choose $\epsilon \in (0,\eta)$ so that $H$ acts nontrivially on the image of $H^1(V_\epsilon;\Z) \to \check{H}^1(Z;\Z)$, where $V_\epsilon$ is the connected component of $(N_\epsilon^{\mathrm{inv}}(Z))^+ $ containing $Z$. Put $E_{\mathrm{out}} = \R^N \setminus V_\epsilon$; both $Z$ and $E_{\mathrm{out}}$ are closed, disjoint, and $H$-invariant. Define
+\[
+\Phi_{\mathrm{Ur}}(x) = \frac{d_{\mathrm{inv}}(x,Z)}{d_{\mathrm{inv}}(x,Z) + d_{\mathrm{inv}}(x,E_{\mathrm{out}})}.
+\]
+Fix $t \in (0,1)$ and $0 < \delta < \min(t, 1-t)$, and cover $\R^N$ by the two closed $H$-invariant sets $A_- = \Phi_{\mathrm{Ur}}^{-1}([0, t+\delta])$ and $A_+ = \Phi_{\mathrm{Ur}}^{-1}([t-\delta, 1])$ with intersection $B_\delta = \Phi_{\mathrm{Ur}}^{-1}([t-\delta, t+\delta])$. In the \v{C}ech Mayer--Vietoris sequence
+\[
+\begin{aligned}
+\check{H}^0(A_-;\Z) \oplus \check{H}^0(A_+;\Z) &\longrightarrow \check{H}^0(B_\delta;\Z) \longrightarrow \check{H}^1(\R^N;\Z) = 0 \\
+&\longrightarrow \check{H}^1(A_-;\Z) \oplus \check{H}^1(A_+;\Z) \longrightarrow \check{H}^1(B_\delta;\Z),
+\end{aligned}
+\]
+vanishing of $\check{H}^1(\R^N;\Z)$ makes the restriction $\check{H}^1(A_-;\Z) \hookrightarrow \check{H}^1(B_\delta;\Z)$ equivariantly injective without any connectedness assumption on $B_\delta$. Since $Z \subset A_- \subset V_\epsilon$, the class in $H^1(V_\epsilon;\Z)$ moved on $Z$ is already moved in $\check{H}^1(A_-;\Z)$, hence in $\check{H}^1(B_\delta;\Z)$ for every $\delta > 0$. Passing to the direct limit as $\delta \downarrow 0$ gives $\varinjlim_\delta \check{H}^1(B_\delta;\Z) \cong \check{H}^1(\Sigma_t;\Z)$ with nontrivial $H$-action.
+\end{proof}
+
+Why does Theorem~\ref{thm:urysohn-shell} not immediately finish Hilbert--Smith in dimension $N = 5$ once $K_0$ is chosen to carry a unimodular four-dimensional intersection form such as $\CP^2$? One might suspect the obstacle is merely the fractal wildness of $\Sigma_t$ or the failure of Nielsen realization. The next theorem shows that the deeper obstacle is fixed points: even on a \emph{smooth} closed four-manifold with a \emph{smooth} cyclic $C_p$-action, Pardon's Step~5 congruence fails.
+
+\begin{theorem}[Smooth four-manifold counterexample to naive higher-dimensional Pardon]
+\label{thm:4d-counterexample}
+For every odd prime $p$, there exists a smooth, closed, connected, oriented four-manifold $\Sigma^4$ equipped with a smooth orientation-preserving action of $C_p = \Z/p\Z$ such that:
+\begin{enumerate}
+\item $C_p$ acts nontrivially on $H^1(\Sigma^4;\Z)$ (and on $H_1(\Sigma^4;\Z)$); and
+\item the invariant middle homology $H_2(\Sigma^4;\Z)^{C_p} = H_2(\Sigma^4;\Z) \cong \Z$ carries the unimodular intersection form $\langle +1 \rangle$ of signature $+1 \not\equiv 0 \pmod{p}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\zeta = \exp(2\pi i/p)$ and let $C_p = \langle g \rangle$ act smoothly on $\CP^2$ by
+\[
+g \cdot [z_0 : z_1 : z_2] = [z_0 : \zeta z_1 : \zeta^2 z_2].
+\]
+Because this action restricts to the unitary group $U(3)$, which is path-connected, $g$ is smoothly isotopic to the identity on $\CP^2$, so $C_p$ acts trivially on $H_2(\CP^2;\Z) \cong \Z$ preserving the intersection form $\langle +1 \rangle$. The fixed-point set $\Fix(C_p)$ consists of the three isolated coordinate points $m_0 = [1:0:0]$, $m_1 = [0:1:0]$, and $m_2 = [0:0:1]$, with local tangent rotation weights $(1,2)$, $(-1,1)$, and $(-2,-1)$ modulo $p$. Choose a point $x_* \in \CP^2 \setminus \Fix(C_p)$ whose $C_p$-orbit has $p$ distinct points, excise $p$ small equivariantly permuted open $4$-balls around $C_p \cdot x_*$, and glue in $p$ copies of $(S^1 \times S^3) \setminus B^4$ permuted cyclically by $C_p$. The resulting smooth four-manifold $\Sigma^4 = \CP^2 \#_{C_p} (S^1 \times S^3)^{\# p}$ satisfies $H^1(\Sigma^4;\Z) \cong \Z[C_p]$, on which $C_p$ acts regularly (hence nontrivially), while Mayer--Vietoris along the separating $3$-spheres gives $H_2(\Sigma^4;\Z) \cong H_2(\CP^2;\Z) \cong \Z$ with intersection form $\langle +1 \rangle$.
+\end{proof}
+
+\begin{remark}[Atiyah--Singer defect balance]
+On a closed surface $F^2$ ($N=3$), $H_1(F^2)$ is simultaneously degree one and the middle dimension, and orbifold fixed points force every $C_p$-invariant homology class to have intersection pairing divisible by $p$~\cite[Lemma~5.1]{pardon2013}. On $\Sigma^4$, degree one decouples from middle degree two, and the Atiyah--Singer $G$-signature theorem~\cite{atiyahsinger1968} balances $\Sign(g,\Sigma^4) = 1$ against the three isolated fixed points via
+\[
+-\cot\!\left(\frac{\pi}{p}\right)\cot\!\left(\frac{2\pi}{p}\right)
+-\cot\!\left(\frac{-\pi}{p}\right)\cot\!\left(\frac{\pi}{p}\right)
+-\cot\!\left(\frac{-2\pi}{p}\right)\cot\!\left(\frac{-\pi}{p}\right) = 1.
+\]
+Consequently, $p \mid \Sign(X)$ holds only when $C_p$ acts \emph{freely} (no fixed-point defects). Every successful higher-dimensional signature argument must therefore excise $\Fix(p^{k-1}H)$ before applying cyclic divisibility.
+\end{remark}
+
+\section{The multi-mode Fourier--Haar lens map}
+\label{sec:fourier-haar}
+
+Return now to an effective action of $\Zp$ on a connected $n$-manifold $M$ ($n \ge 1$). By Roberts's theorem on pointwise-periodic homeomorphisms~\cite{roberts1975} (see~\cite[Lemma~8.1]{dabrowski2026}), there exists a point $x_* \in M$ with trivial stabilizer; more simply, for any fixed integer $k \ge 1$, faithfulness on a chart supplies a point $x_*$ not fixed by $p^{k-1} G$. Center a coordinate chart containing $\overline{B(0,4)} \subset \R^n$ at $x_*$, choose an open subgroup $H = p^j \Zp \cong \Zp$ moving $\overline{B(0,2)}$ by at most $D < 1/64$ with $0 \notin \Fix(p^{k-1}H)$, and set $\Omega = H B(0,2)$. Because $\Fix(p^{k-1}H)$ is closed, there exist radii $0 < \rho < \rho_+ < 1/4$ such that $\overline{B(0,\rho_+ + 4D)} \cap \Fix(p^{k-1}H) = \varnothing$.
+
+Instead of integrating only against the trivial character of $H$, consider both the trivial character and the continuous character
+\[
+\chi_k : H \twoheadrightarrow H / p^k H = C_{p^k} \hookrightarrow S^1 \subset \C, \qquad \chi_k(a + p^k H) = \exp(2\pi i a / p^k).
+\]
+
+\begin{theorem}[Multi-mode Fourier--Haar embedding into $B^n \times S^{2M-1}$]
+\label{thm:fourier-haar}
+Let $F_0(x) = \int_H hx\,d\mu_H(h) : \Omega \to \R^n$ be the zeroth Fourier--Haar coordinate map, and put $Z^+ = F_0^{-1}(\overline{B(0,\rho_+)}) \subset \Omega \setminus \Fix(p^{k-1}H)$. There exist an integer $M \ge 1$ and a smooth compactly supported map $\Phi \in C^\infty_c(\R^n, \R^M)$ whose $\chi_k$-twisted Fourier--Haar transform
+\begin{equation}
+\label{eq:fchi}
+F_{\chi_k}(x) := \int_H \overline{\chi_k(h)}\,\Phi(hx)\,d\mu_H(h) \in \C^M
+\end{equation}
+vanishes nowhere on $Z^+$. Normalizing its second component yields a continuous map
+\begin{equation}
+\label{eq:joint-map}
+\mathcal{F}_k(x) := \left(F_0(x),\ \frac{F_{\chi_k}(x)}{\|F_{\chi_k}(x)\|}\right) : Z^+ \longrightarrow \overline{B(0,\rho_+)} \times S^{2M-1}
+\end{equation}
+such that:
+\begin{enumerate}
+\item $\|F_0(x) - x\| \le 2D$, so pinching $B(0,\rho)$ to $S^n \setminus \{\infty\}$ turns $F_0$ into an $H$-invariant map $f : S^n \to S^n$ of Brouwer degree one; and
+\item $\mathcal{F}_k(gx) = \bigl(F_0(x),\, \chi_k(g)\,\widetilde{\rho}_k(x)\bigr)$ for all $g \in H$ and $x \in Z^+$, where $\widetilde{\rho}_k = F_{\chi_k}/\|F_{\chi_k}\|$ maps $Z^+$ equivariantly into the standard free $C_{p^k}$-action on $S^{2M-1}$ covering the lens space $L^{2M-1}(p^k) = S^{2M-1}/C_{p^k}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is immediate from $\|hx - x\| \le 2D$ on $\Omega$ and linear interpolation $(1-v)F_0(x) + vx$. For~(2), change of variable $u = hg$ in~\eqref{eq:fchi} using translation invariance of Haar measure gives
+\[
+F_{\chi_k}(gx) = \int_H \overline{\chi_k(u g^{-1})}\,\Phi(ux)\,d\mu_H(u) = \chi_k(g)\,F_{\chi_k}(x).
+\]
+To choose $\Phi$ so that $F_{\chi_k}$ is nowhere zero on $Z^+$, fix any $x_0 \in Z^+$. Every closed subgroup of $H \cong \Zp$ has the form $p^r H$ ($r \ge 0$) or $\{0\}$. Since $x_0 \notin \Fix(p^{k-1}H)$, its stabilizer $H_{x_0}$ cannot contain $p^{k-1}H$, and therefore $H_{x_0} \subseteq p^k H$. It follows that the $p^k$ compact coset orbits $K_a(x_0) = (a + p^k H)x_0 \subset \R^n$ ($0 \le a < p^k$) are pairwise disjoint: if $(a + h_1)x_0 = (b + h_2)x_0$ with $h_1,h_2 \in p^k H$, then $(a - b) + (h_1 - h_2) \in H_{x_0} \subseteq p^k H$, forcing $a \equiv b \pmod{p^k}$.
+
+Pick a smooth bump function $\phi_{x_0} \in C^\infty_c(\R^n, [0,1])$ equal to $1$ on a neighborhood of $K_0(x_0) = (p^k H)x_0$ and equal to $0$ on a neighborhood of $\bigcup_{a=1}^{p^k-1} K_a(x_0)$. Evaluating~\eqref{eq:fchi} on $\phi_{x_0}$ at $x_0$ gives
+\[
+\int_H \overline{\chi_k(h)}\,\phi_{x_0}(hx_0)\,d\mu_H(h)
+= \sum_{a=0}^{p^k-1} \chi_k(a)^{-1} \int_{a + p^k H} \phi_{x_0}(hx_0)\,d\mu_H(h)
+= \mu_H(p^k H) = \frac{1}{p^k} > 0.
+\]
+By continuity on $Z^+$, this scalar integral has modulus exceeding $(2p^k)^{-1}$ on an open neighborhood $U_{x_0} \subset Z^+$ of $x_0$. Compactness of $Z^+$ supplies a finite subcover $U_{x_1},\dots,U_{x_M}$; setting $\Phi = (\phi_{x_1},\dots,\phi_{x_M})$ gives $\|F_{\chi_k}(x)\| > (2p^k)^{-1} > 0$ for all $x \in Z^+$.
+\end{proof}
+
+\section{Single-lens $p^k$-divisibility of equivariant signatures}
+\label{sec:single-lens}
+
+In~\cite[Lemma~3.1 and Theorem~4.3]{dabrowski2026}, working over a free $C_p$-space yields only single-$p$ divisibility $\Phi_{p^a}(1) = p \mid \sigma(V_i, b_i)$. Single-$p$ divisibility fails whenever a factor of $2$ enters at $p = 2$ (as in Section~\ref{sec:karoubi-free} below) and fails on non-resolvable Bryant--Ferry--Mio--Weinberger generalized manifolds~\cite{bfmw1996} whenever an odd prime $p$ divides the Quinn resolution index $I(X) \equiv 1 \pmod{8}$ (for example $I(X) = 9$ at $p = 3$). Remarkably, replacing $C_p$ by the single lens-space quotient $L^{2M-1}(p^k) = S^{2M-1}/C_{p^k}$ supplied by Theorem~\ref{thm:fourier-haar} upgrades divisibility from $p$ to $p^k$ in one step, without taking products of $k$ spheres.
+
+\begin{theorem}[Single-lens $p^k$-divisibility]
+\label{thm:single-lens-pk}
+Fix $k \ge 1$ and let $G = C_{p^a} = \langle g \rangle$ with $a \ge k$ and index-$p^k$ subgroup $Q = \langle g^{p^k} \rangle$, so that $G/Q \cong C_{p^k}$. Let $\tau_k = \Q[G/Q]$ carry its orthonormal permutation form.
+\begin{enumerate}
+\item If $(V,b)$ is a nonsingular $G$-invariant symmetric rational form satisfying $(p^k - \tau_k)^s [V,b] = 0$ in $L_4^p(\Q[G])$ for some $s \ge 1$, then its ordinary integer signature satisfies $p^k \mid \sigma(V,b)$.
+\item Consequently, for any sequence $G_i = C_{p^{a_i}}$ ($a_i \ge k$) acting through $C_{p^k}$ on the free $C_{p^k}$-sphere $T_k = S^{2M-1}$, every class $\alpha \in L_4(\mathcal{A}_{\mathbf{G}}(T_k))$ has signature tail eventually divisible by $p^k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), evaluate the complex equivariant signature character $\Sign_G(V,b) = \sum_{j=0}^{p^a-1} m_j \chi_j \in R_\C(G)$ ($m_j \in \Z$, $\chi_j(g) = \zeta_{p^a}^j$) at each power $g^{p^r}$ for $0 \le r \le k-1$. Because $r < k$, $g^{p^r} \notin Q$, so left translation by $g^{p^r}$ permutes the $p^k$ cosets $G/Q$ without fixed points. Its permutation character therefore vanishes: $\chi_{\tau_k}(g^{p^r}) = 0$ for every $0 \le r \le k-1$. Applying $\Sign_G$ to $(p^k - \tau_k)^s [V,b] = 0$ at $g^{p^r}$ yields
+\[
+\bigl(p^k - \chi_{\tau_k}(g^{p^r})\bigr)^s \Sign_G(V,b)(g^{p^r}) = p^{ks} \Sign_G(V,b)(g^{p^r}) = 0,
+\]
+so the integer polynomial $F(t) = \sum_{j=0}^{p^a-1} m_j t^j \in \Z[t]$ vanishes at the primitive $p^{a-r}$-th root of unity $\zeta_{p^{a-r}} = \zeta_{p^a}^{p^r}$ for all $r = 0, 1, \dots, k-1$. The cyclotomic polynomials $\Phi_{p^a}(t), \Phi_{p^{a-1}}(t), \dots, \Phi_{p^{a-k+1}}(t)$ are distinct monic irreducible polynomials in $\Q[t]$; by Gauss's lemma, their product
+\[
+\prod_{r=0}^{k-1} \Phi_{p^{a-r}}(t) = \frac{t^{p^a} - 1}{t^{p^{a-k}} - 1} = \sum_{c=0}^{p^k - 1} t^{c p^{a-k}}
+\]
+divides $F(t)$ in $\Z[t]$. Evaluating at $t = 1$ gives $p^k \mid F(1) = \sigma(V,b)$.
+
+For~(2), over any compact subset $U \subset L^{2M-1}(p^k)$ inside an open covering trivialization of $T_k \to L^{2M-1}(p^k)$, a $C_{p^k}$-equivariant sheet label $c : T_{k,U} \to C_{p^k}$ defines a zero-propagation orthogonal equivariant isometry $\tau_{i,k} \otimes (-) \cong \mathrm{id}^{\oplus p^k}$, killing $\nu_k = p^k\,\mathrm{id} - \tau_{i,k} \otimes (-)$ locally. Mayer--Vietoris induction over a fixed finite trivializing cover $U_1,\dots,U_s$ of $L^{2M-1}(p^k)$ gives $\nu_k^s = 0$ on $L_4(\mathcal{A}_{\mathbf{G}}(T_k))$, and~(1) applies to each extracted coordinate form $(V_i, b_i)$.
+\end{proof}
+
+\section{Karoubi-free reflection and an explicit $4 \times 2$ free-module Lagrangian}
+\label{sec:karoubi-free}
+
+In~\cite[\S5 and \S11]{dabrowski2026}, the homotopy action $A_{g,i}$ of $G_i = H/K_i$ ($|G_i| = q_i = p^{a_i}$) on the compressed rational chain complex $(C_i, \widehat{\phi}_i)$ of $S^n \times \CP^2$ defines a graph operator
+\[
+E_i = \frac{1}{q_i} \sum_{g \in G_i} A_{g,i} \otimes R_{g^{-1}} \quad \text{on } \mathcal{C}_i = C_i \otimes \Q[G_i], \qquad \Phi_i = \widehat{\phi}_i \otimes 1,
+\]
+satisfying $E^2 \simeq E$ and $E\Phi \simeq \Phi E^\vee$ in the uncompleted exterior quotient $\mathcal{B}_{\mathbf{G},Z}(T_k \times S^n)$. Instead of passing to the Karoubi idempotent completion $\operatorname{Kar}\mathcal{B}_{\mathbf{G},Z}$ and invoking Balmer--Schlichting splitting~\cite{balmerschlichting2001} to isolate an abstract corner object, we stay entirely on the free based modules $\mathcal{C}_i$ and twist $\Phi$ by the reflection $2E - \mathrm{id}$, adapting the involution device of~\cite[Definition~6.3]{openai2026}.
+
+\begin{theorem}[Karoubi-free reflection and $4 \times 2$ Lagrangian equivalence]
+\label{thm:karoubi-free}
+Let $\mathcal{Q}$ be a rational additive category with involution, $(C, \phi)$ a bounded symmetric Poincar\'e complex in degrees $[0,N]$ with homotopy inverse $b$, and $\mathcal{C} = C \otimes \Q[G]$ ($|G| = q$) with $\Phi = \phi \otimes 1$. Suppose a chain map $E : \mathcal{C} \to \mathcal{C}$ satisfies $E^2 \simeq E$ and $E\Phi \simeq \Phi E^\vee$ in $K^b(\mathcal{Q})$.
+\begin{enumerate}
+\item The symmetrized reflection structure
+\[
+\Phi_{\mathrm{refl}} := \tfrac{1}{2}\bigl((2E - 1)\Phi + \Phi(2E^\vee - 1)\bigr) : \mathcal{C}^{N-*} \longrightarrow \mathcal{C}
+\]
+is a strict symmetric chain map on the free module $\mathcal{C}$ itself, chain-homotopic to $(2E - 1)\Phi$, with explicit chain-homotopy inverse $(b \otimes 1)(2E - 1)$. Hence
+\[
+\widetilde{\mathfrak{d}} := [\mathcal{C}, \Phi/2] + [\mathcal{C}, \Phi_{\mathrm{refl}}/2] \in L_N(\mathcal{Q})
+\]
+is defined directly on free modules without Karoubi completion or idempotent splitting.
+\item Suppose a duality-preserving forgetting functor $U$ sends $E$ to a split projection $E \simeq v u$, where $v : C \to \mathcal{C}$ and $u : \mathcal{C} \to C$ are chain maps satisfying $u v \simeq 1_C$ and $\Phi u^\vee \simeq q\,v\phi$ (written in symmetric bilinear form notation on a vector space model as $u v = 1_C$, $v u = E$, $B E = E^T B$, and $B v = u^T b_0$ with $b_0 = v^T B v = q^{-1} b_C$). On the four-block free module $\mathcal{C} \oplus \mathcal{C} \oplus C \oplus C$ equipped with $\mathbf{B} = \operatorname{diag}(B,\, B(2vu - 1),\, -b_0,\, -b_0)$, the block map
+\begin{equation}
+\label{eq:iota}
+\iota = \begin{pmatrix} 1 & 0 \\ 1 - vu & v \\ u & 0 \\ 0 & 1 \end{pmatrix} : \mathcal{C} \oplus C \longrightarrow \mathcal{C} \oplus \mathcal{C} \oplus C \oplus C
+\end{equation}
+has strict left inverse $\pi_{\mathrm{left}} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}$ and is a metabolic Lagrangian ($\iota^T \mathbf{B} \iota = 0$ and $(\operatorname{im}\iota)^\perp = \operatorname{im}\iota$). Consequently $U_* \widetilde{\mathfrak{d}} = 2\,[C, q^{-1}\phi/2]$, and after slicing $S^n \times \CP^2$ along $n$ equators its ordinary signature at every stage $i$ equals $+2$ (since $q_i^{-1} > 0$ preserves eigenvalue signs over $\R$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $T\Phi = \Phi$ implies $T((2E-1)\Phi) = \Phi(2E^\vee - 1)$, so $\Phi_{\mathrm{refl}}$ is strictly symmetric and $\Phi_{\mathrm{refl}} - (2E-1)\Phi = -\frac{1}{2}(E\Phi - \Phi E^\vee) \simeq 0$. Since $(2E-1)^2 = 1 + 4(E^2 - E) \simeq 1$, $(b \otimes 1)(2E - 1)$ is a two-sided homotopy inverse to $\Phi_{\mathrm{refl}}$ on $\mathcal{C}$.
+
+For~(2), check first that $\pi_{\mathrm{left}} \iota = \mathrm{id}_{\mathcal{C} \oplus C}$ holds identically. For $(z,w) \in \mathcal{C} \oplus C$, put $(x_1, x_2, c_3, c_4) = \iota(z,w) = (z,\, (1-vu)z + vw,\, uz,\, w)$. Using $E = vu$, $E^2 = E$, $(2E-1)v = v$, and $(2E-1)(1-E) = -(1-E)$, we compute
+\begin{align*}
+\langle x_1, B x_1 \rangle &= \langle uz, b_0(uz) \rangle + \langle (1-E)z, B(1-E)z \rangle, \\
+\langle x_2, B(2E-1) x_2 \rangle &= \langle w, b_0 w \rangle - \langle (1-E)z, B(1-E)z \rangle.
+\end{align*}
+Adding these cancels the $(1-E)z$ terms identically, leaving $\langle uz, b_0(uz) \rangle + \langle w, b_0 w \rangle$, which cancels $-\langle c_3, b_0 c_3 \rangle - \langle c_4, b_0 c_4 \rangle = -\langle uz, b_0(uz) \rangle - \langle w, b_0 w \rangle$. Hence $\iota^T \mathbf{B} \iota = 0$. Conversely, suppose $(x_1, x_2, c_3, c_4) \in (\operatorname{im}\iota)^\perp$. Testing against $(0,w)$ gives $\langle x_2, B v w \rangle = \langle c_4, b_0 w \rangle$; since $Bv = u^T b_0$ and $b_0$ is nonsingular, $c_4 = u x_2$. Testing against $(z,0)$ gives $\langle x_1 - (1-vu)x_2 - v c_3, Bz \rangle = 0$ for all $z$, so $x_1 = (1-vu)x_2 + v c_3$. Setting $z_* = x_1$ and $w_* = c_4 = u x_2$, one verifies $u z_* = c_3$ and $(1-vu)z_* + v w_* = (1-vu)x_2 + vu x_2 = x_2$, so $(x_1, x_2, c_3, c_4) = \iota(z_*, w_*)$. In the chain-homotopy setting of~\cite[Lemma~5.2]{dabrowski2026}, $v = E j_1$ and $u = q \pi_1 E$ satisfy the same identities up to $S^n$-small homotopies (since $f \circ \widehat{h}_g = f$ has zero sphere displacement), giving a controlled quadratic cobordism in $\mathcal{B}_{\mathbf{1},Z_0}(S^n)$. Finally, scaling $\phi_{\CP^2}$ by the positive rational scalar $q_i^{-1} = p^{-a_i} > 0$ leaves its real eigenvalue $+q_i^{-1} > 0$ positive, so Sylvester's law of inertia gives $\sigma([C_*(\CP^2;\Q), q_i^{-1}\phi_{\CP^2}/2]^{\oplus 2}) = 1 + 1 = 2$.
+\end{proof}
+
+\begin{corollary}[Unified arithmetic finish for odd primes, $p=2$, and Quinn index $I(X)$]
+\label{cor:finish}
+Relative to the shrinking-mesh carrier, compression, and sequence-tail localization framework of~\cite[\S\S2--3, 6--10, 12]{dabrowski2026} over $T_k = S^{2M-1}$, combining Theorems~\ref{thm:fourier-haar}, \ref{thm:single-lens-pk}, and~\ref{thm:karoubi-free} produces a class in $L_4(\mathcal{A}_{\mathbf{G}}(T_k))$ whose signature tail is constantly $+2$ and eventually divisible by $p^k$:
+\begin{itemize}
+\item For every odd prime $p \ge 3$, setting $k = 1$ gives $2 \in p\Z$, a contradiction.
+\item For $p = 2$, setting $k = 2$ gives $2 \in 4\Z$, a contradiction.
+\item On a non-resolvable generalized $n$-manifold $X$ of Quinn resolution index $I(X) \neq 0$ (assuming $\varepsilon$-Poincar\'e chain approximations), choosing $p^k > 2|I(X)|$ gives $2 I(X) \in p^k \Z$, a contradiction for every prime $p$.
+\end{itemize}
+\end{corollary}
+
+\begin{remark}[Why sequence propagation still resists single-stage norm squeezing]
+In~\eqref{eq:iota}, the row block $u = \sum_{g \in G_i} A_{g,i}$ sums $q_i = p^{a_i}$ blocks of size $O(1)$: its Euclidean operator norm grows as $\|u\|_2 = \sqrt{q_i} = p^{a_i/2} \to \infty$ even though its geometric $S^n$-propagation vanishes identically ($f(\widehat{h}_g x) = f(x)$). Norm-bounded Banach squeezing at a single finite index $i$ therefore collides with $\sqrt{q_i}$, explaining geometrically why propagation-only sequence categories remain the natural home for the PL chain route unless norm-free controlled $L$-theory stability is established independently of $|G_i|$.
+\end{remark}
+
+\section*{Acknowledgments and AI disclosure}
+This research note was developed by the author in partnership with AI coding and reasoning tools in Cursor (using Grok, Anthropic, and OpenAI models) under the author's mathematical direction, following up on the author's 1980 SUNY Binghamton dissertation on $p$-adic transformation groups. Computational verification scripts for Theorems~\ref{thm:4d-counterexample}--\ref{thm:karoubi-free} (including exact rational Gaussian elimination of the $4 \times 2$ Lagrangian~\eqref{eq:iota} and Atiyah--Singer cotangent checks) are archived in \texttt{scripts/fourier\_haar\_geometric\_note\_checks.py} at \url{https://github.com/ajjcoppola/hilberts-5th-oai}. Errors remain the author's.
+
+\begin{thebibliography}{99}
+
+\bibitem{atiyahsinger1968}
+M.~F.\ Atiyah and I.~M.\ Singer,
+\emph{The index of elliptic operators: III},
+Ann.\ of Math.\ (2) \textbf{87} (1968), 546--604.
+
+\bibitem{balmerschlichting2001}
+P.~Balmer and M.~Schlichting,
+\emph{Idempotent completion of triangulated categories},
+J.\ Algebra \textbf{236} (2001), 819--834.
+
+\bibitem{bfmw1996}
+J.~Bryant, S.~Ferry, W.~Mio, and S.~Weinberger,
+\emph{Topology of homology manifolds},
+Ann.\ of Math.\ (2) \textbf{143} (1996), 435--467.
+
+\bibitem{dabrowski2026}
+A.~Dabrowski (with AI agents),
+\emph{Integral tail signatures and the Hilbert--Smith conjecture},
+preprint, October 8, 2026, \url{https://github.com/adbrw/HS_proof}.
+
+\bibitem{newman1931}
+M.~H.~A.\ Newman,
+\emph{A theorem on periodic transformations of spaces},
+Quart.\ J.\ Math.\ Oxford \textbf{2} (1931), 1--8.
+
+\bibitem{openai2026}
+OpenAI,
+\emph{The Hilbert--Smith conjecture in every finite dimension},
+preprint, September 23, 2026.
+
+\bibitem{pardon2013}
+J.~Pardon,
+\emph{The Hilbert--Smith conjecture for three-manifolds},
+J.\ Amer.\ Math.\ Soc.\ \textbf{26} (2013), 879--899 (\texttt{arXiv:1112.2324}).
+
+\bibitem{pardon2019}
+J.~Pardon,
+\emph{The Hilbert--Smith conjecture for two-manifolds} (expository note on Newman's theorem),
+2019.
+
+\bibitem{raymondscott1977}
+F.~Raymond and L.~L.\ Scott,
+\emph{Failure of Nielsen's theorem in higher dimensions},
+Arch.\ Math.\ (Basel) \textbf{29} (1977), 643--654.
+
+\bibitem{roberts1975}
+J.~W.\ Roberts,
+\emph{Pointwise finite families of mappings},
+Canad.\ Math.\ Bull.\ \textbf{18} (1975), 767--768.
+
+\end{thebibliography}
+
+\end{document}
