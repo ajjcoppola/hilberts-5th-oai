@@ -30,6 +30,10 @@ Both 2026 arguments sit in the same family — **integrality versus $p$-divisibi
 
 | Deliverable | Path |
 |-------------|------|
+| **Summary of actual results & proof threads (MD + PDF)** | [`docs/RESULTS_AND_PROOF_THREADS_SUMMARY.md`](docs/RESULTS_AND_PROOF_THREADS_SUMMARY.md), [`PDF`](docs/RESULTS_AND_PROOF_THREADS_SUMMARY.pdf) |
+| **Vocabulary & definitional appendix (42 entries, MD + PDF)** | [`docs/VOCABULARY_DEFINITIONAL_APPENDIX.md`](docs/VOCABULARY_DEFINITIONAL_APPENDIX.md), [`PDF`](docs/VOCABULARY_DEFINITIONAL_APPENDIX.pdf) |
+| **Lean 4 formal validation roadmap (`CoppolaHS` v2)** | [`docs/LEAN_VALIDATION_PLAN.md`](docs/LEAN_VALIDATION_PLAN.md), [`lean/CoppolaHS/`](lean/CoppolaHS/) |
+| **Three 1-hour graduate / conference / co-author slide decks (HTML + PDF)** | [`presentations/README.md`](presentations/README.md) ([`Talk 1 PDF`](presentations/talk1-free-rn-spectral/talk1-free-rn-spectral.pdf), [`Talk 2 PDF`](presentations/talk2-pardon-fourier-haar/talk2-pardon-fourier-haar.pdf), [`Talk 3 PDF`](presentations/talk3-hm-boundary-lean/talk3-hm-boundary-lean.pdf)) |
 | Paper PDF / TeX | [`papers/padic-homology-manifolds/`](papers/padic-homology-manifolds/) |
 | **Fourier–Haar geometric crux research note (PDF / TeX / checks)** | [`papers/fourier-haar-geometric-crux/`](papers/fourier-haar-geometric-crux/), [`docs/FOURIER_HAAR_GEOMETRIC_NOTE.md`](docs/FOURIER_HAAR_GEOMETRIC_NOTE.md) |
 | **Free $\mathbb{Z}_p$ on $\mathbb{R}^N$ ($N\ge 6$) geometric-spectral paper (PDF / TeX / 5-tick harness)** | [`papers/free-rn-geometric-hs/`](papers/free-rn-geometric-hs/), [`docs/FREE_RN_GEOMETRIC_SPECTRAL_PROOF.md`](docs/FREE_RN_GEOMETRIC_SPECTRAL_PROOF.md), [`docs/figures/free_rn_spectral/`](docs/figures/free_rn_spectral/) |

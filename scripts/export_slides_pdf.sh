@@ -51,4 +51,16 @@ export_one \
   "padic-homology-2026/index.html" \
   "$ROOT/presentations/padic-homology-2026/padic-homology-2026.pdf"
 
+export_one \
+  "talk1-free-rn-spectral/index.html" \
+  "$ROOT/presentations/talk1-free-rn-spectral/talk1-free-rn-spectral.pdf"
+
+export_one \
+  "talk2-pardon-fourier-haar/index.html" \
+  "$ROOT/presentations/talk2-pardon-fourier-haar/talk2-pardon-fourier-haar.pdf"
+
+export_one \
+  "talk3-hm-boundary-lean/index.html" \
+  "$ROOT/presentations/talk3-hm-boundary-lean/talk3-hm-boundary-lean.pdf"
+
 echo "Done."

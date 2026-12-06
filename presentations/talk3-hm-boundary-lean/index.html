@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<!-- AI disclaimer: AI-assisted / AI-generated using Cursor (Grok, Anthropic, OpenAI models) under the direction of Alan J. Coppola. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Talk 3 — Generalized Manifolds HM-1..HM-6 & Lean 4 Validation Roadmap</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --r-main-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --r-heading-font: "Iowan Old Style", Palatino, Georgia, serif;
+      --r-main-color: #1a1a1a;
+      --accent: #8b3a2a;
+      --blue: #3d5a80;
+      --green: #2f6b4f;
+    }
+    .reveal { font-size: 26px; background: #faf8f5; }
+    .reveal .slides { text-align: left; }
+    .reveal h1, .reveal h2, .reveal h3 { color: var(--accent); text-transform: none; line-height: 1.18; }
+    .reveal h2 { font-size: 1.55em; }
+    .reveal h3 { font-size: 1.22em; margin-bottom: 0.35em; }
+    .reveal .title-slide { text-align: center; }
+    .reveal .subtitle { color: #4a453f; font-size: 0.82em; margin-top: 0.3em; }
+    .reveal .meta { color: #666; font-size: 0.66em; margin-top: 0.8em; }
+    .reveal .act-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.54em; letter-spacing: 0.07em; text-transform: uppercase;
+      color: #6b635b; border-bottom: 1px solid #ddd6cc; padding-bottom: 0.22em; margin-bottom: 0.45em;
+    }
+    .reveal .badge {
+      display: inline-block; padding: 0.08em 0.48em; border-radius: 3px;
+      font-size: 0.62em; font-weight: bold; margin-right: 0.35em; vertical-align: middle;
+    }
+    .reveal .badge.unc { background: #d5e8dc; color: #1f5138; border: 1px solid #2f6b4f; }
+    .reveal .badge.rel { background: #d6e4f0; color: #264060; border: 1px solid #3d5a80; }
+    .reveal .badge.opn { background: #efe4c6; color: #7a5c12; border: 1px solid #b08d3a; }
+    .reveal .box {
+      background: #f3efe8; border-left: 4px solid var(--accent);
+      padding: 0.48em 0.75em; margin: 0.4em 0; font-size: 0.84em;
+    }
+    .reveal .thm {
+      background: #eaf2ee; border-left: 4px solid var(--green);
+      padding: 0.48em 0.75em; margin: 0.4em 0; font-size: 0.84em;
+    }
+    .reveal .def {
+      background: #ebf1f6; border-left: 4px solid var(--blue);
+      padding: 0.48em 0.75em; margin: 0.4em 0; font-size: 0.84em;
+    }
+    .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9em; align-items: start; }
+    .reveal .fig-wrap { text-align: center; margin: 0.25em 0; }
+    .reveal .fig-wrap img {
+      max-height: 455px; max-width: 98%; width: auto; height: auto;
+      border: 1px solid #dfd9cf; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .reveal .fig-cap { font-size: 0.60em; color: #5a534c; margin-top: 0.2em; text-align: center; }
+    .reveal table { font-size: 0.66em; width: 100%; border-collapse: collapse; margin: 0.35em 0; }
+    .reveal th, .reveal td { border-bottom: 1px solid #d8d1c7; padding: 0.32em 0.45em; text-align: left; }
+    .reveal th { background: #efeae1; color: #1a1a1a; }
+    .reveal ul, .reveal ol { font-size: 0.84em; line-height: 1.38; margin-left: 1.1em; }
+    .reveal li { margin-bottom: 0.28em; }
+    .reveal .small { font-size: 0.68em; color: #555; }
+    .reveal .footer-disc {
+      position: absolute; bottom: 8px; left: 16px; right: 110px;
+      font-size: 11px; color: #8a8279; z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="title-slide">
+        <h2>Where $p$-Adic Exclusion Stops</h2>
+        <p class="subtitle">Generalized Manifolds HM-1..HM-6, Quinn Index Arithmetic, and the Lean 4 Validation Roadmap</p>
+        <p class="meta"><strong>Alan J. Coppola</strong> (SUNY Binghamton Ph.D. 1980 · <code>ajjc@optngn.com</code>)<br/>
+        Co-Author Workshop Seminar (Geometric Topology &amp; Formal Verification) · 60-Minute Lecture (50 min + 10 min Q&amp;A)<br/>
+        Repository: <code>github.com/ajjcoppola/hilberts-5th-oai</code></p>
+        <aside class="notes">Co-author recruitment lecture: designed for specialists in generalized/homology manifolds, cohomological dimension (Edwards-Walsh/Dranishnikov), and Lean 4 / Mathlib formalization.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Counterexamples & HM-1..HM-6</span><span>00–04 min</span></div>
+        <h3>Workshop Roadmap: Two Co-Author Tracks</h3>
+
+        <div class="cols">
+          <div>
+            <ol>
+              <li><strong>Act I (00–12m):</strong> Stress-testing Hilbert–Smith proofs against sponges, solenoids, Raymond–Williams compacta, and HM-1..HM-6.</li>
+              <li><strong>Act II (12–25m):</strong> Nowhere-Euclidean BFMW generalized manifolds (HM-5): why single-$p$ breaks at $I(X)=9, p=3$ and how single-lens $p^k$ wins.</li>
+              <li><strong>Act III (25–38m):</strong> Simplicial inverse-limit no-go (U9.3) &amp; Open Frontier O1: HM-6 ($\dim_{\mathbb{Z}}=n, \dim=\infty$) Borel-join Edwards–Walsh tower.</li>
+              <li><strong>Act IV (38–50m + 10m Q&amp;A):</strong> Lean 4 formalization plan (<code>lean/CoppolaHS</code> v2, Tiers 1–5, strict 3-axiom gate).</li>
+            </ol>
+          </div>
+          <div class="box">
+            <strong>Why Test Beyond Manifolds?</strong><br/>
+            Any purported proof of Hilbert–Smith that also excludes Menger sponges, solenoids, or Raymond–Williams compacta is <strong>false</strong> (like McAuley 2001). Mapping the exact boundary isolates which Euclidean axioms carry the load!
+          </div>
+        </div>
+        <aside class="notes">Explain the 'reverse-verification by counterexample' philosophy from Pólya and Binghamton seminar tradition.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Counterexamples & HM-1..HM-6</span><span>04–08 min</span></div>
+        <h3>The $p$-Adic Solenoid &amp; Non-Manifold Sanity Models</h3>
+
+        <div class="cols">
+          <div class="fig-wrap">
+            <img src="../shared-figures/blog_padic_solenoid.png" alt="p-adic solenoid" />
+            <div class="fig-cap">Model M2: $p$-adic solenoid $\Sigma_p = \varprojlim S^1$, free $\mathbb{Z}_p$-action with orbit $S^1$.</div>
+          </div>
+          <div>
+            <ul>
+              <li><strong>M1 (Menger $\mu^n$):</strong> Free $\mathbb{Z}_p$-actions exist (Anderson / Dranishnikov); lacks Euclidean charts &amp; local duality.</li>
+              <li><strong>M2 (Solenoid $\Sigma_p$):</strong> Locally Cantor $\times (-1,1)$; fails local connectedness $lc^0$.</li>
+              <li><strong>M3 (Raymond–Williams $X_n$):</strong> Realizes $\dim X_n = n$ and $\dim(X_n/\mathbb{Z}_p) = n+2$ — proving Yang's $n+2$ jump alone never yields a contradiction!</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Both 2026 preprints stop cleanly before reaching M1, M2, M3 because chart/duality hypotheses fail first.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Counterexamples & HM-1..HM-6</span><span>08–12 min</span></div>
+        <h3>The Six-Class Generalized Manifold Landscape (HM-1..HM-6)</h3>
+
+        <div class="fig-wrap">
+          <img src="../shared-figures/chart2_hm1_to_hm6_landscape.png" alt="HM-1 to HM-6 landscape" />
+          <div class="fig-cap">Complete classification of $p$-adic exclusion across weakened homology and cohomology manifolds.</div>
+        </div>
+        <aside class="notes">Walk row-by-row from HM-1 (red counterexamples) through HM-5 (green Quinn-index separation) to HM-6 (gold open frontier).</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Quinn Index & HM-5 Separation</span><span>12–16 min</span></div>
+        <h3>Explicit Counterexamples HM-1 &amp; HM-2 vs. Reductions HM-3 &amp; HM-4</h3>
+
+        <ul>
+          <li><span class="badge unc">HM-1</span> <strong>Drop $clc_{\mathbb{Z}}$ / $\mathbb{F}_p$-regularity:</strong> Because $\check{H}^*(\mathbb{Z}_p;\mathbb{Q}) = \mathbb{Q}$, Cantor-fibered Vietoris maps over $\mathbb{Q}$ give $\mathbb{Q}$-cm counterexamples (Raymond 1965).</li>
+          <li><span class="badge unc">HM-2</span> <strong>Shrinking-Necklace Bouquet:</strong> Spheres $S^{2m-1}$ of radius $2^{-i}$ tangent at $x_\infty$ with $\mathbb{Z}_p \twoheadrightarrow C_{p^i}$; faithful &amp; continuous, failing local $H_{2m-1}$ only at $x_\infty$.</li>
+          <li><span class="badge rel">HM-3</span> <strong>Polyhedral $L$-hm:</strong> $X - |K^{(n-2)}|$ is a dense, connected, $\mathrm{Homeo}(X)$-invariant topological $n$-manifold!</li>
+          <li><span class="badge rel">HM-4</span> <strong>Resolvable ENR $\mathbb{Z}$-hm ($I(X)=1$):</strong> By Daverman (1980) + Edwards–Quinn, $X \times \mathbb{R}^2$ is a genuine topological $(n+2)$-manifold!</li>
+        </ul>
+        <aside class="notes">Point out how surprising Daverman + Edwards-Quinn is on HM-4: even if X has NO manifold points at all (ghastly generalized manifold), X x R^2 IS a topological manifold when I(X) = 1!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Quinn Index & HM-5 Separation</span><span>16–21 min</span></div>
+        <h3>HM-5 Crown Jewel: Nowhere-Euclidean BFMW Spaces ($I(X) \neq 1$)</h3>
+
+        <div class="def">
+          <strong>Bryant–Ferry–Mio–Weinberger (1996):</strong> For $n \ge 6$, there exist compact ENR $\mathbb{Z}$-homology $n$-manifolds $X$ with $X_{\mathrm{man}} = \varnothing$ and arbitrary <strong>Quinn resolution index</strong> $I(X) \equiv 1 \pmod 8$ ($I(X) \in \{\dots,-7, 1, 9, 17, 25,\dots\}$). Since $I(X\times Y) = I(X)I(Y)$, $X\times Y$ is <em>never</em> a manifold when $I(X) \neq 1$!
+        </div>
+        <div class="thm">
+          <span class="badge unc">THEOREM U9.2</span> <strong>Single-$p$ Arithmetic Fails When $p \mid I(X)$:</strong>
+          Slicing $X \times \mathbb{CP}^2$ yields scalar signature $I(X)$. Dabrowski's single-$C_p$ detector gives only $\Phi_{p^a}(1) = p \mid \sigma$: for <strong>$I(X) = 9, p = 3$</strong> or <strong>$I(X) = 25, p = 5$</strong>, $I(X) \in p\mathbb{Z}$ holds with <em>no contradiction</em>!
+        </div>
+        <aside class="notes">This was our first Lean-verified arithmetic discovery in QuinnIndex.lean + CyclotomicTower.lean!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Quinn Index & HM-5 Separation</span><span>21–25 min</span></div>
+        <h3>Two Repairs on HM-5: ENR Retract Summands &amp; Single-Lens $p^k$</h3>
+
+        <div class="cols">
+          <div class="box">
+            <strong>Repair A (OpenAI Rephrase):</strong><br/>
+            Keep target $S^d$ standard; replace source by $\widehat{M} = X \times S^{d-n}$. Since $\widehat{M}$ is a retract of a finite polyhedron $B$ and $\mathcal{T}(S^d)$ is idempotent-complete, $Rf_{t*}\underline{\mathbb{C}}_{\widehat{M}} \in \mathcal{T}(S^d)$ without triangulation, dividing $4 I(X)$ by $p^k > 4|I(X)|L_d$.
+          </div>
+          <div class="thm">
+            <strong>Repair B (Our Single-Lens $p^k$, Thm U4):</strong><br/>
+            Using our Fourier–Haar map into $L^{2M-1}(p^k)$ with $p^k > 2|I(X)|$, single-lens cyclotomic divisibility forces $p^k \mid 2 I(X)$ — killing $I(X)=9$ at $p=3, k=3$ ($27 \nmid 18$)!
+          </div>
+        </div>
+        <aside class="notes">Both repairs kill every nonzero Quinn index I(X) != 0 across all primes p.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Inverse-Limit No-Go & Open HM-6</span><span>25–30 min</span></div>
+        <h3>Theorem U9.3: Bounded-Dimension Simplicial Inverse-Limit No-Go</h3>
+
+        <div class="thm">
+          <span class="badge unc">UNCONDITIONAL</span> <strong>Theorem U9.3 (Simplicial Bonding Fiber Obstruction):</strong>
+          In any bounded-dimension simplicial inverse limit $X = \varprojlim (E_i, \pi_i)$ with compatible $C_{p^i}$-actions where the step kernel $K_i \cong C_p$ acts freely on regular point-inverse fibers $F_x = \pi_i^{-1}(x)$:
+          <ol>
+            <li><strong>$\dim F_x = 0$ ($p$ points):</strong> Limit has Cantor fibers $\implies$ fails $lc^0$ (solenoid).</li>
+            <li><strong>Connected acyclic $F_x$:</strong> Impossible! $\mathbb{F}_p$-acyclic violates Smith's theorem; $\mathbb{Q}$-acyclic finite complex violates Lefschetz/Euler $1 = \chi(F_x) = p\,\chi(F_x/C_p) \equiv 0 \pmod p$!</li>
+            <li><strong>$\chi(F_x) \equiv 0 \pmod p$ with positive cycles:</strong> Kills local $H_n$ (sponge / RW).</li>
+          </ol>
+        </div>
+        <aside class="notes">That Euler characteristic calculation 1 == 0 mod p explains in two lines why nobody since Raymond-Williams (1963) ever built a bounded-dim cohomology manifold counterexample!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Inverse-Limit No-Go & Open HM-6</span><span>30–35 min</span></div>
+        <h3>Open Frontier O1: Class HM-6 ($\dim_{\mathbb{Z}} X = n < \infty, \dim X = \infty$)</h3>
+
+        <ul>
+          <li><strong>How HM-6 Escapes Everything:</strong> Relaxing topological covering dimension to $\dim X = \infty$ while keeping $\dim_{\mathbb{Z}} X = n < \infty$ (Edwards–Walsh 1981; Dranishnikov 1988) escapes ENR retract membership, fixed-dimension triangulations, <em>and</em> the bounded-dimension Euler obstruction ($\dim E_i \to \infty$)!</li>
+          <li><strong>Borel-Join Splicing Architecture:</strong> $E_{i+1} = (E_i \Delta_q EW_d) \times_{C_{p^{i+1}}} S^{2m_i-1}$ with growing odd spheres and Edwards–Walsh $(n+2)$-cells bypassing Williams's (1967) torus obstruction.</li>
+          <li><strong>Verified Gates:</strong> Symbolic harness (<code>hm6_equivariant_ew_harness.py</code>, Gates G0–G4) + Stage N2 ($n=5, p=3$ lens cochains) + Lean <code>DranishnikovHM6.lean</code> all <strong>PASS</strong>!</li>
+        </ul>
+        <div class="box">
+          <span class="badge opn">CO-AUTHOR PROBLEM O1</span> Can continuous local degree-$n$ $clc_{\mathbb{Z}}$ Poincaré duality be glued across simplex boundaries $\partial\sigma$ over Yang's $(n+2)$-dimensional orbit space?
+        </div>
+        <aside class="notes">Direct pitch to cohomological-dimension specialists: finite-stage algebra passes; the continuous clc_Z glue is the exact open prize.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Inverse-Limit No-Go & Open HM-6</span><span>35–38 min</span></div>
+        <h3>Orbit Dimension &amp; Quotient-Sheet Reference Map</h3>
+
+        <div class="fig-wrap">
+          <img src="../shared-figures/pb_fig6_orbit_tower_sheets_and_dim.png" alt="Orbit tower and dimension dichotomy" />
+          <div class="fig-cap">Summary of scale-$0$ vs. scale-$1$ behavior on $Z_k$ and the exact $\dim_{\mathbb{Z}}=n+2$ vs. $\dim\in\{n+2,\infty\}$ map.</div>
+        </div>
+        <aside class="notes">Bridge from topology to Act IV (Lean 4 formalization).</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act IV · Lean 4 Validation Plan</span><span>38–43 min</span></div>
+        <h3>Lean 4 Formalization Architecture (<code>lean/CoppolaHS</code> v2)</h3>
+
+        <div class="fig-wrap">
+          <img src="../shared-figures/chart4_lean_tier_architecture.png" alt="Lean 4 tier architecture" />
+          <div class="fig-cap">Compiled baseline + 5-tier formalization roadmap under strict <code>#print axioms</code> gate (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only).</div>
+        </div>
+        <aside class="notes">Walk through the green live row (already compiled in Lake!) and Tiers 1–4.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act IV · Lean 4 Validation Plan</span><span>43–47 min</span></div>
+        <h3>Concrete Lean Modules Ready to Formalize Immediately</h3>
+
+        <table>
+          <tr><th>Tier / Module</th><th>Theorem Certified</th><th>Mathlib Ingredients</th></tr>
+          <tr><td><strong>T1:</strong> <code>SingleLensDivisibility</code></td><td>Thm U4 ($p^k \mid \sigma$; $p\nmid 2$, $4\nmid 2$)</td><td><code>Polynomial.cyclotomic</code>, coset trace $0$</td></tr>
+          <tr><td><strong>T1:</strong> <code>KaroubiFreeLagrangian</code></td><td>Thm U5 ($4\times 2$ $\iota$, $\mathrm{im}\,\iota^\perp = \mathrm{im}\,\iota$)</td><td><code>LinearMap</code>, <code>BilinForm</code> over comm. ring</td></tr>
+          <tr><td><strong>T1:</strong> <code>SpectralFiltrationNilpotence</code></td><td>Thm 5.2 ($\nu=0$ on $E_\infty \Rightarrow \nu^s=0$)</td><td><code>AddSubgroup</code> finite filtration induction</td></tr>
+          <tr><td><strong>T2:</strong> <code>FourManifoldCounterexample</code></td><td>Thm U2.2 ($\Sigma^4$ defect sum $= 1$)</td><td>Exact identity in $\mathbb{Q}(\zeta_p)$ via <code>field_simp; ring</code></td></tr>
+          <tr><td><strong>T3:</strong> <code>FourierHaarLensMap</code> + <code>Walsh1LC</code></td><td>Thms U3 &amp; U1</td><td><code>Measure.haarMeasure</code>, inverse-limit slice</td></tr>
+        </table>
+        <aside class="notes">Highlight Tier 2's neat trick: no trigonometry needed in Lean — write -cot*cot in Q(zeta_p) as rational functions of zeta_p and prove the sum equals 1 by ring!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act IV · Lean 4 Validation Plan</span><span>47–50 min + Q&amp;A</span></div>
+        <h3>Full Program Scoreboard &amp; Collaboration Tracks</h3>
+
+        <div class="fig-wrap">
+          <img src="../shared-figures/chart1_results_status_map.png" alt="Program scoreboard" style="max-height: 350px;" />
+        </div>
+        <p class="small"><strong>Three ways to collaborate:</strong> (1) Cohomological dimension / $clc_{\mathbb{Z}}$ glue on HM-6 (O1); (2) Controlled topological surgery on $\mathbb{R}^N\times\mathbb{CP}^4$ from Edwards–Kirby isotopies (O2); (3) Lean 4 formalization of Tiers 1–4 in <code>lean/CoppolaHS</code>.</p>
+        <aside class="notes">Conclude and open the workshop floor!</aside>
+      </section>
+    </div>
+    <div class="footer-disc">Alan J. Coppola · Talk 3: HM-1..HM-6 Boundary & Lean 4 Roadmap · Press <strong>S</strong> for speaker notes · AI-assisted with Cursor (Grok, Anthropic, OpenAI)</div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.06,
+      hash: true,
+      slideNumber: "c/t",
+      transition: "fade",
+      plugins: [RevealMath.KaTeX, RevealNotes],
+      katex: {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>
