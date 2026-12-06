@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\DeclareMathOperator{\im}{im}
+
+\title{Coherent Covering Sections, Nowhere-$1$-LC Orbit Spaces,\\
+and the Scope of Covering-Tower Obstructions for Free $p$-Adic Actions}
+\author{Alan J.\ Coppola\thanks{%
+Ph.D., State University of New York at Binghamton, 1980 (advisor: Louis~F.\ McAuley).
+Email: \texttt{ajjc@optngn.com}.
+Lean~4 code and figures archived at \url{https://github.com/ajjcoppola/hilberts-5th-oai}.}}
+\date{December 5, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let the group of $p$-adic integers $\Zp$ act continuously and freely on a connected topological $N$-manifold $M^N$ ($N \ge 1$, with primary interest in $N \ge 6$), and let $q : M^N \to Y = M^N/\Zp$ be the orbit map. Using only elementary covering-space theory, compact-group point-set topology, and C.~T.\ Yang's 1960 cohomological dimension theorem---with zero reliance on derived sheaf categories, algebraic $L$-theory, or recent unrefereed manuscripts---we give a six-line coherent-section proof of three results and verify the topological core in Lean~4 (\texttt{Mathlib}). First (Theorem~\ref{thm:main-1lc}), $M^N$ admits no continuous free $\Zp$-action whose orbit space $Y$ is semilocally simply connected ($1$-LC) at even a single point $y_0 \in Y$; unlike the Weak Hilbert--Smith Conjecture, no finite covering-dimension assumption $\dim(Y) < \infty$ is needed. Equivalently, $Y$ is nowhere $1$-LC, which separates $p$-adic orbit maps unconditionally from John J.~Walsh's 1976 light-open Cantor decompositions $M^N \to \R^N$. Second (Theorem~\ref{thm:every-scale}), every nonempty connected open subset $U \subset Y$ carries a nontrivial unbranched $p$-sheeted regular covering, forcing $\check{H}^1(U;\Fp) \neq 0$ and $H_1^{\mathrm{sing}}(U;\Fp) \neq 0$ at every scale. Third (Theorem~\ref{thm:sharpness}), we prove that this covering-section method cannot by itself exclude general non-$1$-LC free $\Zp$-quotients in dimension $N \ge 6$: every hypothesis of the method holds verbatim on the $N$-dimensional Menger compactum $\mu^N$ ($N \ge 6$), which is locally $(N-1)$-connected ($LC^{N-1}$, hence $1$-LC) yet admits free continuous $\Zp$-actions with $\dim(\mu^N/\Zp) = N+2$, while Frank Raymond's 1961 $clc^1_{\Fp}$ property on $M^N/\Zp$ forces stagewise trivializing neighborhoods $U_1 \supsetneq U_2 \supsetneq \cdots$ to shrink to a point $\{y_0\}$ of dimension $0 \le N$. Full manifold exclusion therefore requires a top-dimensional Poincar\'e duality invariant beyond covering-tower sections.
+\end{abstract}
+
+\section{Introduction and main results}
+
+The Hilbert--Smith conjecture asks whether a locally compact topological group acting effectively on a connected topological $N$-manifold $M^N$ must be a Lie group. Classical structure theory~\cite{gleason1952,montgomeryzippin1955,newman1931} reduces the question to excluding actions of the additive group of $p$-adic integers $\Zp = \varprojlim_k \Z/p^k\Z$, and dimensions $N \le 3$ are settled~\cite{montgomeryzippin1955,pardon2013}. In dimensions $N \ge 4$ (and specifically $N \ge 6$, away from four-dimensional anomalies), two classic facts frame the orbit-space geometry of a hypothetical continuous \emph{free} action of $\Zp$ on $M^N$:
+\begin{enumerate}
+\item By C.~T.\ Yang~\cite{yang1960} and Bredon--Raymond--Williams~\cite{brw1961}, the orbit space $Y = M^N/\Zp$ has exact integral cohomological dimension $\dim_\Z(U) = N + 2$ on every nonempty open subset $U \subset Y$, so by P.~S.\ Alexandroff's theorem~\cite{walsh1981} its Lebesgue covering dimension satisfies $\dim(Y) \in \{N+2, \infty\}$. Assuming $\dim(Y) < \infty$ is A.~N.\ Dranishnikov's \emph{Weak Hilbert--Smith Conjecture}~\cite{dranishnikov2016}.
+\item By John J.~Walsh~\cite[Corollary~5.15.1]{walsh1976} (building on D.~C.\ Wilson~\cite{wilson1973}), every compact PL $N$-manifold ($N \ge 3$) admits continuous light-open surjections onto $N$-manifolds whose point preimages are Cantor sets of arbitrarily small diameter. Thus Cantor-set fibers alone never obstruct a manifold domain.
+\end{enumerate}
+
+What elementary geometric property distinguishes the orbit map $q : M^N \to M^N/\Zp$ of a free $p$-adic action from Walsh's Cantor decompositions without invoking heavy algebraic machinery, and how far can that obstruction be pushed toward excluding free $\Zp$-actions on $N$-manifolds ($N \ge 6$)?
+
+Because $\Zp$ acts freely on $M^N$, every open subgroup $H_k = p^k\Zp$ ($k \ge 0$) acts freely with Hausdorff quotient $Z_k = M^N/H_k$, and the finite cyclic group $C_{p^k} = \Zp/p^k\Zp$ acts freely on $Z_k$, making each projection
+\[
+r_k : Z_k = M^N/(p^k\Zp) \longrightarrow Y = M^N/\Zp \qquad (k \ge 0)
+\]
+an unbranched $p^k$-sheeted regular covering map, linked by $p$-sheeted bonding coverings $\pi_k : Z_{k+1} \to Z_k$. Tracking compatible continuous sections of this tower yields three sharp, completely elementary theorems.
+
+\begin{theorem}[Pointwise $1$-LC exclusion / Nowhere-$1$-LC theorem]
+\label{thm:main-1lc}
+Let $N \ge 1$ be any integer (in particular $N \ge 6$), and let $M^N$ be a connected Hausdorff topological $N$-manifold (or locally path-connected $\Z$-cohomology $N$-manifold). There is \emph{no} continuous free action of $\Zp$ on $M^N$ whose orbit space $Y = M^N/\Zp$ is semilocally simply connected ($1$-LC) at even a single point $y_0 \in Y$; no finite covering-dimension hypothesis on $Y$ is assumed. Equivalently, for any continuous free $\Zp$-action on $M^N$, the orbit space $Y$ fails to be $1$-LC at every point (and in particular is nowhere locally contractible and never an ANR).
+\end{theorem}
+
+\begin{theorem}[Every-scale unbranched $C_p$-coverings]
+\label{thm:every-scale}
+Under the hypotheses of Theorem~\ref{thm:main-1lc}, every nonempty connected open subset $U \subset M^N/\Zp$ admits a nontrivial unbranched $p$-sheeted regular covering $E_U \to U$. Consequently, both the first \v{C}ech cohomology $\check{H}^1(U;\Fp)$ and the first singular homology $H_1^{\mathrm{sing}}(U;\Fp)$ are nonzero for every nonempty connected open subset $U \subset M^N/\Zp$.
+\end{theorem}
+
+\begin{theorem}[Sharpness in dimension $N \ge 6$: the Menger and shrinking-$U_k$ barriers]
+\label{thm:sharpness}
+The coherent-section obstruction of Theorems~\ref{thm:main-1lc} and~\ref{thm:every-scale} cannot by itself exclude general continuous free $\Zp$-actions on $N$-manifolds ($N \ge 6$):
+\begin{enumerate}
+\item For every $N \ge 6$, the universal $N$-dimensional Menger compactum $\mu^N$ is compact, connected, metrizable, locally $(N-1)$-connected ($LC^{N-1}$, hence locally path-connected and $1$-LC), and satisfies $\dim(\mu^N) = \dim_\Z(\mu^N) = N$, yet admits continuous free actions of $\Zp$ with $\dim_\Z(\mu^N/\Zp) = N + 2$~\cite{dranishnikov1995,raymondwilliams1963}. Every hypothesis used in the proofs of Theorems~\ref{thm:main-1lc} and~\ref{thm:every-scale} holds verbatim on $\mu^N$.
+\item On an $N$-manifold $M^N$, $Y = M^N/\Zp$ is an $(N+1)$-cohomology manifold over $\Fp$ and hence cohomologically locally connected ($clc^1_{\Fp}$)~\cite[Theorem~2]{raymond1961}. Trivializing the coverings $Z_1, Z_2, Z_3, \dots$ sequentially via $clc^1_{\Fp}$ produces a strictly shrinking nest of open neighborhoods $U_1 \supsetneq U_2 \supsetneq U_3 \supsetneq \cdots$ of $y_0$ whose intersection $\bigcap_{k=1}^\infty U_k = \{y_0\}$ has $\dim_\Z(\{y_0\}) = 0 \le N$, escaping contradiction.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../docs/figures/u1_arxiv/fig1_u1_coherent_section_slice.png}
+\caption{Left: Coherent covering lifts $s_k : U \to Z_k$ shrink nested compact $H_k$-cosets $C_k(u)$ to a continuous global section $s_\infty : U \to E = q^{-1}(U)$. Right: The Hausdorff equalizer slice $\im(s_\infty) \cong U$ is closed in $E \subset M^N$, contradicting Yang's $\dim_\Z(U) = N+2$.}
+\label{fig:coherent-slice}
+\end{figure}
+
+\section{The six-line coherent-section proof of Theorems~\ref{thm:main-1lc} and~\ref{thm:every-scale}}
+\label{sec:proofs}
+
+We isolate the point-set and compact-group step first in the exact generality formalized in Lean~4 (Section~\ref{sec:lean}), where it requires neither local connectedness nor manifolds.
+
+\begin{proposition}[Coherent covering sections induce a closed slice embedding]
+\label{prop:closed-slice}
+Let $G$ be a compact topological group with a decreasing sequence of closed subgroups $H_0 \ge H_1 \ge H_2 \ge \cdots$ satisfying $\bigcap_{k=0}^\infty H_k = \{1\}$. Let $G$ act continuously and freely on a Hausdorff space $E$ with Hausdorff quotient $U = E/G$, orbit map $q : E \to U$, intermediate quotients $Z_k = E/H_k$, projections $q_k : E \to Z_k$ and $r_k : Z_k \to U$, and bonding maps $\pi_k : Z_{k+1} \to Z_k$. If there exist continuous sections $s_k : U \to Z_k$ ($r_k \circ s_k = \mathrm{id}_U$) satisfying $\pi_k \circ s_{k+1} = s_k$ for all $k \ge 0$, then there exists a unique continuous section $s_\infty : U \to E$ ($q \circ s_\infty = \mathrm{id}_U$) with $q_k \circ s_\infty = s_k$ for all $k$, and $s_\infty : U \hookrightarrow E$ is a closed topological embedding.
+\end{proposition}
+
+\begin{proof}
+For each $u \in U$ and $k \ge 0$, put $C_k(u) = q_k^{-1}(\{s_k(u)\}) \subset E$. Writing $s_k(u) = q_k(x_0)$, $C_k(u) = H_k \cdot x_0$ is the continuous image of the compact set $H_k \subset G$ in the Hausdorff space $E$, hence nonempty, compact, and closed; compatibility $\pi_k(s_{k+1}(u)) = s_k(u)$ gives $C_{k+1}(u) \subseteq C_k(u) \subseteq q^{-1}(\{u\})$. By Cantor's intersection theorem, $\bigcap_{k=0}^\infty C_k(u)$ contains at least one point $x$. If $y$ also lies in $\bigcap_{k=0}^\infty C_k(u)$, then $q(y) = u = q(x)$ gives $y = g \cdot x$ for some $g \in G$; for every $k$, $q_k(g \cdot x) = s_k(u) = q_k(x)$ gives $g \cdot x = h_k \cdot x$ for some $h_k \in H_k$, and freeness ($g^{-1}h_k \cdot x = x \Rightarrow g = h_k$) puts $g \in \bigcap_{k=0}^\infty H_k = \{1\}$, so $y = x$. Denote this unique point by $s_\infty(u)$; clearly $q(s_\infty(u)) = u$ and $q_k(s_\infty(u)) = s_k(u)$.
+
+To verify continuity of $s_\infty$ at $u_0 \in U$, let $V \subset E$ be an open neighborhood of $s_\infty(u_0)$. Since $\bigcap_{k=0}^\infty C_k(u_0) = \{s_\infty(u_0)\} \subset V$, compactness of $C_0(u_0)$ implies $C_k(u_0) \subseteq V$ for some $k$ (otherwise $C_m(u_0) \setminus V$ would form a nested sequence of nonempty compact closed sets with nonempty intersection outside $V$). Because $H_k$ is compact, the orbit map $q_k : E \to Z_k$ is a closed map: $q_k(E \setminus V)$ is closed in $Z_k$, and its complement $O_k = Z_k \setminus q_k(E \setminus V)$ is an open neighborhood of $s_k(u_0)$ in $Z_k$. By continuity of $s_k$, $s_k^{-1}(O_k)$ is an open neighborhood of $u_0$ in $U$, and for every $u \in s_k^{-1}(O_k)$ we have $s_\infty(u) \in C_k(u) \subseteq V$.
+
+Finally, because $q \circ s_\infty = \mathrm{id}_U$ with $q$ and $s_\infty$ continuous and $U$ Hausdorff, $s_\infty$ is a topological embedding with closed image $\im(s_\infty) = \{x \in E : s_\infty(q(x)) = x\}$ (when $E$ is Hausdorff; more generally, left-invertibility into Hausdorff $U$ closes $\im(s_\infty)$ by standard general topology~\cite{mathlib4}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-1lc}]
+Since $M^N$ is locally path-connected and Hausdorff and $\Zp$ is compact, $Y = M^N/\Zp$ is locally path-connected, Hausdorff, and metrizable on connected components (or locally metrizable on invariant chart neighborhoods). Suppose $Y$ is $1$-LC at $y_0 \in Y$. Restricting if necessary to the image of a $\Zp$-saturated chart neighborhood, choose path-connected metrizable open neighborhoods $y_0 \in U \subset V \subset Y$ such that the inclusion homomorphism $\pi_1(U, y_0) \to \pi_1(V, y_0)$ is trivial. Pick $x_0 \in q^{-1}(y_0)$ and set $z_k = q_k(x_0) \in Z_k = M^N/(p^k\Zp)$.
+
+For every $k \ge 0$, $r_k : Z_k \to Y$ is an unbranched $p^k$-sheeted covering map over $V$. Because $\pi_1(U, y_0) \to \pi_1(V, y_0)$ is trivial, the covering lifting theorem provides a unique continuous lift $s_k : U \to Z_k$ of $U \hookrightarrow V$ satisfying $s_k(y_0) = z_k$. Both $\pi_k \circ s_{k+1}$ and $s_k$ are continuous lifts of $U \hookrightarrow V$ sending $y_0 \mapsto z_k$; uniqueness of lifts on connected $U$ gives $\pi_k \circ s_{k+1} = s_k$ for all $k \ge 0$.
+
+Apply Proposition~\ref{prop:closed-slice} to $E = q^{-1}(U) \subset M^N$, $G = \Zp$, and $H_k = p^k\Zp$ ($\bigcap_{k=0}^\infty p^k\Zp = \{0\}$). We obtain a closed topological embedding $s_\infty : U \hookrightarrow E$. Because $E$ is a nonempty open subset of the $N$-manifold $M^N$, $\dim_\Z(E) = N$. Monotonicity of integral cohomological dimension on closed subsets of metrizable spaces~\cite{walsh1981} gives
+\[
+\dim_\Z(U) = \dim_\Z\bigl(s_\infty(U)\bigr) \le \dim_\Z(E) = N.
+\]
+On the other hand, $\Zp$ acts freely on the nonempty open $N$-manifold $E$ with orbit space $U = E/\Zp$, so Yang's theorem~\cite{yang1960} gives $\dim_\Z(U) = N + 2$, contradicting $N + 2 \le N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:every-scale}]
+Let $U \subset Y$ be any nonempty connected (hence path-connected, as $Y$ is locally path-connected) open subset, and fix $y_0 \in U$, $x_0 \in q^{-1}(y_0)$, and $z_k = q_k(x_0) \in Z_k$. At $k = 0$, $Z_0 = Y$ admits the trivial section $s_0 = \mathrm{id}_U$. Could every covering $r_k|_U : r_k^{-1}(U) \to U$ ($k \ge 1$) admit a continuous section $s_k : U \to r_k^{-1}(U)$ with $s_k(y_0) = z_k$? If so, for each $k$, $\pi_k \circ s_{k+1}$ and $s_k$ would both be continuous sections of the covering map $r_k|_U$ agreeing at $y_0 \in U$, forcing $\pi_k \circ s_{k+1} = s_k$ on connected $U$ and contradicting Proposition~\ref{prop:closed-slice} + Yang's theorem exactly as above.
+
+Let $m \ge 1$ be the least integer for which $r_m|_U$ admits no continuous section through $z_m$. Then $s_{m-1} : U \to r_{m-1}^{-1}(U)$ exists, and because $r_{m-1}|_U$ is a covering map, its open-and-closed section image $U_{m-1} = s_{m-1}(U) \subset Z_{m-1}$ maps homeomorphically onto $U$. Pulling the $p$-sheeted regular covering $\pi_{m-1} : Z_m \to Z_{m-1}$ (deck group $p^{m-1}\Zp/p^m\Zp \cong C_p$) back along $s_{m-1} : U \xrightarrow{\sim} U_{m-1}$ yields an unbranched $p$-sheeted regular covering $E_U \to U$ that admits no continuous section (otherwise composing that section with $s_{m-1}$ would give a section $s_m$ of $r_m|_U$ through $z_m$). A nontrivial principal $C_p$-covering over paracompact path-connected $U$ represents a nonzero classifying element in $\check{H}^1(U;\Fp)$ and has nontrivial monodromy in $\mathrm{Hom}(\pi_1(U,y_0), C_p) \cong \mathrm{Hom}(H_1^{\mathrm{sing}}(U;\Fp), \Fp)$, forcing $H_1^{\mathrm{sing}}(U;\Fp) \neq 0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:sharpness}: why covering sections alone cannot solve $N \ge 6$}
+\label{sec:sharpness}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../docs/figures/u1_arxiv/fig2_u1_sharpness_menger_and_cascade.png}
+\caption{Left: Theorem~\ref{thm:every-scale} extracts a nontrivial $p$-sheeted covering over every connected open $U \subset Y$. Right: Why U1 alone cannot eliminate non-$1$-LC quotients in dimension $N \ge 6$---the $LC^{N-1}$ Menger compactum $\mu^N$ and Raymond's shrinking-$U_k$ cascade.}
+\label{fig:sharpness}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}]
+(1) For $N \ge 6$, the universal $N$-dimensional Menger compactum $\mu^N$ is compact, connected, metrizable, locally $(N-1)$-connected ($LC^{N-1}$, hence locally path-connected and $1$-LC since $N - 1 \ge 5 \ge 1$), and has $\dim(\mu^N) = \dim_\Z(\mu^N) = N$. By Raymond--Williams~\cite{raymondwilliams1963} and Dranishnikov's characterization of free zero-dimensional compact group actions on Menger manifolds~\cite{dranishnikov1995}, $\Zp$ admits continuous free actions on $\mu^N$ achieving the Yang dimension jump $\dim(\mu^N/\Zp) = \dim_\Z(\mu^N/\Zp) = N + 2$ on open subsets. Every ingredient used in Section~\ref{sec:proofs}---local path-connectedness, Hausdorffness, unbranched $C_{p^k}$-coverings $Z_k \to Y$, $\dim_\Z(E) = N$, and $\dim_\Z(U) = N + 2$---holds verbatim for $(\mu^N, \Zp)$. Thus $\mu^N/\Zp$ is indeed nowhere $1$-LC, and no deduction from those axioms alone can reach a contradiction without invoking top-dimensional local Poincar\'e duality $H_N(M, M \setminus \{x\};\Z) \cong \Z$ (precisely the property $\mu^N$ lacks, as $\mu^N$ is $LC^{N-1}$ but not $LC^N$).
+
+(2) Suppose one adds local manifold duality via Frank Raymond's theorem~\cite[Theorem~2]{raymond1961}: for a free $\Zp$-action on an $N$-manifold $M^N$, $Y = M^N/\Zp$ is an $(N+1)$-cohomology manifold over $\Fp$, hence $clc^1_{\Fp}$. At $y_0 \in Y$, $clc^1_{\Fp}$ guarantees that for each open $U_k \ni y_0$, every \v{C}ech class in $\check{H}^1(U_k;\Fp)$---in particular the $C_p$-covering $E_{U_k} \to U_k$ of Theorem~\ref{thm:every-scale}---trivializes upon restriction to a strictly smaller open neighborhood $U_{k+1} \subsetneq U_k$ of $y_0$. Inductively choosing $U_1 \supsetneq U_2 \supsetneq \cdots$ with $\mathrm{diam}(U_k) < 1/k$ trivializes $Z_k$ on $U_k$, so the coherent-section hypothesis holds only on the intersection $\bigcap_{k=1}^\infty U_k = \{y_0\}$, where $\dim_\Z(\{y_0\}) = 0 \le N$ produces no contradiction.
+\end{proof}
+
+\section{Lean~4 formalization and kernel axiom verification}
+\label{sec:lean}
+
+Proposition~\ref{prop:closed-slice} and the logical deductions of Theorems~\ref{thm:main-1lc}--\ref{thm:sharpness} are formalized in Lean~4 (\texttt{v4.35.0-rc3}) against \texttt{Mathlib} in \texttt{lean/CoppolaHS/CoppolaHS/U1Nowhere1LC.lean} (\texttt{lake build CoppolaHS}, $0$ \texttt{sorry}, $0$ warnings). Table~\ref{tab:lean} records the exported declarations and their kernel axiom footprints verified via \texttt{\#print axioms}.
+
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\hline
+\textbf{Paper statement} & \textbf{Lean~4 declaration (\texttt{CoppolaHS})} & \textbf{Kernel axioms (\texttt{\#print axioms})} \\
+\hline
+Cantor open-neighborhood lemma & \texttt{exists\_index\_subset\_of\_iInter\_subset\_isOpen} & \texttt{propext, Classical.choice, Quot.sound} \\
+Unique limit point in $\bigcap_k C_k(u)$ & \texttt{existsUnique\_mem\_iInter\_fiberStage} & \texttt{propext, Classical.choice, Quot.sound} \\
+Continuity of $s_\infty : U \to E$ & \texttt{continuous\_limitSection} & \texttt{propext, Classical.choice, Quot.sound} \\
+Proposition~\ref{prop:closed-slice} ($s_\infty$ closed emb.) & \texttt{isClosedEmbedding\_limitSection} & \texttt{propext, Classical.choice, Quot.sound} \\
+Theorem~\ref{thm:main-1lc} (no coherent sections) & \texttt{u1\_no\_coherent\_sections} & \texttt{propext, Classical.choice, Quot.sound} \\
+Theorem~\ref{thm:every-scale} (broken stage $k$) & \texttt{u1\_exists\_broken\_stage} & \texttt{propext, Classical.choice, Quot.sound} \\
+Theorem~\ref{thm:sharpness}(2) ($\bigcap U_k = \{y_0\}$ escape) & \texttt{shrinking\_cascade\_point\_intersection\_consistent} & \texttt{propext, Quot.sound} \\
+\hline
+\end{tabular}%
+}
+\caption{Correspondence between mathematical statements and kernel-checked Lean~4 theorems. Yang's classical equality $\dim_\Z(U)=N+2$ and closed-subspace monotonicity of $\dim_\Z$ are passed explicitly via the hypothesis structure \texttt{YangManifoldPatchSpec}, introducing zero custom global axioms.}
+\label{tab:lean}
+\end{table}
+
+\section*{Acknowledgments and AI disclosure}
+This paper builds on ideas initiated during the author's 1980 doctoral work at SUNY Binghamton under Louis~F.\ McAuley alongside the Binghamton decomposition and orbit-space tradition of John~J.\ Walsh and Ronald~A.\ Fintushel. The manuscript, figures, and Lean~4 formalization were developed by the author in partnership with AI coding and reasoning tools in Cursor (Grok, Anthropic, and OpenAI models) under the author's mathematical direction. Errors remain the author's.
+
+\begin{thebibliography}{99}
+
+\bibitem{brw1961}
+G.~E.\ Bredon, F.~Raymond, and R.~F.\ Williams,
+\emph{$p$-adic groups of transformations},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{99} (1961), 488--498.
+
+\bibitem{dranishnikov1995}
+A.~N.\ Dranishnikov,
+\emph{A characterization of the free actions of zero-dimensional compact groups on $k$-dimensional Menger compacta},
+Izv.\ Math.\ \textbf{59} (1995), 27--40.
+
+\bibitem{dranishnikov2016}
+A.~Dranishnikov,
+\emph{On some problems related to the Hilbert--Smith conjecture},
+Sb.\ Math.\ \textbf{207} (2016), 1562--1580 (\texttt{arXiv:1504.07277}).
+
+\bibitem{gleason1952}
+A.~M.\ Gleason,
+\emph{Groups without small subgroups},
+Ann.\ of Math.\ (2) \textbf{56} (1952), 193--212.
+
+\bibitem{mathlib4}
+The mathlib Community,
+\emph{The Lean Mathematical Library (\texttt{Mathlib4})},
+2020--2026, \url{https://github.com/leanprover-community/mathlib4}.
+
+\bibitem{montgomeryzippin1955}
+D.~Montgomery and L.~Zippin,
+\emph{Topological Transformation Groups},
+Interscience, New York, 1955.
+
+\bibitem{newman1931}
+M.~H.~A.\ Newman,
+\emph{A theorem on periodic transformations of spaces},
+Quart.\ J.\ Math.\ Oxford \textbf{2} (1931), 1--8.
+
+\bibitem{pardon2013}
+J.~Pardon,
+\emph{The Hilbert--Smith conjecture for three-manifolds},
+J.\ Amer.\ Math.\ Soc.\ \textbf{26} (2013), 879--899.
+
+\bibitem{raymond1961}
+F.~Raymond,
+\emph{The orbit spaces of totally disconnected groups of transformations on manifolds},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{12} (1961), 1--7.
+
+\bibitem{raymondwilliams1963}
+F.~Raymond and R.~F.\ Williams,
+\emph{Examples of $p$-adic transformation groups},
+Ann.\ of Math.\ (2) \textbf{78} (1963), 92--106.
+
+\bibitem{walsh1976}
+J.~J.\ Walsh,
+\emph{Light open and open mappings on manifolds.\ II},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{217} (1976), 271--284.
+
+\bibitem{walsh1981}
+J.~J.\ Walsh,
+\emph{Dimension, cohomological dimension, and cell-like mappings},
+Lecture Notes in Math.\ \textbf{870}, Springer, 1981, pp.~105--118.
+
+\bibitem{wilson1973}
+D.~C.\ Wilson,
+\emph{Open mappings on manifolds and a counterexample to the Whyburn conjecture},
+Duke Math.\ J.\ \textbf{40} (1973), 705--716.
+
+\bibitem{yang1960}
+C.-T.\ Yang,
+\emph{$p$-adic transformation groups},
+Michigan Math.\ J.\ \textbf{7} (1960), 201--218.
+
+\end{thebibliography}
+
+\end{document}

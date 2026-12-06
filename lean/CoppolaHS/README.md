@@ -11,6 +11,7 @@ Archive-paper formalization layer (Alan J. Coppola, 2026-10-17).
 | `PadicExclusionENR.lean` | Conditional Theorems E/F shells |
 | `ChallengeENR.lean` / `SolutionENR.lean` | Comparator-style statement + relative solution notes |
 | `DranishnikovHM6.lean` | Borel-join connectivity, Dranishnikov cup-length valuation gate, HM-6 escape from ENR packaging (2026-10-18) |
+| `U1Nowhere1LC.lean` | **Coherent covering sections, Cantor nested-compactness continuity, closed slice embedding (`IsClosedEmbedding`), Theorem U1 (`u1_no_coherent_sections`), broken stage (`u1_exists_broken_stage`), & shrinking-$U_k$ sharpness (`0 sorry`, `#print axioms` = `propext, Classical.choice, Quot.sound`)** |
 
 **Upstream Dabrowski pin:** `dabrowski/upstream-palomar/` @ `b75523f` (`palomar-review/module-system-20261015`), Lean `v4.35.0-rc3`, mathlib `1a547d8`.
 
