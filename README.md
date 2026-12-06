@@ -30,6 +30,7 @@ Both 2026 arguments sit in the same family — **integrality versus $p$-divisibi
 
 | Deliverable | Path |
 |-------------|------|
+| **Unified two-part arXiv paper: From Coherent Covering Sections to Poincaré Self-Duality (PDF / TeX / Lean 4)** | [`papers/free-padic-manifold-exclusion/main.pdf`](papers/free-padic-manifold-exclusion/main.pdf), [`main.tex`](papers/free-padic-manifold-exclusion/main.tex), [`lean/CoppolaHS/`](lean/CoppolaHS/) |
 | **Standalone U1 + Lean 4 arXiv paper (zero OpenAI/Dabrowski machinery)** | [`papers/u1-orbit-1lc-lean/main.pdf`](papers/u1-orbit-1lc-lean/main.pdf), [`main.tex`](papers/u1-orbit-1lc-lean/main.tex), [`U1Nowhere1LC.lean`](lean/CoppolaHS/CoppolaHS/U1Nowhere1LC.lean) |
 | **Summary of actual results & proof threads (MD + PDF)** | [`docs/RESULTS_AND_PROOF_THREADS_SUMMARY.md`](docs/RESULTS_AND_PROOF_THREADS_SUMMARY.md), [`PDF`](docs/RESULTS_AND_PROOF_THREADS_SUMMARY.pdf) |
 | **Vocabulary & definitional appendix (42 entries, MD + PDF)** | [`docs/VOCABULARY_DEFINITIONAL_APPENDIX.md`](docs/VOCABULARY_DEFINITIONAL_APPENDIX.md), [`PDF`](docs/VOCABULARY_DEFINITIONAL_APPENDIX.pdf) |

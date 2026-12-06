@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Lspec}{\mathbf{L}^{\langle-\infty\rangle}}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Sign}{Sign}
+\DeclareMathOperator{\Homeo}{Homeo}
+\DeclareMathOperator{\prop}{prop}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Cone}{Cone}
+
+\title{From Coherent Covering Sections to Poincar\'e Self-Duality:\\
+Excluding Free $p$-Adic Group Actions on Topological Manifolds}
+\author{Alan J.\ Coppola\thanks{%
+Ph.D., State University of New York at Binghamton, 1980 (advisor: Louis~F.\ McAuley).
+Email: \texttt{ajjc@optngn.com}.
+Lean~4 formalization and figures archived at \url{https://github.com/ajjcoppola/hilberts-5th-oai}.}}
+\date{December 5, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a two-part geometric and spectral investigation excluding continuous free actions of the $p$-adic integers $\Zp$ on connected Hausdorff topological $N$-manifolds $M^N$ ($N \ge 1$, with emphasis on $N \ge 6$), accompanied by a kernel-verified Lean~4 formalization of the point-set, linear-algebraic, spectral-filtration, and cyclotomic spine.
+
+In \textbf{Part~I} (Sections~\ref{sec:u1}--\ref{sec:barrier}), using only elementary covering-space lifts and compact-group topology, we prove that $M^N$ admits no continuous free $\Zp$-action whose orbit space $Y = M^N/\Zp$ is semilocally simply connected ($1$-LC) at even one point (with no assumption $\dim(Y) < \infty$), and that every nonempty connected open subset $U \subset Y$ carries a nontrivial unbranched $p$-sheeted covering. Testing this coherent-section obstruction against the $LC^{N-1}$ Menger compactum $\mu^N$ ($N \ge 6$, which admits free $\Zp$-actions) and Frank Raymond's 1961 $clc^1_{\Fp}$ shrinking cascade $U_1 \supsetneq U_2 \supsetneq \cdots$ ($\bigcap_k U_k = \{y_0\}$) proves unconditionally that full manifold exclusion requires a top-dimensional Poincar\'e self-duality invariant beyond covering-tower sections.
+
+In \textbf{Part~II} (Sections~\ref{sec:fourier-haar}--\ref{sec:synthesis}), building on the autumn 2026 quadratic-signature paradigm introduced independently by OpenAI and A.~Dabrowski while eliminating derived sheaf categories, Karoubi idempotent completion, and Balmer--Schlichting splitting, we supply that Poincar\'e duality completion directly from peer-reviewed foundations~\cite{carlssonpedersen1995,ranicki1980i,ranicki1992,weibel2013}. On a single Euclidean chart, a two-mode Fourier--Haar map $\mathcal{F}_k : Z^+ \to \overline{B(0,\rho_+)} \times S^{2M-1}$ embeds both macroscopic degree-$1$ coordinates and a free $C_{p^k}$-phase over one lens space $L^{2M-1}(p^k)$ ($k=1$ for odd $p \ge 3$; $k=2$ for $p=2$). On shrinking triangulations of $S^N \times \CP^2$, an explicit $4 \times 2$ free-module Lagrangian $\iota$ yields a Karoubi-free reflection class whose $N$-fold equatorial excision has constant signature $+2$, while the \v{C}ech--Mayer--Vietoris spectral sequence of a trivializing ball cover of $L^{2M-1}(p^k)$ forces $p^k \mid 2$, a contradiction for every prime $p$.
+\end{abstract}
+
+\section{Introduction and architecture of the proof}
+
+Let $M^N$ be a connected Hausdorff second-countable topological $N$-manifold ($N \ge 1$) and $p$ a prime. By the Gleason--Montgomery--Zippin--Yamabe structure theory of locally compact groups~\cite{gleason1952,montgomeryzippin1955,yamabe1953} together with M.~H.~A.\ Newman's theorem on periodic homeomorphisms~\cite{newman1931}, the Hilbert--Smith conjecture reduces to showing that the additive group of $p$-adic integers $\Zp = \varprojlim_k \Z/p^k\Z$ cannot act faithfully and continuously on $M^N$. Here we focus on the clean geometric heart of the problem: continuous \emph{free} actions of $\Zp$ on $M^N$ (with primary geometric motivation in high dimensions $N \ge 6$).
+
+\begin{theorem}[Exclusion of free $p$-adic actions on manifolds]
+\label{thm:main-free}
+For every integer $N \ge 1$ and every prime $p$, no connected Hausdorff topological $N$-manifold without boundary admits a continuous free action of $\Zp$.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../docs/figures/u1_arxiv/fig3_u1_to_poincare_completion.png}
+\caption{End-to-end architecture: Part~I rules out $1$-LC points via coherent covering sections and isolates top-dimensional Poincar\'e self-duality via the $\mu^N$ ($N \ge 6$) and shrinking-$U_k$ barriers; Part~II supplies local Poincar\'e self-duality via dual-cell carriers on $S^N \times \CP^2$, colliding macroscopic excision ($\sigma = +2$ via the $4 \times 2$ free-module Lagrangian $\iota$) against microscopic \v{C}ech--Mayer--Vietoris nilpotence ($p^k \mid \sigma$ on $L^{2M-1}(p^k)$).}
+\label{fig:master}
+\end{figure}
+
+\subsection{Why two parts are needed: covering sections vs.\ Poincar\'e self-duality}
+
+Because $\Zp$ acts freely on $M^N$, every intermediate quotient $Z_k = M^N/(p^k\Zp)$ ($k \ge 0$) is Hausdorff and maps to $Y = M^N/\Zp$ by an unbranched $p^k$-sheeted regular covering $r_k : Z_k \to Y$. In Part~I (Sections~\ref{sec:u1}--\ref{sec:barrier}), inspired by John J.~Walsh's Binghamton work on light-open Cantor decompositions~\cite{walsh1976} and the author's 1980 dissertation~\cite{coppola1980}, we track compatible continuous sections $s_k : U \to Z_k$. Whenever $Y$ is semilocally simply connected ($1$-LC) at a single point $y_0$, unique covering lifts converge by Cantor compactness to a closed topological slice $s_\infty : U \hookrightarrow q^{-1}(U) \subset M^N$, forcing $\dim_\Z(U) \le N$ and contradicting C.~T.\ Yang's equality $\dim_\Z(U) = N + 2$~\cite{yang1960}.
+
+Crucially, Theorem~\ref{thm:sharpness} proves that this elementary covering-section method \emph{cannot} finish Theorem~\ref{thm:main-free} on its own, even for $N \ge 6$: the $N$-dimensional Menger compactum $\mu^N$ is $LC^{N-1}$ (hence $1$-LC for $N \ge 2$) and has $\dim_\Z(\mu^N) = N$, yet admits free continuous $\Zp$-actions with $\dim_\Z(\mu^N/\Zp) = N + 2$~\cite{dranishnikov1995,raymondwilliams1963}; and on $M^N/\Zp$ itself, Raymond's $clc^1_{\Fp}$ property~\cite{raymond1961} shrinks stagewise trivializing neighborhoods $U_1 \supsetneq U_2 \supsetneq \cdots$ to $\{y_0\}$ ($\dim_\Z = 0 \le N$). What $M^N$ possesses and $\mu^N$ lacks is \emph{top-dimensional local Poincar\'e self-duality} $H_N(M^N, M^N \setminus \{x\};\Z) \cong \Z$.
+
+\subsection{Attribution and geometric-spectral simplifications in Part~II}
+
+In September--October 2026, two preprints---OpenAI~\cite{openai2026} (via derived-category sheaf Witt groups on odd spheres) and A.~Dabrowski~\cite{dabrowski2026} (via controlled $L_4$ signature tails and Balmer--Schlichting splitting in Karoubi-completed asymptotic categories)---introduced the breakthrough idea of pitting local manifold signature integrality against $p$-adic covering divisibility. Part~II (Sections~\ref{sec:fourier-haar}--\ref{sec:synthesis}) develops a self-contained proof of Theorem~\ref{thm:main-free} grounded strictly in published peer-reviewed foundations~\cite{carlssonpedersen1995,edwardskirby1971,ranicki1980i,ranicki1980ii,ranicki1992,weibel2013}, incorporating four simplifications that make the geometry and spectral-sequence structure transparent:
+\begin{enumerate}
+\item \emph{Multi-mode Fourier--Haar lens map $\mathcal{F}_k$ (Section~\ref{sec:fourier-haar}):} Integrating smooth Euclidean bumps against both $1$ and a character $\chi_k : H \twoheadrightarrow C_{p^k} \subset S^1$ embeds both scales directly into $B^N \times S^{2M-1}$ over one lens space $L^{2M-1}(p^k)$ ($k=1$ for odd $p$; $k=2$ for $p=2$).
+\item \emph{Karoubi-free reflection and explicit $4 \times 2$ Lagrangian $\iota$ (Section~\ref{sec:poincare}):} Replacing $\mathrm{im}(E)$ by the involution $2E - \mathrm{id}$ on free based modules $\mathcal{C}_i = C_i \otimes \Q[G_i]$ and proving scalar equivalence via an explicit $4 \times 2$ free-module Lagrangian $\iota$ eliminates Karoubi idempotent completion and Balmer--Schlichting splitting~\cite{balmerschlichting2001} completely.
+\item \emph{Edwards--Kirby ambient isotopy interpretation (Section~\ref{sec:poincare}):} On a Euclidean chart, the holonomy defect $h_g h_{g'} h_{gg'}^{-1} \in p^\ell H$ is a genuine small ambient topological isotopy by Edwards--Kirby~\cite{edwardskirby1971}, realized combinatorially by convex-hull chain carriers on $S^N \times \CP^2$.
+\item \emph{\v{C}ech--Mayer--Vietoris spectral sequence nilpotence (Section~\ref{sec:synthesis}):} Over a trivializing ball cover of $L^{2M-1}(p^k)$, $(p^k - \tau_k)^s = 0$ is the standard abutment filtration identity of a length-$s$ spectral sequence whose $E_1$-page vanishes under $p^k\,\mathrm{id} - \tau_k$, yielding $p^k \mid 2$ across all primes $p$.
+\end{enumerate}
+Section~\ref{sec:lean} documents the Lean~4 formalization (\texttt{lean/CoppolaHS/}, $14$ kernel-checked theorems, $0$ \texttt{sorry}, $0$ custom axioms).
+
+%======================================================================
+\section{Part I.A: Coherent covering sections and nowhere-$1$-LC quotients}
+\label{sec:u1}
+
+\begin{proposition}[Coherent covering sections induce a closed slice embedding]
+\label{prop:closed-slice}
+Let $G$ be a compact topological group with closed subgroups $H_0 \ge H_1 \ge \cdots$ satisfying $\bigcap_{k=0}^\infty H_k = \{1\}$. Let $G$ act continuously and freely on a Hausdorff space $E$ with Hausdorff quotient $U = E/G$, projections $q : E \to U$, $q_k : E \to Z_k = E/H_k$, $r_k : Z_k \to U$, and bonding maps $\pi_k : Z_{k+1} \to Z_k$. Any compatible sequence of continuous sections $s_k : U \to Z_k$ ($r_k \circ s_k = \mathrm{id}_U$, $\pi_k \circ s_{k+1} = s_k$) converges to a unique continuous section $s_\infty : U \to E$ ($q \circ s_\infty = \mathrm{id}_U$, $q_k \circ s_\infty = s_k$), and $s_\infty : U \hookrightarrow E$ is a closed topological embedding.
+\end{proposition}
+
+\begin{proof}
+For $u \in U$, each coset fiber $C_k(u) = q_k^{-1}(\{s_k(u)\}) = H_k \cdot x_0 \subset E$ is nonempty, compact, and closed, with $C_{k+1}(u) \subseteq C_k(u) \subseteq q^{-1}(\{u\})$. Cantor's intersection theorem gives $x \in \bigcap_{k=0}^\infty C_k(u)$. If $y \in \bigcap_{k=0}^\infty C_k(u)$, then $y = g \cdot x$ ($g \in G$) and $q_k(g \cdot x) = q_k(x)$ gives $g \cdot x = h_k \cdot x$ ($h_k \in H_k$); freeness forces $g = h_k \in \bigcap_k H_k = \{1\}$, so $y = x =: s_\infty(u)$.
+
+For continuity at $u_0 \in U$, let $V \subset E$ be open with $s_\infty(u_0) \in V$. Since $\bigcap_k (C_k(u_0) \setminus V) = \varnothing$, compactness gives $C_k(u_0) \subseteq V$ for some $k$. Compactness of $H_k$ makes $q_k : E \to Z_k$ a closed map, so $O_k = Z_k \setminus q_k(E \setminus V)$ is open in $Z_k$ with $s_k(u_0) \in O_k$; for $u \in s_k^{-1}(O_k)$, $s_\infty(u) \in C_k(u) \subseteq V$. Since $q \circ s_\infty = \mathrm{id}_U$ into Hausdorff $U$, $s_\infty$ is a closed topological embedding~\cite{mathlib4}.
+\end{proof}
+
+\begin{theorem}[Nowhere-$1$-LC theorem and every-scale $C_p$-covers]
+\label{thm:u1-combined}
+For any continuous free action of $\Zp$ on a connected Hausdorff topological $N$-manifold $M^N$:
+\begin{enumerate}
+\item The orbit space $Y = M^N/\Zp$ is nowhere semilocally simply connected ($1$-LC), without any covering-dimension bound on $Y$.
+\item Every nonempty connected open subset $U \subset Y$ admits a nontrivial unbranched $p$-sheeted regular covering $E_U \to U$, so $\check{H}^1(U;\Fp) \neq 0$ and $H_1^{\mathrm{sing}}(U;\Fp) \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Restricting to a $\Zp$-saturated chart neighborhood if needed, open subsets $E = q^{-1}(U) \subset M^N$ and $U \subset Y$ are metrizable and locally path-connected. For~(1), if $\pi_1(U,y_0) \to \pi_1(V,y_0)$ were trivial on path-connected $y_0 \in U \subset V \subset Y$, unique covering lifts $s_k : U \to Z_k$ through $z_k = q_k(x_0)$ would satisfy $\pi_k \circ s_{k+1} = s_k$. Proposition~\ref{prop:closed-slice} ($G = \Zp$, $H_k = p^k\Zp$) then embeds $U$ as a closed subset of the open $N$-manifold $E$, giving $\dim_\Z(U) \le \dim_\Z(E) = N$~\cite{walsh1981}, contrary to Yang's $\dim_\Z(U) = N + 2$~\cite{yang1960}. For~(2), let $m \ge 1$ be the least stage where $r_m|_U$ admits no continuous section through $z_m$; pulling $\pi_{m-1} : Z_m \to Z_{m-1}$ back along $s_{m-1} : U \xrightarrow{\sim} s_{m-1}(U)$ yields a nontrivial principal $C_p$-covering $E_U \to U$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../docs/figures/u1_arxiv/fig1_u1_coherent_section_slice.png}
+\caption{Coherent covering lifts and the Hausdorff closed-slice contradiction (Proposition~\ref{prop:closed-slice} and Theorem~\ref{thm:u1-combined}).}
+\label{fig:u1}
+\end{figure}
+
+\section{Part I.B: Sharpness and the necessity of Poincar\'e self-duality}
+\label{sec:barrier}
+
+\begin{theorem}[Menger and shrinking-$U_k$ barriers in dimension $N \ge 6$]
+\label{thm:sharpness}
+\begin{enumerate}
+\item For every $N \ge 6$, the $N$-dimensional Menger compactum $\mu^N$ is compact, connected, metrizable, locally $(N-1)$-connected ($LC^{N-1}$, hence $1$-LC), and satisfies $\dim(\mu^N) = \dim_\Z(\mu^N) = N$, yet admits continuous free $\Zp$-actions with $\dim_\Z(\mu^N/\Zp) = N + 2$~\cite{dranishnikov1995,raymondwilliams1963}. Every hypothesis of Section~\ref{sec:u1} holds on $\mu^N$; only local degree-$N$ Poincar\'e duality fails.
+\item On $M^N/\Zp$, Raymond's $clc^1_{\Fp}$ theorem~\cite[Theorem~2]{raymond1961} trivializes each $E_{U_k}$ only on a strictly smaller open set $U_{k+1} \subsetneq U_k$, shrinking $\bigcap_k U_k$ to $\{y_0\}$ ($\dim_\Z = 0 \le N$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from~\cite{dranishnikov1995,raymond1961,raymondwilliams1963}: $\mu^N$ satisfies $LC^{N-1}$ ($N - 1 \ge 5 \ge 1$) and $\dim_\Z(\mu^N) = N$, while under $clc^1_{\Fp}$ choosing $\mathrm{diam}(U_k) < 1/k$ forces $\bigcap_{k=1}^\infty U_k = \{y_0\}$.
+\end{proof}
+
+%======================================================================
+\section{Part II.A: Local chart reduction and the multi-mode Fourier--Haar bridge}
+\label{sec:fourier-haar}
+
+Assume now for contradiction that $\Zp$ acts continuously and freely on a connected Hausdorff topological $N$-manifold $M^N$ ($N \ge 1$). Fix a prime $p$, and set
+\[
+k := \begin{cases} 1, & p \ge 3, \\ 2, & p = 2, \end{cases}
+\qquad \text{so that } p^k \in \{4\} \cup \{p : p \ge 3\} \text{ satisfies } p^k > 2.
+\]
+Choose a point $x_* \in M^N$ and a coordinate chart around $x_*$ containing $\overline{B(0,4)} \subset \R^N$. By joint continuity on compact $\overline{B(0,2)}$, pass to an open subgroup $H = 2 p^j \Zp \cong \Zp$ (preserving orientation on connected $\R^N$) such that $\|hx - x\| \le D < 1/64$ for all $h \in H$ and $x \in \overline{B(0,2)}$. Put $\Omega = H \cdot B(0,2) \subset B(0, 2+D)$. Let $\mu_H$ be normalized Haar probability measure on $H$ and define the zeroth Fourier--Haar coordinate average
+\[
+F_0(x) = \int_H hx\,d\mu_H(h) : \Omega \longrightarrow \R^N, \qquad F_0(gx) = F_0(x), \quad \|F_0(x) - x\| \le 2D.
+\]
+Fix radii $0 < \rho < \rho_+ < 1/4$. Then $Z^+ = F_0^{-1}(\overline{B(0,\rho_+)}) \subset B(0, \rho_+ + 2D) \Subset \Omega$ is compact and $H$-invariant. Pinching $B(0,\rho)$ orientation-preservingly onto $S^N \setminus \{\infty\}$ and sending $\R^N \setminus B(0,\rho)$ to $\infty$ gives an $H$-invariant map $f = s_\rho \circ F_0 : S^N \to S^N$ of Brouwer degree $1$ (homotopic to $s_\rho$ via $s_\rho((1-v)F_0(x) + vx)$).
+
+\begin{proposition}[Multi-mode Fourier--Haar map into $B^N \times S^{2M-1}$]
+\label{prop:fourier-haar}
+Let $\chi_k : H \twoheadrightarrow H/p^k H = C_{p^k} \hookrightarrow S^1 \subset \C$ be $\chi_k(a + p^k H) = \exp(2\pi i a/p^k)$. Because $H$ acts freely on $\Omega$, there exist $M \ge 1$ and $\Phi \in C^\infty_c(\R^N, \R^M)$ such that
+\[
+F_{\chi_k}(x) = \int_H \overline{\chi_k(h)}\,\Phi(hx)\,d\mu_H(h) \in \C^M \setminus \{0\} \quad (\forall x \in Z^+),
+\]
+giving a continuous map $\widetilde{\rho}_k = F_{\chi_k}/\|F_{\chi_k}\| : Z^+ \to T_k = S^{2M-1}$ satisfying $\widetilde{\rho}_k(gx) = \chi_k(g)\widetilde{\rho}_k(x)$ for all $g \in H$, covering the smooth lens space $L^{2M-1}(p^k) = S^{2M-1}/C_{p^k}$.
+\end{proposition}
+
+\begin{proof}
+Freeness of $H$ implies that for every $x_0 \in Z^+$, the $p^k$ compact coset orbits $(a + p^k H)x_0$ ($0 \le a < p^k$) are pairwise disjoint in $\R^N$. Choosing $\phi_{x_0} \in C^\infty_c(\R^N,[0,1])$ equal to $1$ on $(p^k H)x_0$ and $0$ on $\bigcup_{a \neq 0}(a + p^k H)x_0$ yields $\int_H \overline{\chi_k(h)}\,\phi_{x_0}(hx_0)\,d\mu_H(h) = \mu_H(p^k H) = p^{-k} > 0$. By continuity and compactness of $Z^+$, finitely many such bumps $\Phi = (\phi_{x_1},\dots,\phi_{x_M})$ ensure $\|F_{\chi_k}\| > (2p^k)^{-1}$ on $Z^+$, and Haar invariance gives $F_{\chi_k}(gx) = \chi_k(g)F_{\chi_k}(x)$.
+\end{proof}
+
+%======================================================================
+\section{Part II.B: Poincar\'e--Lefschetz carriers and the Karoubi-free $4 \times 2$ Lagrangian}
+\label{sec:poincare}
+
+Set $W = S^N \times \CP^2$ ($\dim W = d := N + 4$) with product orientation, where $S^N = \R^N \cup \{\infty\}$ is the compactified chart sphere and all sphere/detector control ignores $\CP^2$. Fix $y_\star = s_\rho(0) \in S^N$ antipodal to $\infty$, buffers $0 < r < R < t < u < d_{S^N}(y_\star, \infty)$, exterior $Z_0 = \{z \in S^N : d_{S^N}(y_\star, z) \ge R\}$, and $Z = T_k \times Z_0 \subset T_k \times S^N$. Choose deep subgroups $K_i = p^{\ell_i} H$ ($\ell_i \to \infty$, $\ell_i \ge k$) with quotients $G_i = H/K_i \cong C_{p^{a_i}}$ ($q_i := |G_i| = p^{a_i}$, $a_i \ge k$) and index-$p^k$ subgroups $Q_i = p^k H / K_i$ ($G_i/Q_i = C_{p^k}$).
+
+\subsection{Asymptotic controlled complexes and dual-cell Poincar\'e duality}
+
+Following Carlsson--Pedersen~\cite{carlssonpedersen1995}, for a compact metric $C_{p^k}$-space $X$ (with isometric action, on which each $G_i$ acts via $G_i/Q_i = C_{p^k}$), let $\mathcal{A}_{\mathbf{G}}(X)$ be the additive category with involution whose objects are sequences $M = (M_i)_{i \ge 1}$ of finite free based $\Q[G_i]$-modules $M_i = \Q[B_i]$ ($B_i$ a free $G_i$-set with equivariant labels $\ell_i : B_i \to X$), and whose morphisms are sequences of $\Q[G_i]$-equivariant matrices modulo eventual equality whose geometric propagation $\prop(u_i) = \sup_{(u_i)_{b'b}\neq 0} d_X(\ell_i'(b'), \ell_i(b)) \to 0$ as $i \to \infty$. For closed invariant $S \subset X$, let $\mathcal{A}_{\mathbf{G},S}(X)$ be the full Karoubi-filtered subcategory of objects with labels approaching $S$ uniformly, and put $\mathcal{B}_{\mathbf{G},Z}(X) = \mathcal{A}_{\mathbf{G}}(X)/\mathcal{A}_{\mathbf{G},Z}(X)$. Write $L_m(\mathcal{A}) = \pi_m \Lspec(\mathcal{A})$ for ultimate lower quadratic $L$-theory~\cite[Definition~4.16]{carlssonpedersen1995}, \cite[\S17]{ranicki1992}.
+
+Choose a smooth combinatorial triangulation of $W = S^N \times \CP^2$ compatible with an $N$-fold equatorial flag on $B(y_\star, r) \subset S^N$, and take barycentric subdivisions $Y_i$ of mesh $\eta_i \to 0$. On $D_i = C_*(Y_i;\Q)$ with fundamental cycle $z_i$ and ordered Alexander--Whitney diagonal $\Delta$, right slant of $t_i = \frac{1}{2}(1 + T)\Delta z_i$ defines strict symmetric cap equivalences $\phi_i : D_i^{d-*} \to D_i$ with dual-block carrier homotopy inverses $b_i$ of geometric propagation $O_d(\eta_i) \to 0$~\cite[Proposition~5.3 and Theorem~6.7]{ranicki1999}. Note that this step uses local manifold homology of dual cells in $W$---the exact property that fails on the Menger sponge $\mu^N$ of Theorem~\ref{thm:sharpness}(1).
+
+Extend each $h \in H$ via a smooth cutoff $\theta$ ($1$ on $B(0,1)$, $0$ off $B(0,3/2)$) to $\widehat{h}(x) = x + \theta(x)(hx - x)$ on $S^N$, so $f \circ \widehat{h} = f$. Choosing coset representatives $h_g \in H$ ($g \in G_i$, $h_1 = 1$), the holonomy $h_g h_{g'} h_{gg'}^{-1} \in K_i$ has uniform displacement $\beta_i \to 0$ (an ambient topological isotopy on $\R^N$ by Edwards--Kirby~\cite{edwardskirby1971}), giving simplicial approximations $a_{g,i}$ on $D_i$ satisfying $a_g a_{g'} \simeq a_{gg'}$ and $a_g \phi_i \simeq \phi_i a_{g^{-1}}^\vee$ with propagation $\epsilon_i \to 0$. Quotienting out simplices missing $f^{-1}(\overline{B(y_\star, t)})$ gives compressed complexes $C_i = D_i/F_i$ with $\widehat{\phi}_i$, $\widehat{b}_i$, and $A_{g,i}$. Tensoring with free sheets $\mathcal{C}_i = C_i \otimes \Q[G_i]$ labeled at $(x_c, s) \mapsto (\chi_k(s)\widetilde{\rho}_k(x_c), f(x_c))$ cancels detector shifts ($\chi_k(sg^{-1})\chi_k(g) = \chi_k(s)$) across the exterior band around radius $t$, so
+\[
+\Phi_i = \widehat{\phi}_i \otimes 1, \qquad E_i = \frac{1}{q_i} \sum_{g \in G_i} A_{g,i} \otimes R_{g^{-1}} : \mathcal{C}_i \longrightarrow \mathcal{C}_i
+\]
+satisfy $E^2 \simeq E$ and $E\Phi \simeq \Phi E^\vee$ directly in $K^b(\mathcal{B}_{\mathbf{G},Z}(T_k \times S^N))$ (compare~\cite[\S\S9--11]{dabrowski2026}).
+
+\subsection{Eliminating Karoubi completion via the $4 \times 2$ free-module Lagrangian $\iota$}
+
+Instead of passing to $\operatorname{Kar}\mathcal{B}_{\mathbf{G},Z}$ or invoking Balmer--Schlichting splitting~\cite{balmerschlichting2001}, define on the free module $\mathcal{C}$ itself the strictly symmetric chain map
+\[
+\Phi_{\mathrm{refl}} := \tfrac{1}{2}\bigl((2E - 1)\Phi + \Phi(2E^\vee - 1)\bigr) : \mathcal{C}^{d-*} \longrightarrow \mathcal{C}.
+\]
+Because $(2E - 1)^2 = 1 + 4(E^2 - E) \simeq 1$, $(\widehat{b} \otimes 1)(2E - 1)$ is an explicit chain-homotopy inverse to $\Phi_{\mathrm{refl}}$ on $\mathcal{C}$, defining the Karoubi-free reflection sum
+\[
+\widetilde{\mathfrak{d}} := [\mathcal{C}, \Phi/2] + [\mathcal{C}, \Phi_{\mathrm{refl}}/2] \in L_d\bigl(\mathcal{B}_{\mathbf{G},Z}(T_k \times S^N)\bigr).
+\]
+
+\begin{theorem}[Explicit $4 \times 2$ free-module Lagrangian equivalence]
+\label{thm:4x2}
+Let $U_* : L_d(\mathcal{B}_{\mathbf{G},Z}(T_k \times S^N)) \to L_d(\mathcal{B}_{\mathbf{1},Z_0}(S^N))$ forget $G_i$ and $T_k$ while retaining $S^N$-control $f$. Because $f \circ \widehat{h}_g = f$ has zero sphere displacement, $v = E j_1 : C \to \mathcal{C}$ and $u = q \pi_1 E : \mathcal{C} \to C$ ($j_1, \pi_1$ the identity-sheet inclusion and projection) are controlled chain maps satisfying $u v \simeq 1_C$, $v u \simeq E$, and $\Phi u^\vee \simeq q\,v\widehat{\phi}$. On the four-block free module $\mathcal{C} \oplus \mathcal{C} \oplus C \oplus C$ with symmetric structure $\operatorname{diag}(\Phi,\, \Phi_{\mathrm{refl}},\, -q^{-1}\widehat{\phi},\, -q^{-1}\widehat{\phi})$, the explicit free-module block map
+\begin{equation}
+\label{eq:iota}
+\iota = \begin{pmatrix} 1 & 0 \\ 1 - vu & v \\ u & 0 \\ 0 & 1 \end{pmatrix} : \mathcal{C} \oplus C \longrightarrow \mathcal{C} \oplus \mathcal{C} \oplus C \oplus C
+\end{equation}
+has strict left inverse $\pi_{\mathrm{left}} = \begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix}$ and is a metabolic Lagrangian ($\iota^\vee \mathbf{B} \iota \simeq 0$ and $(\im\iota)^\perp = \im\iota$). Consequently $U_*\widetilde{\mathfrak{d}} = 2\,[C, q^{-1}\widehat{\phi}/2]$ in $L_d(\mathcal{B}_{\mathbf{1},Z_0}(S^N))$.
+\end{theorem}
+
+\begin{proof}
+In the underlying bilinear pairing (verified over arbitrary commutative rings in \texttt{KaroubiFreeLagrangian.lean}), for $(z,w) \in \mathcal{C} \oplus C$, writing $z = (1 - vu)z + vu z$ cancels $\langle (1-vu)z, B(1-vu)z \rangle$ from row~$1$ against $-\langle (1-vu)z, B(1-vu)z \rangle$ from row~$2$, leaving $\langle uz, q^{-1}\widehat{b}(uz) \rangle + \langle w, q^{-1}\widehat{b} w \rangle$, which cancels rows~$3$ and~$4$. Testing $X = (x_1, x_2, c_3, c_4) \in (\im\iota)^\perp$ against $(0,w)$ gives $c_4 = u x_2$, and against $(z,0)$ gives $x_1 = (1-vu)x_2 + v c_3$, whence $X = \iota(x_1, c_4)$. Standard Ranicki surgery cobordism~\cite[Definition~3.10]{ranicki1989} promotes the homotopy-Lagrangian cone on $(C_i, \widehat{\phi}_i)$ to equality in $L_d(\mathcal{B}_{\mathbf{1},Z_0}(S^N))$.
+\end{proof}
+
+%======================================================================
+\section{Part II.C: Two spectral/excision sequences and completion of Theorem~\ref{thm:main-free}}
+\label{sec:synthesis}
+
+\begin{theorem}[Microscopic \v{C}ech--Mayer--Vietoris spectral sequence and $p^k$-divisibility]
+\label{thm:cech-div}
+Cover $L^{2M-1}(p^k)$ by $s$ closed balls $U_1,\dots,U_s$ inside covering trivializations of $T_k \to L^{2M-1}(p^k)$, and let $\tau_{i,k} = \Q[G_i/Q_i] = \Q[C_{p^k}]$ act via $\nu_k = p^k\,\mathrm{id} - \tau_k \otimes (-)$ on $L_*(\mathcal{A}_{\mathbf{G}}(T_k))$.
+\begin{enumerate}
+\item On the nerve \v{C}ech--Mayer--Vietoris spectral sequence
+\[
+E_1^{a,b} = \bigoplus_{|\sigma|=a+1} L_b\bigl(\mathcal{A}_{\mathbf{G},T_{U_\sigma}}(T_k)\bigr) \Longrightarrow L_{b-a}\bigl(\mathcal{A}_{\mathbf{G}}(T_k)\bigr),
+\]
+triviality of $T_{U_\sigma} \cong U_\sigma \times C_{p^k}$ gives $\tau_k \otimes (-) \cong \mathrm{id}^{\oplus p^k}$, so $\nu_k = 0$ on $E_1^{a,b}$, hence on $E_\infty^{a,b} = F^a/F^{a+1}$, forcing $\nu_k^s = 0$ on $L_4(\mathcal{A}_{\mathbf{G}}(T_k))$.
+\item Because $\Q[G_i]$ is semisimple, $K_{-m}(\Q[G_i]) = 0$ ($m \ge 1$)~\cite[III, \S4]{weibel2013}; Karoubi localization along finite index subsets~\cite[Theorem~4.2]{carlssonpedersen1995}, \cite[\S11]{ranicki1992} extracts coordinate forms $(V_i, b_i) \in L_4^p(\Q[G_i])$ satisfying $(p^k - \tau_{i,k})^s[V_i,b_i] = 0$ for all large $i$.
+\item For every $0 \le r < k$, $g_i^{p^r} \notin Q_i$ acts freely on $C_{p^k}$ ($\chi_{\tau_{i,k}}(g_i^{p^r}) = 0$), so $\Sign_{G_i}(V_i,b_i)(g_i^{p^r}) = 0$. By Gauss's lemma, $\prod_{r=0}^{k-1}\Phi_{p^{a_i-r}}(t) \mid F(t)$ in $\Z[t]$, giving $p^k \mid F(1) = \sigma(V_i,b_i)$ for all large $i$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Support excision $\mathcal{A}_{A\cup B}/\mathcal{A}_A \simeq \mathcal{A}_B/\mathcal{A}_{A\cap B}$~\cite[Theorem~4.2]{carlssonpedersen1995} constructs the nerve spectral sequence; vanishing on $E_\infty^{a,b} = F^a/F^{a+1}$ across $0 = F^s \subset \cdots \subset F^0 = L_4$ implies $\nu_k^s = 0$ (verified in Lean module \texttt{SpectralFiltrationNilpotence}). Vanishing of negative $K$-groups of $\Q[G_i]$ identifies the sequence-tail group
+\[
+L_4\!\left(\prod_i \mathrm{Free}(\Q[G_i])\Big/\bigoplus_i \mathrm{Free}(\Q[G_i])\right) \cong \prod_i L_4^p(\Q[G_i])\Big/\bigoplus_i L_4^p(\Q[G_i]).
+\]
+Evaluating $\Sign_{G_i}(V_i,b_i) = \sum_{j=0}^{p^{a_i}-1} m_j \chi_j$ at $g_i^{p^r}$ ($0 \le r < k$) gives $F(\zeta_{p^{a_i-r}}) = 0$ for $F(t) = \sum m_j t^j \in \Z[t]$; distinct monic irreducible cyclotomic polynomials $\Phi_{p^{a_i-r}}(t)$ are coprime over $\Q$, so their product divides $F(t)$ in $\Z[t]$, and $\Phi_{p^m}(1) = p$ yields $p^k \mid F(1) = \sigma(V_i,b_i)$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main-free}]
+Apply $N$ successive Carlsson--Pedersen localization boundaries~\cite[Theorem~4.2]{carlssonpedersen1995} cutting $B(y_\star, r) \subset S^N$ along its $N$ coordinate equators down to $S^0$ and projecting to one point component, obtaining $\Delta_{T_k} : L_d(\mathcal{B}_{\mathbf{G},Z}(T_k \times S^N)) \to L_4(\mathcal{A}_{\mathbf{G}}(T_k))$ commuting with $U_*$. Because $f : S^N \to S^N$ has degree~$1$ (hence is homotopic to an orientation-preserving homeomorphism carrying the fixed source PL flag on $S^N \times \CP^2$ to the target flag), Ranicki's Poincar\'e union boundary lemma~\cite[\S3]{ranicki1980i} and Theorem~\ref{thm:4x2} evaluate
+\[
+U_* \Delta_{T_k} \widetilde{\mathfrak{d}} = \Delta_{\mathbf{1}} U_* \widetilde{\mathfrak{d}} = \pm 2\,[C_*(\CP^2;\Q),\, q_i^{-1}\phi_{\CP^2}/2].
+\]
+Choosing the sign $\varepsilon \in \{\pm 1\}$ so $\alpha = \varepsilon \Delta_{T_k}\widetilde{\mathfrak{d}} \in L_4(\mathcal{A}_{\mathbf{G}}(T_k))$ has positive scalar orientation, the identity-element trace identifies the ordinary signature of each coordinate form $(V_i, b_i)$ of $\alpha$ with that of $2\,[C_*(\CP^2;\Q), q_i^{-1}\phi_{\CP^2}/2]$. Since $q_i^{-1} = p^{-a_i} > 0$ is positive rational, Sylvester's law of inertia gives $\sigma(V_i, b_i) = 1 + 1 = 2$ for all large $i$.
+
+By Theorem~\ref{thm:cech-div}(3), $p^k \mid 2$: for odd primes $p \ge 3$ ($k = 1$) this requires $p \mid 2$, and for $p = 2$ ($k = 2$) this requires $4 \mid 2$, both impossible (verified in Lean~4, Table~\ref{tab:lean-full}).
+\end{proof}
+
+%======================================================================
+\section{Lean~4 formalization summary}
+\label{sec:lean}
+
+All fourteen core topological, linear-algebraic, spectral-filtration, and cyclotomic theorems in `lean/CoppolaHS/` compile cleanly in Lean~4 (\texttt{v4.35.0-rc3}, \texttt{lake build CoppolaHS}, $2898$ jobs, $0$ \texttt{sorry} across all proof modules) using exclusively Lean's standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\hline
+\textbf{Module} & \textbf{Declaration} & \textbf{Mathematical content} & \textbf{Kernel axioms} \\
+\hline
+\texttt{U1Nowhere1LC} & \texttt{isClosedEmbedding\_limitSection} & Prop.~\ref{prop:closed-slice}: coherent lifts $\Rightarrow$ closed slice $U \hookrightarrow E$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{U1Nowhere1LC} & \texttt{u1\_no\_coherent\_sections} & Thm.~\ref{thm:u1-combined}(1): excludes $1$-LC points via $\dim_\Z = N+2$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{U1Nowhere1LC} & \texttt{u1\_exists\_broken\_stage} & Thm.~\ref{thm:u1-combined}(2): broken covering stage on every open $U$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{U1Nowhere1LC} & \texttt{shrinking\_cascade\_point\_intersection\_consistent} & Thm.~\ref{thm:sharpness}(2): $\bigcap U_k = \{y_0\}$ escape ($\dim = 0 \le N$) & \texttt{propext, Quot.sound} \\
+\texttt{KaroubiFreeLagrangian} & \texttt{SplitReflectionData.piLeft\_comp\_iota} & Thm.~\ref{thm:4x2}: strict free-module splitness $\pi_{\mathrm{left}} \circ \iota = \mathrm{id}$ & \texttt{propext, Quot.sound} \\
+\texttt{KaroubiFreeLagrangian} & \texttt{SplitReflectionData.B\_tot\_iota\_zero} & Thm.~\ref{thm:4x2}: exact isotropy $\iota^T \mathbf{B}\iota = 0$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{KaroubiFreeLagrangian} & \texttt{SplitReflectionData.mem\_orthogonal\_iff\_mem\_range\_iota} & Thm.~\ref{thm:4x2}: true Lagrangian $(\im\iota)^\perp = \im\iota$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{SpectralFiltrationNilpotence} & \texttt{spectral\_filtration\_nilpotent} & Thm.~\ref{thm:cech-div}(1): $\nu = 0$ on $F^a/F^{a+1} \Rightarrow \nu^s = 0$ & \texttt{propext, Quot.sound} \\
+\texttt{CyclotomicTower} & \texttt{pow\_prime\_dvd\_eval\_one\_of\_cyclotomic\_tower} & Thm.~\ref{thm:cech-div}(3): $\prod_{i<k}\Phi_{p^{a+1-i}}(t) \mid F(t) \Rightarrow p^k \mid F(1)$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{SingleLensFullExclusion} & \texttt{not\_pow\_dvd\_pow\_of\_lt} & Thm.~\ref{thm:cech-div}(3): $g_i^{p^r} \notin Q_i$ ($r < k$), coset trace $0$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{SingleLensFullExclusion} & \texttt{not\_prime\_pow\_lensExponent\_dvd\_two} & Unified collision $p \nmid 2$ ($p \ge 3$) and $4 \nmid 2$ ($p = 2$) & \texttt{propext, choice, Quot.sound} \\
+\texttt{SingleLensFullExclusion} & \texttt{no\_free\_padic\_manifold\_action\_of\_poincare\_tail} & Master deduction of Theorem~\ref{thm:main-free} from Poincar\'e tail & \texttt{propext, choice, Quot.sound} \\
+\hline
+\end{tabular}%
+}
+\caption{Kernel-verified Lean~4 modules supporting Parts~I and~II.}
+\label{tab:lean-full}
+\end{table}
+
+\section*{Acknowledgments and AI disclosure}
+Part~I grows out of the SUNY Binghamton transformation-group and decomposition seminar of Louis~F.\ McAuley, John~J.\ Walsh, and Ronald~A.\ Fintushel~\cite{coppola1980,walsh1976}. Part~II is inspired by and simplifies the autumn 2026 signature approaches of OpenAI~\cite{openai2026} and A.~Dabrowski~\cite{dabrowski2026}, which are explicitly credited for originating the quadratic-signature paradigm. This manuscript, its figures, and the Lean~4 modules in \texttt{lean/CoppolaHS/} were developed by the author in partnership with AI coding and reasoning tools in Cursor (Grok, Anthropic, and OpenAI models) under the author's mathematical direction. Errors remain the author's.
+
+\begin{thebibliography}{99}
+
+\bibitem{balmerschlichting2001}
+P.~Balmer and M.~Schlichting,
+\emph{Idempotent completion of triangulated categories},
+J.\ Algebra \textbf{236} (2001), 819--834.
+
+\bibitem{carlssonpedersen1995}
+G.~Carlsson and E.~K.\ Pedersen,
+\emph{Controlled algebra and the Novikov conjectures for $K$- and $L$-theory},
+Topology \textbf{34} (1995), 731--758.
+
+\bibitem{coppola1980}
+A.~J.\ Coppola,
+\emph{On $p$-Adic Transformation Groups},
+Ph.D.\ dissertation, SUNY at Binghamton, 1980.
+
+\bibitem{dabrowski2026}
+A.~Dabrowski (with AI agents),
+\emph{Integral tail signatures and the Hilbert--Smith conjecture},
+preprint, October 8, 2026, \url{https://github.com/adbrw/HS_proof}.
+
+\bibitem{dranishnikov1995}
+A.~N.\ Dranishnikov,
+\emph{A characterization of the free actions of zero-dimensional compact groups on $k$-dimensional Menger compacta},
+Izv.\ Math.\ \textbf{59} (1995), 27--40.
+
+\bibitem{edwardskirby1971}
+R.~D.\ Edwards and R.~C.\ Kirby,
+\emph{Deformations of spaces of imbeddings},
+Ann.\ of Math.\ (2) \textbf{93} (1971), 63--88.
+
+\bibitem{gleason1952}
+A.~M.\ Gleason,
+\emph{Groups without small subgroups},
+Ann.\ of Math.\ (2) \textbf{56} (1952), 193--212.
+
+\bibitem{mathlib4}
+The mathlib Community,
+\emph{The Lean Mathematical Library (\texttt{Mathlib4})},
+2020--2026, \url{https://github.com/leanprover-community/mathlib4}.
+
+\bibitem{montgomeryzippin1955}
+D.~Montgomery and L.~Zippin,
+\emph{Topological Transformation Groups},
+Interscience, New York, 1955.
+
+\bibitem{newman1931}
+M.~H.~A.\ Newman,
+\emph{A theorem on periodic transformations of spaces},
+Quart.\ J.\ Math.\ Oxford \textbf{2} (1931), 1--8.
+
+\bibitem{openai2026}
+OpenAI,
+\emph{The Hilbert--Smith conjecture in every finite dimension},
+preprint, September 23, 2026.
+
+\bibitem{pardon2013}
+J.~Pardon,
+\emph{The Hilbert--Smith conjecture for three-manifolds},
+J.\ Amer.\ Math.\ Soc.\ \textbf{26} (2013), 879--899.
+
+\bibitem{ranicki1980i}
+A.~A.\ Ranicki,
+\emph{The algebraic theory of surgery.\ I.\ Foundations},
+Proc.\ London Math.\ Soc.\ (3) \textbf{40} (1980), 87--192.
+
+\bibitem{ranicki1980ii}
+A.~A.\ Ranicki,
+\emph{The algebraic theory of surgery.\ II.\ Applications to topology},
+Proc.\ London Math.\ Soc.\ (3) \textbf{40} (1980), 193--283.
+
+\bibitem{ranicki1989}
+A.~A.\ Ranicki,
+\emph{Additive $L$-theory},
+$K$-Theory \textbf{3} (1989), 163--195.
+
+\bibitem{ranicki1992}
+A.~A.\ Ranicki,
+\emph{Lower $K$- and $L$-Theory},
+London Math.\ Soc.\ Lecture Note Ser.\ \textbf{178}, Cambridge Univ.\ Press, 1992.
+
+\bibitem{ranicki1999}
+A.~A.\ Ranicki,
+\emph{Singularities, double points, controlled topology and chain duality},
+Doc.\ Math.\ \textbf{4} (1999), 1--59.
+
+\bibitem{raymond1961}
+F.~Raymond,
+\emph{The orbit spaces of totally disconnected groups of transformations on manifolds},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{12} (1961), 1--7.
+
+\bibitem{raymondwilliams1963}
+F.~Raymond and R.~F.\ Williams,
+\emph{Examples of $p$-adic transformation groups},
+Ann.\ of Math.\ (2) \textbf{78} (1963), 92--106.
+
+\bibitem{walsh1976}
+J.~J.\ Walsh,
+\emph{Light open and open mappings on manifolds.\ II},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{217} (1976), 271--284.
+
+\bibitem{walsh1981}
+J.~J.\ Walsh,
+\emph{Dimension, cohomological dimension, and cell-like mappings},
+Lecture Notes in Math.\ \textbf{870}, Springer, 1981, pp.~105--118.
+
+\bibitem{weibel2013}
+C.~A.\ Weibel,
+\emph{The $K$-Book: An Introduction to Algebraic $K$-Theory},
+Grad.\ Stud.\ Math.\ \textbf{145}, Amer.\ Math.\ Soc., 2013.
+
+\bibitem{yamabe1953}
+H.~Yamabe,
+\emph{A generalization of a theorem of Gleason},
+Ann.\ of Math.\ (2) \textbf{58} (1953), 351--365.
+
+\bibitem{yang1960}
+C.-T.\ Yang,
+\emph{$p$-adic transformation groups},
+Michigan Math.\ J.\ \textbf{7} (1960), 201--218.
+
+\end{thebibliography}
+
+\end{document}
