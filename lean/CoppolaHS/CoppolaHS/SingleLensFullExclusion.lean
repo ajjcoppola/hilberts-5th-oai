@@ -18,8 +18,8 @@ This module connects all four components of the geometric-spectral exclusion pro
    `p^k ∣ σ`, and the Karoubi-free reflection signature `σ = 2` to deduce `False` for every
    prime `p` (both odd `p` and `p = 2`).
 
-AI-assisted / AI-generated with Cursor (Grok, Anthropic, OpenAI models).
-Direction: Alan J. Coppola.
+Authors: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok,
+and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor).
 -/
 
 namespace CoppolaHS

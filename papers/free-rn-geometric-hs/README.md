@@ -1,6 +1,6 @@
 # Free *p*-Adic Actions on High-Dimensional Euclidean Space ($\mathbb{R}^N$, $N \ge 6$)
 
-**Binghamton geometric-spectral manuscript draft (Alan J. Coppola)** — December 5, 2026.
+**Binghamton geometric-spectral manuscript (`ajjax.coppola` and Alan J. Coppola)** — December 7, 2026.
 
 | File | Role |
 |------|------|
@@ -18,4 +18,4 @@
 4. **Theorem 5.1 (Cut-first transversality trap vs. Edwards–Kirby ambient isotopies):** Proves why Kirby–Siebenmann transversality before equivariant assembly smears lens coordinates around $C_{p^k}$, whereas keeping $[-\epsilon,\epsilon]^N \times \mathbb{CP}^4$ intact first upgrades $p^\ell H$ holonomy to canonical Edwards–Kirby (1971) ambient isotopies of width $O(\beta_\ell) \to 0$.
 5. **Theorem 5.2 (Čech–Mayer–Vietoris spectral sequence condensation of $p^k$-divisibility):** Identifies $(p^k - \tau_k)^s = 0$ as the standard abutment filtration identity of the Čech–Mayer–Vietoris spectral sequence of a trivializing ball cover of $L^{2M-1}(p^k)$, colliding with signature $+2$ from macroscopic $N$-cube excision and our Karoubi-free $4 \times 2$ Lagrangian $\iota$.
 
-**AI disclaimer:** AI-assisted / AI-generated using Cursor (Grok, Anthropic, OpenAI models) under the direction of Alan J. Coppola.
+**Authorship & Open Review:** By `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, `ajjcoppola@gmail.com`). See [`../../docs/AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](../../docs/AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).

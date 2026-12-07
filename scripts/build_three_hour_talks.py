@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PRES = ROOT / "presentations"
 
 CSS_TEMPLATE = """<!DOCTYPE html>
-<!-- AI disclaimer: AI-assisted / AI-generated using Cursor (Grok, Anthropic, OpenAI models) under the direction of Alan J. Coppola. -->
+<!-- Authorship: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, ajjcoppola@gmail.com). -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -96,7 +96,7 @@ CSS_TEMPLATE = """<!DOCTYPE html>
     <div class="slides">
 {slides_html}
     </div>
-    <div class="footer-disc">Alan J. Coppola · {short_label} · Press <strong>S</strong> for speaker notes · AI-assisted with Cursor (Grok, Anthropic, OpenAI)</div>
+    <div class="footer-disc"><code>ajjax.coppola</code> (AI agent directed by Alan Coppola; Google, Anthropic, Grok &amp; OpenAI in Grok Build) &amp; Alan J. Coppola (Editor) · {short_label} · Press <strong>S</strong> for notes</div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
@@ -138,9 +138,9 @@ def title_slide(title: str, subtitle: str, venue: str, notes: str) -> str:
     return f"""      <section class="title-slide">
         <h2>{title}</h2>
         <p class="subtitle">{subtitle}</p>
-        <p class="meta"><strong>Alan J. Coppola</strong> (SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
-        {venue} · 60-Minute Lecture (50 min + 10 min Q&amp;A)<br/>
-        Repository: <code>github.com/ajjcoppola/hilberts-5th-oai</code></p>
+        <p class="meta"><strong><code>ajjax.coppola</code></strong> (AI agent directed by Alan Coppola · Google, Anthropic, Grok &amp; OpenAI in Grok Build)<br/>
+        and <strong>Alan J. Coppola</strong>, Second Author &amp; Editor (SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
+        {venue} · Open Collaborative Beta Release: <code>github.com/ajjcoppola/hilberts-5th-oai</code></p>
         <aside class="notes">{notes}</aside>
       </section>"""
 
@@ -740,12 +740,44 @@ def build_talk4() -> Tuple[str, str]:
         "Trace the exact baton pass from the blue box (U1) through the gold box (Menger mu^N barrier) into the green boxes (Part II)."
     ))
 
-    s.append(slide("Act II · Where Tail Invariants Live", "15–24 min", "Geometric Meaning of Tail Invariants: The Magnification Ray", """
+    s.append(slide("Act II · Where Tail Invariants Live", "15–20 min", "Geometric Meaning of Tail Invariants: The Magnification Ray", """
         <div class="fig-wrap">
           <img src="../shared-figures/fig_geometric_tail_microscope.png" alt="Geometric tail microscope" />
           <div class="fig-cap">$\\sigma_{\\mathrm{tail}}(\\alpha) \\in \\mathbb{Z}^{\\mathbb{N}} / \\mathbb{Z}^{(\\mathbb{N})}$ is the stabilized optical germ at scale $\\eta_i \\to 0^+$ along the Cantor-orbit magnification ray!</div>
         </div>""",
         "Dwell on this picture: finitely many coarse scales i < i_0 blur cosets together (direct sum, killed to 0!); past i_0, every magnification resolves all p^k sheets cleanly!"
+    ))
+
+    s.append(slide("Act II · Geometric Whiteboards", "20–24 min", "Whiteboard 1: What Is a Signature at Decreasing Scale $\\eta_i \\downarrow 0$?", """
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_wb1_signature_at_decreasing_scale.png" alt="Whiteboard 1 signature at decreasing scale" />
+          <div class="fig-cap">Subdividing a mesh explodes chain dimension via canceling hyperbolic pairs $H_{\\mathrm{hyp}}(+1,-1)$ while keeping net signature invariant; $\\eta_i \\downarrow 0$ is needed so $\\mathbb{Z}_p$-holonomy drops below $\\Delta_{\\mathrm{lens}}$.</div>
+        </div>""",
+        "Explain why a static manifold needs only one triangulation, whereas a topological Z_p action preserves no triangulation and forces passage to eta_i -> 0."
+    ))
+
+    s.append(slide("Act II · Geometric Whiteboards", "24–28 min", "Whiteboard 2: What Is a &ldquo;Germ&rdquo; at Decreasing Scale $\\eta_i \\downarrow 0$?", """
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_wb2_germ_at_decreasing_scale.png" alt="Whiteboard 2 germ at decreasing scale" />
+          <div class="fig-cap">Just as $[f]_{x_0}$ ignores behavior outside $B(x_0,\\varepsilon)$, $\\prod \\mathbb{Z} / \\bigoplus \\mathbb{Z}$ discards finitely many coarse stages $i &lt; i_0$ where cosets overlap.</div>
+        </div>""",
+        "Connect standard calculus germs at x_0 directly to controlled sequence germs as mesh eta_i -> 0."
+    ))
+
+    s.append(slide("Act II · Geometric Whiteboards", "28–32 min", "Whiteboard 3: The Infinite Signature Tail Contradiction on One Board", """
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_wb3_infinite_signature_tail_argument.png" alt="Whiteboard 3 infinite signature tail collision" />
+          <div class="fig-cap">For every $i \\ge \\max(i_0, k)$, one finite-dimensional form $(V_i, b_i)$ satisfies $\\sigma_i = +2$ (macroscopic equators) and $p^k \\mid \\sigma_i$ (microscopic lens sheets).</div>
+        </div>""",
+        "Show how the two tracks collide at any single integer stage i >= max(i_0, k)."
+    ))
+
+    s.append(slide("Act II · Smooth Surrogate Cover", "32–36 min", "Whiteboard 4: What Is the Lens Space Cover $S^{2M-1} \\to L^{2M-1}(p^k)$ Doing for Us?", """
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_wb4_what_the_lens_space_cover_does.png" alt="Whiteboard 4 what the lens space cover does" />
+          <div class="fig-cap">Because $M^N/\\mathbb{Z}_p$ is wild and nowhere $1$-LC, $\\widetilde{\\rho}_k$ exports mod-$p^k$ phase onto a compact smooth manifold $L^{2M-1}(p^k)$ with finite ball count $s &lt; \\infty$ and rigid sheet gap $\\Delta_{\\mathrm{lens}} &gt; 0$.</div>
+        </div>""",
+        "Highlight the three miracles of the lens space cover: finite nerve s < infinity, rigid unitary sheet separation, and k=2 on L^{2M-1}(4) killing p=2."
     ))
 
     s.append(slide("Act II · Where Tail Invariants Live", "24–32 min", "Borel Cohomology ($N+2$ Halt) vs. Macroscopic Excision ($\\sigma = +2$)", """

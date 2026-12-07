@@ -11,8 +11,8 @@ Given an abelian group `L` (modeling `L_4(A_G(T_k))`), a finite `s`-step abutmen
 (equivalently `∀ a < s, ∀ x ∈ F a, ν x ∈ F (a + 1)`), the `s`-th iterate `ν^[s]` is identically
 zero on `L`.
 
-AI-assisted / AI-generated with Cursor (Grok, Anthropic, OpenAI models).
-Direction: Alan J. Coppola.
+Authors: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok,
+and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor).
 -/
 
 namespace CoppolaHS

@@ -1,7 +1,7 @@
 # Vocabulary and Definitional Appendix
 
-**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
-**Date:** December 5, 2026  
+**Authors:** `ajjax.coppola` *(AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness)* and **Alan J. Coppola** *(Second author and human editor, `ajjcoppola@gmail.com`)*  
+**Date:** December 7, 2026  
 **PDF edition:** [`VOCABULARY_DEFINITIONAL_APPENDIX.pdf`](VOCABULARY_DEFINITIONAL_APPENDIX.pdf)
 
 This appendix defines the geometric, topological, algebraic, and formal-verification terms used across our Hilbert–Smith manuscripts, harnesses, and lecture decks. Each entry gives **(i) geometric intuition**, **(ii) precise mathematical definition**, and **(iii) role in this research program**.
@@ -235,4 +235,4 @@ This appendix defines the geometric, topological, algebraic, and formal-verifica
 
 ---
 
-*AI disclosure:* Compiled by Alan J. Coppola with AI assistance in Cursor (Grok, Anthropic, and OpenAI models) under the author's direction.
+*Authorship & Open Review:* By `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, `ajjcoppola@gmail.com`). See [`AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).

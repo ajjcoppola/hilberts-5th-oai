@@ -1,16 +1,11 @@
-# Blog figures
+# Geometric & Spectral Figure Suites
 
-**AI disclaimer.** These figures are AI-assisted and AI-generated using Cursor, with Grok, Anthropic, and OpenAI models, under the direction of Alan J. Coppola.
+**Authors:** `ajjax.coppola` *(AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness)* and **Alan J. Coppola** *(Second author and human editor, `ajjcoppola@gmail.com`)*
 
-Drawn by [`scripts/draw_padic_solenoid.py`](../../scripts/draw_padic_solenoid.py). Rebuild:
-
-```bash
-MPLBACKEND=Agg /Users/ajjc/miniconda3/envs/sr/bin/python scripts/draw_padic_solenoid.py
-```
-
-| File | What it is |
-|------|------------|
-| `padic_solenoid.png` | Nested solid tori for the 2-adic solenoid, with a meridional disk |
-| `padic_solenoid_inverse_limit.png` | Inverse system of circles under ×*p*, with compatible cyclic rotations |
-
-Essay PDF: [`../BLOG_HILBERT_SMITH_DEV_STORY.pdf`](../BLOG_HILBERT_SMITH_DEV_STORY.pdf) (rebuild with `python scripts/build_blog_pdf.py`). For Substack or Medium, upload the two PNG files. GitHub renders the relative markdown in [`BLOG_HILBERT_SMITH_DEV_STORY.md`](../BLOG_HILBERT_SMITH_DEV_STORY.md).
+| Subdirectory | Contents | Generator Script |
+|--------------|----------|------------------|
+| [`whiteboard_geoms/`](whiteboard_geoms/) | **4 High-DPI Geometric Whiteboards:** (1) Signature at decreasing scale $\eta_i \downarrow 0$, (2) Germ at decreasing scale $\eta_i \downarrow 0$, (3) Infinite signature tail contradiction on one board, (4) What the Lens space cover $S^{2M-1} \to L^{2M-1}(p^k)$ does for us | [`../../scripts/draw_whiteboard_and_lens_figures.py`](../../scripts/draw_whiteboard_and_lens_figures.py) |
+| [`tail_and_sequences/`](tail_and_sequences/) | **4 Sequence & Microscope Diagrams:** SS-1 Čech–Mayer–Vietoris staircase, SS-2 Borel vs. macroscopic excision, ES-1..3 three exact sequences, Cantor-orbit magnification ray | [`../../scripts/draw_tail_and_sequences_figures.py`](../../scripts/draw_tail_and_sequences_figures.py) |
+| [`u1_arxiv/`](u1_arxiv/) | **Part I & Master Architecture Figures:** Coherent covering slice $s_\infty$, Menger $\mu^N$ & Raymond $clc^1_{\mathbb{F}_p}$ barriers, and Part I $\to$ Part II synthesis | [`../../scripts/draw_u1_arxiv_figures.py`](../../scripts/draw_u1_arxiv_figures.py), [`../../scripts/draw_u1_to_poincare_fig3.py`](../../scripts/draw_u1_to_poincare_fig3.py) |
+| [`free_rn_spectral/`](free_rn_spectral/) | **$\mathbb{R}^N$ ($N \ge 6$) Figures:** Principal $C_{p^k}$-tower vs. Walsh maps, sphere cohomotopy & Serre nerve, Edwards–Kirby isotopies & Čech staircase | [`../../scripts/draw_free_rn_spectral_figures.py`](../../scripts/draw_free_rn_spectral_figures.py) |
+| [`pardon_blend/`](pardon_blend/) | **Pardon Blend & Fourier–Haar Figures (Figs 1–7):** Two-scale Euclidean shells, smooth $4$-manifold $\Sigma^4$ counterexample, multi-mode Fourier–Haar lens map, $4 \times 2$ Lagrangian | [`../../scripts/draw_geometric_pardon_crux.py`](../../scripts/draw_geometric_pardon_crux.py), [`../../scripts/draw_fourier_haar_fig7.py`](../../scripts/draw_fourier_haar_fig7.py) |

@@ -1,6 +1,6 @@
 # Coherent Covering Sections, Nowhere-$1$-LC Orbit Spaces, and the Scope of Covering-Tower Obstructions (With Lean 4 Proof)
 
-**Immediately arXiv-submittable short paper (Alan J. Coppola, December 5, 2026)** — **Zero** reliance on OpenAI or Dabrowski machinery; topological core verified in Lean 4 (`CoppolaHS/U1Nowhere1LC.lean`).
+**Standalone Part I short paper (`ajjax.coppola` and Alan J. Coppola, December 7, 2026)** — **Zero** reliance on OpenAI or Dabrowski machinery; topological core verified in Lean 4 (`CoppolaHS/U1Nowhere1LC.lean`).
 
 | File | Role |
 |------|------|
@@ -15,4 +15,4 @@
 2. **Theorem 1.2 (`u1_exists_broken_stage`, Lean-verified):** Every nonempty connected open set $U \subset M^N/\mathbb{Z}_p$ carries a nontrivial unbranched $p$-sheeted covering ($\check{H}^1(U;\mathbb{F}_p) \neq 0$ and $H_1^{\mathrm{sing}}(U;\mathbb{F}_p) \neq 0$).
 3. **Theorem 1.3 (`shrinking_cascade_point_intersection_consistent` + Menger $\mu^N$ barrier):** Explains rigorously why U1 alone *cannot* eliminate general non-$1$-LC free $\mathbb{Z}_p$-actions in dimension $N \ge 6$ ($\mu^N$ is $LC^{N-1}$ and admits free $\mathbb{Z}_p$-actions; Raymond's $clc^1_{\mathbb{F}_p}$ shrinks $U_1 \supsetneq U_2 \supsetneq \cdots$ to $\{y_0\}$ of dimension $0 \le N$).
 
-**AI disclaimer:** Developed by Alan J. Coppola with AI assistance in Cursor (Grok, Anthropic, and OpenAI models) under the author's direction.
+**Authorship & Open Review:** By `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, `ajjcoppola@gmail.com`). See [`../../docs/AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](../../docs/AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).

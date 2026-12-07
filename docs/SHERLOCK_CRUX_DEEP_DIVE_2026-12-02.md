@@ -1,6 +1,6 @@
 # Sherlock Deep Dive: Why the Character Crux Works, Why \(Z_k\) / Pardon Don't Give Euclidean \(p^k\)-Sheets, and \(n+2\) vs \(\infty\)
 
-**AI disclaimer:** AI-assisted / AI-generated with Cursor (Grok, Anthropic, OpenAI models), under the direction of Alan J. Coppola. See [`AI_DISCLAIMER.md`](AI_DISCLAIMER.md).
+**Authors:** `ajjax.coppola` *(AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness)* and **Alan J. Coppola** *(Second author and human editor, `ajjcoppola@gmail.com`)*. See [`AI_DISCLAIMER.md`](AI_DISCLAIMER.md) and [`AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).
 
 **Date:** 2026-12-02  
 **Repo:** https://github.com/ajjcoppola/hilberts-5th-oai  

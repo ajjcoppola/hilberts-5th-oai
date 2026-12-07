@@ -1,6 +1,6 @@
 # From Coherent Covering Sections to Poincaré Self-Duality: Excluding Free *p*-Adic Group Actions on Topological Manifolds
 
-**Unified two-part arXiv manuscript + Lean 4 formalization (`CoppolaHS`)** — Alan J. Coppola (December 5, 2026).
+**Unified two-part manuscript + Lean 4 formalization (`CoppolaHS`)** — `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, December 7, 2026).
 
 | File | Role |
 |------|------|
@@ -14,4 +14,4 @@
 - **Part I (§§2–3):** Rules out $1$-LC points in $M^N/\mathbb{Z}_p$ by a 6-line coherent covering-section slice (`U1Nowhere1LC.lean`), proves nontrivial $C_p$-covers exist on every connected open set, and proves via $\mu^N$ ($N \ge 6$) and Raymond's $clc^1_{\mathbb{F}_p}$ shrinking cascade why top-dimensional Poincaré self-duality is necessary.
 - **Part II (§§4–6):** Supplies local Poincaré self-duality directly from peer-reviewed foundations (`[CP95]`, `[Ran80I/II]`, `[Ran92]`, `[Wei13]`, `[EdwKir71]`), crediting the 2026 signature paradigm of OpenAI and Dabrowski while eliminating derived sheaves, Karoubi completion, and Balmer–Schlichting splitting via the multi-mode Fourier–Haar lens map $\mathcal{F}_k$, the explicit $4 \times 2$ free-module Lagrangian $\iota$ (`KaroubiFreeLagrangian.lean`), and the Čech–Mayer–Vietoris spectral sequence (`SpectralFiltrationNilpotence.lean` + `SingleLensFullExclusion.lean`).
 
-**AI disclaimer:** Developed by Alan J. Coppola with AI assistance in Cursor (Grok, Anthropic, and OpenAI models) under the author's direction.
+**Authorship & Open Review:** By `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, `ajjcoppola@gmail.com`). See [`../../docs/AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](../../docs/AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).

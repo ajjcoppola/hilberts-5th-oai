@@ -1,7 +1,7 @@
 # Summary of Actual Results and Their Proof Threads
 
-**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
-**Date:** December 5, 2026  
+**Authors:** `ajjax.coppola` *(AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness)* and **Alan J. Coppola** *(Second author and human editor, `ajjcoppola@gmail.com`)*  
+**Date:** December 7, 2026  
 **Repository:** https://github.com/ajjcoppola/hilberts-5th-oai  
 **PDF edition:** [`RESULTS_AND_PROOF_THREADS_SUMMARY.pdf`](RESULTS_AND_PROOF_THREADS_SUMMARY.pdf)
 
@@ -99,4 +99,4 @@ This summary states plainly **what we have actually proved**, **how each proof w
 
 ---
 
-*AI disclosure:* This research program and summary were developed by Alan J. Coppola with AI coding and reasoning assistance in Cursor (Grok, Anthropic, and OpenAI models) under the author's mathematical direction. Errors remain the author's.
+*Authorship & Open Review:* By `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, `ajjcoppola@gmail.com`). See [`AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).

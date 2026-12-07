@@ -24,21 +24,27 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
 
+plt.rcParams.update({
+    "mathtext.fontset": "stix",
+    "font.family": "DejaVu Sans",
+    "axes.unicode_minus": False,
+})
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "figures" / "tail_and_sequences"
 SHARED = ROOT / "presentations" / "shared-figures"
 
-BG = "#faf8f5"
-INK = "#1a1a1a"
-ACCENT = "#8b3a2a"
-MUTED = "#5a534c"
-BLUE = "#3d5a80"
-GREEN = "#2f6b4f"
-GOLD = "#b08d3a"
-LIGHT_BLUE = "#d6e4f0"
-LIGHT_ACCENT = "#edd6cf"
-LIGHT_GREEN = "#d5e8dc"
-LIGHT_GOLD = "#efe4c6"
+BG = "#fcfbf7"
+INK = "#1e242b"
+ACCENT = "#a62626"
+MUTED = "#59626d"
+BLUE = "#1d4e89"
+GREEN = "#1f6f50"
+GOLD = "#9c6b19"
+LIGHT_BLUE = "#eaf2fb"
+LIGHT_ACCENT = "#fbeaea"
+LIGHT_GREEN = "#e8f5ee"
+LIGHT_GOLD = "#fdf5e2"
 
 
 def _style(ax):
@@ -51,7 +57,7 @@ def _save(fig, stem: str):
     SHARED.mkdir(parents=True, exist_ok=True)
     png = OUT / f"{stem}.png"
     svg = OUT / f"{stem}.svg"
-    fig.savefig(png, dpi=180, facecolor=BG, bbox_inches="tight")
+    fig.savefig(png, dpi=300, facecolor=BG, bbox_inches="tight")
     fig.savefig(svg, facecolor=BG, bbox_inches="tight")
     shutil.copy2(png, SHARED / f"{stem}.png")
     plt.close(fig)

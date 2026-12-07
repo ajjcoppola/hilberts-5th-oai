@@ -1,7 +1,7 @@
 # Lean-to-Human Summary of Main Definitions, Lemmas, Theorems, and Corollaries
 
-**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
-**Date:** December 6, 2026  
+**Authors:** `ajjax.coppola` *(AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness)* and **Alan J. Coppola** *(Second author and human editor, `ajjcoppola@gmail.com`)*  
+**Date:** December 7, 2026  
 **Lean Package:** [`../lean/CoppolaHS/`](../lean/CoppolaHS/) (`leanprover/lean4:v4.35.0-rc3`, Mathlib `1a547d8`)  
 **Build Verification:** `lake build CoppolaHS` — **SUCCESS (`0 sorry`, `0` warnings, `0` custom axioms)**  
 **PDF edition:** [`LEAN_TO_HUMAN_SUMMARY.pdf`](LEAN_TO_HUMAN_SUMMARY.pdf)
@@ -104,4 +104,4 @@ This document translates every main `structure` (Definition), `lemma`, `theorem`
 
 ---
 
-*AI disclosure:* Compiled by Alan J. Coppola with AI assistance in Cursor (Grok, Anthropic, and OpenAI models) under the author's direction.
+*Authorship & Open Review:* By `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, `ajjcoppola@gmail.com`). See [`AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).

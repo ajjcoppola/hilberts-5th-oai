@@ -1,9 +1,9 @@
 # Fourier–Haar Lens Modes, Fixed-Point Excision, and a Karoubi-Free Reflection for the Hilbert–Smith Signature Crux
 
-**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
-**Date:** December 3, 2026  
+**Authors:** `ajjax.coppola` *(AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness)* and **Alan J. Coppola** *(Second author and human editor, `ajjcoppola@gmail.com`)*  
+**Date:** December 7, 2026  
 **LaTeX / PDF edition:** [`../papers/fourier-haar-geometric-crux/main.tex`](../papers/fourier-haar-geometric-crux/main.tex), [`../papers/fourier-haar-geometric-crux/main.pdf`](../papers/fourier-haar-geometric-crux/main.pdf)  
-**Verification script (`5/5 PASS`):** [`../scripts/fourier_haar_geometric_note_checks.py`](../scripts/fourier_haar_geometric_note_checks.py), [`../counterexamples/hilbert-smith/FOURIER_HAAR_NOTE_CHECKS.md`](../counterexamples/hilbert-smith/FOURIER_HAAR_NOTE_CHECKS.md)
+**Verification script (`5/5 PASS`):** [`../scripts/fourier_haar_geometric_note_checks.py`](../scripts/fourier_haar_geometric_note_checks.py)
 
 ---
 
@@ -88,4 +88,4 @@ has strict left inverse $\pi_{\mathrm{left}} = \begin{pmatrix}1&0&0&0\\0&0&0&1\e
 
 Theorems 2.1, 2.2, 3.1, 4.1, and 5.1 are proved unconditionally in [`main.tex`](../papers/fourier-haar-geometric-crux/main.tex). Full $p$-adic exclusion on topological $n$-manifolds remains **relative** to Dabrowski's shrinking-mesh carrier, exterior-band compression, and sequence-tail localization framework (`HSproof.tex` §§2–3, 6–10, 12). As documented in Check `C5` of `fourier_haar_geometric_note_checks.py`, the Euclidean operator norm $\|u\|_2 = \sqrt{|G_i|} = p^{a_i/2}$ grows with the group order while geometric $S^n$-propagation vanishes, explaining why propagation-only sequence categories remain essential unless norm-free finite-scale squeezing is proved uniformly in $|G_i|$.
 
-*AI disclosure:* Developed by Alan J. Coppola with AI assistance in Cursor (Grok, Anthropic, and OpenAI models) under the author's direction. Errors remain the author's.
+*Authorship & Open Review:* By `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, `ajjcoppola@gmail.com`). See [`AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).

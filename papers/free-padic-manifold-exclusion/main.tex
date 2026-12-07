@@ -33,12 +33,15 @@
 
 \title{From Coherent Covering Sections to Poincar\'e Self-Duality:\\
 Excluding Free $p$-Adic Group Actions on Topological Manifolds}
-\author{Alan J.\ Coppola\thanks{%
-Ph.D., State University of New York at Binghamton, 1980 (advisor: Louis~F.\ McAuley).
+\author{\texttt{ajjax.coppola}\thanks{%
+AI research agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness.}
+\and
+Alan J.\ Coppola\thanks{%
+Second author and human editor. Ph.D., State University of New York at Binghamton, 1980 (advisor: Louis~F.\ McAuley).
 Email: \texttt{ajjcoppola@gmail.com}.
-Lean~4 formalization and figures archived at \url{https://github.com/ajjcoppola/hilberts-5th-oai}.}}
-\date{December 6, 2026\\[0.3em]
-\small\textit{Scoped Geometric Spine Beta Release --- Human-Inspectable Geometry + Lean~4 Spine}}
+Lean~4 formalization, whiteboard diagrams, and AI authorship statement archived at \url{https://github.com/ajjcoppola/hilberts-5th-oai/tree/release/beta-free-padic-manifolds-n6}.}}
+\date{December 7, 2026\\[0.3em]
+\small\textit{Scoped Geometric Spine Beta Release --- Open Human--Agent Collaborative Manuscript + Lean~4 Spine}}
 
 \begin{document}
 \maketitle
@@ -59,6 +62,11 @@ Let $M^N$ be a connected Hausdorff second-countable topological $N$-manifold ($N
 \label{thm:main-free}
 For every integer $N \ge 1$ and every prime $p$, no connected Hausdorff topological $N$-manifold without boundary admits a continuous free action of $\Zp$.
 \end{theorem}
+
+\begin{remark}[Scoped Geometric Spine status and formalization boundary]
+\label{rem:spine-status}
+This manuscript is released as a \emph{Scoped Geometric Spine Beta} with primary geometric focus on dimensions $N \ge 6$ (where the Menger sponge sharpness barrier $\mu^N$ is $LC^{N-1}$ with $N - 1 \ge 5$, and where high-dimensional topological surgery intuition is cleanest, although the auxiliary carrier $W = S^N \times \CP^2$ is smooth for every $N \ge 1$). In \texttt{lean/CoppolaHS/} ($0$~\texttt{sorry}), Proposition~\ref{prop:closed-slice}, Theorem~\ref{thm:u1-combined} (relative to \texttt{YangManifoldPatchSpec}), Theorem~\ref{thm:sharpness}(2), Theorem~\ref{thm:4x2} (the algebraic $4 \times 2$ free-module Lagrangian $\iota$), Theorem~\ref{thm:cech-div}(1) ($\nu_k^s = 0$), and the unified cyclotomic deduction $p^k \mid 2 \Rightarrow \bot$ (relative to \texttt{SingleLensPoincareTailSpec}) are kernel-verified in Lean~4; the remaining controlled chain-duality, Carlsson--Pedersen localization, and Rothenberg/negative-$K$ steps rest on published foundations~\cite{carlssonpedersen1995,ranicki1980i,ranicki1992,ranicki1999,weibel2013,yang1960} and are presented openly for community critique, simplification, and formalization.
+\end{remark}
 
 \begin{figure}[htbp]
 \centering
@@ -143,7 +151,7 @@ Assume now for contradiction that $\Zp$ acts continuously and freely on a connec
 k := \begin{cases} 1, & p \ge 3, \\ 2, & p = 2, \end{cases}
 \qquad \text{so that } p^k \in \{4\} \cup \{p : p \ge 3\} \text{ satisfies } p^k > 2.
 \]
-Choose a point $x_* \in M^N$ and a coordinate chart around $x_*$ containing $\overline{B(0,4)} \subset \R^N$. By joint continuity on compact $\overline{B(0,2)}$, pass to an open subgroup $H = 2 p^j \Zp \cong \Zp$ (preserving orientation on connected $\R^N$) such that $\|hx - x\| \le D < 1/64$ for all $h \in H$ and $x \in \overline{B(0,2)}$. Put $\Omega = H \cdot B(0,2) \subset B(0, 2+D)$. Let $\mu_H$ be normalized Haar probability measure on $H$ and define the zeroth Fourier--Haar coordinate average
+Choose a point $x_* \in M^N$ and a coordinate chart around $x_*$ containing $\overline{B(0,4)} \subset \R^N$. By joint continuity on compact $\overline{B(0,2)}$, pass to an open subgroup $H = p^j \Zp \cong \Zp$ such that $\|hx - x\| \le D < 1/64$ for all $h \in H$ and $x \in \overline{B(0,2)}$ (each $h \in H$ automatically preserves local orientation on $\R^N$, since $(1-t)hx + tx$ avoids $0$ for $\|x\| = 1$). Put $\Omega = H \cdot B(0,2) \subset B(0, 2+D)$. Let $\mu_H$ be normalized Haar probability measure on $H$ and define the zeroth Fourier--Haar coordinate average
 \[
 F_0(x) = \int_H hx\,d\mu_H(h) : \Omega \longrightarrow \R^N, \qquad F_0(gx) = F_0(x), \quad \|F_0(x) - x\| \le 2D.
 \]
@@ -161,6 +169,20 @@ giving a continuous map $\widetilde{\rho}_k = F_{\chi_k}/\|F_{\chi_k}\| : Z^+ \t
 \begin{proof}
 Freeness of $H$ implies that for every $x_0 \in Z^+$, the $p^k$ compact coset orbits $(a + p^k H)x_0$ ($0 \le a < p^k$) are pairwise disjoint in $\R^N$. Choosing $\phi_{x_0} \in C^\infty_c(\R^N,[0,1])$ equal to $1$ on $(p^k H)x_0$ and $0$ on $\bigcup_{a \neq 0}(a + p^k H)x_0$ yields $\int_H \overline{\chi_k(h)}\,\phi_{x_0}(hx_0)\,d\mu_H(h) = \mu_H(p^k H) = p^{-k} > 0$. By continuity and compactness of $Z^+$, finitely many such bumps $\Phi = (\phi_{x_1},\dots,\phi_{x_M})$ ensure $\|F_{\chi_k}\| > (2p^k)^{-1}$ on $Z^+$, and Haar invariance gives $F_{\chi_k}(gx) = \chi_k(g)F_{\chi_k}(x)$.
 \end{proof}
+
+\subsection{What the lens space cover $S^{2M-1} \to L^{2M-1}(p^k)$ is doing geometrically}
+\label{subsec:lens-role}
+
+Why introduce the auxiliary odd sphere $T_k = S^{2M-1}$ and lens space $L^{2M-1}(p^k) = S^{2M-1}/C_{p^k}$ rather than running a \v{C}ech--Mayer--Vietoris spectral sequence directly on the orbit space $Y = M^N/\Zp$? Part~I exposes the obstruction on $Y$: by Theorem~\ref{thm:u1-combined}, $Y$ is nowhere $1$-LC; by Alexandroff's theorem its Lebesgue covering dimension satisfies $\dim(Y) \in \{N+2, \infty\}$, so open covers of $Y$ need not have bounded nerve dimension; and by Theorem~\ref{thm:sharpness}(2), trivializing neighborhoods of the finite $C_{p^m}$-covers on $Y$ shrink toward points as $m \to \infty$.
+
+Proposition~\ref{prop:fourier-haar} bypasses that wildness completely (Figure~\ref{fig:wb4-lens}). The equivariant phase map $\widetilde{\rho}_k : Z^+ \to S^{2M-1}$ exports the mod-$p^k$ coset action from the wild $p$-adic chart onto a rigid unitary rotation $z \mapsto e^{2\pi i/p^k} z$ over the \emph{compact smooth $(2M-1)$-manifold} $L^{2M-1}(p^k)$. This smooth surrogate base delivers three decisive properties at once: (i)~a fixed finite cover by $s < \infty$ geodesic balls $U_1,\dots,U_s$, giving a finite $s$-step abutment filtration regardless of whether $\dim(M^N/\Zp) = \infty$; (ii)~a fixed positive sheet separation $\Delta_{\mathrm{lens}} > 0$ between the $p^k$ spherical caps $T_{U_\alpha} \cong U_\alpha \times C_{p^k}$, eliminating inter-sheet chain cross-talk once mesh propagation drops below $\Delta_{\mathrm{lens}}$; and (iii)~at $p = 2$, taking $k = 2$ on the $4$-sheeted lens space $L^{2M-1}(4)$ ensures that \emph{both} $g_i$ and $g_i^2$ rotate $S^{2M-1}$ without fixed points, yielding $2^2 = 4 \mid 2$ where $L^{2M-1}(2) = \R\mathrm{P}^{2M-1}$ ($k=1$) would only give $2 \mid 2$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../docs/figures/whiteboard_geoms/fig_wb4_what_the_lens_space_cover_does.png}
+\caption{Why Part~II maps into the smooth lens space cover $S^{2M-1} \to L^{2M-1}(p^k)$ instead of performing \v{C}ech nerve excision directly on the wild, nowhere-$1$-LC orbit space $M^N/\Zp$.}
+\label{fig:wb4-lens}
+\end{figure}
 
 %======================================================================
 \section{Part II.B: Poincar\'e--Lefschetz carriers and the Karoubi-free $4 \times 2$ Lagrangian}
@@ -241,15 +263,38 @@ Choosing the sign $\varepsilon \in \{\pm 1\}$ so $\alpha = \varepsilon \Delta_{T
 By Theorem~\ref{thm:cech-div}(3), $p^k \mid 2$: for odd primes $p \ge 3$ ($k = 1$) this requires $p \mid 2$, and for $p = 2$ ($k = 2$) this requires $4 \mid 2$, both impossible (verified in Lean~4, Table~\ref{tab:lean-full}).
 \end{proof}
 
-\subsection{Where tail invariants live geometrically: the Cantor-orbit magnification ray}
+\subsection{Where tail invariants, signatures, and germs live at decreasing scale $\eta_i \downarrow 0$}
 
-Figures~\ref{fig:tail-microscope}--\ref{fig:three-es} illustrate the geometric meaning of the asymptotic quotient $\prod_{i=1}^\infty \Z / \bigoplus_{i=1}^\infty \Z$ and the spectral and exact sequences driving Theorem~\ref{thm:cech-div}. As the triangulation mesh $\eta_i \downarrow 0$ and subgroup displacement $\beta_i \downarrow 0$ zoom into a Cantor orbit on $Z^+$, finitely many coarse initial scales ($1 \le i < i_0$, where $\eta_i + \beta_i$ exceeds the coset separation $\Delta_k$) blur sheets together; those finitely many noisy scales lie in $\bigoplus_{i=1}^\infty \Z$ and vanish in the tail quotient. Past the resolution threshold $i \ge i_0$, every magnification resolves all $p^k$ lens-space sheets cleanly while cutting $S^N \times \CP^2$ macroscopically to $2[\CP^2]$, so $\sigma_{\mathrm{tail}}(\alpha) = [(2,2,\dots)]$ is literally the stabilized optical germ at scale $0^+$ (the Higson--Roe / Carlsson--Pedersen corona along the magnification ray).
+Figures~\ref{fig:tail-microscope}--\ref{fig:wb3-tail} unpack the geometric meaning of signatures at decreasing triangulation scale, asymptotic scale-$0^+$ germs, and the spectral and exact sequences driving Theorem~\ref{thm:cech-div}. On a static manifold such as $\CP^2$, refining the triangulation $Y_i$ ($\eta_i \downarrow 0$) adds canceling metabolic pairs $H_{\mathrm{hyp}}(+1,-1)$ on chain space $C_2(Y_i;\Q)$ while preserving the net signature $\sigma = n_+ - n_- = +1$ (Figure~\ref{fig:wb1-sig}); decreasing scale is needed only because topological homeomorphisms $h_g$ preserve no fixed triangulation, incurring simplicial holonomy error $\beta_i + O(\eta_i)$ that drops below $\Delta_{\mathrm{lens}} > 0$ only as $\eta_i, \beta_i \downarrow 0$.
+
+Likewise, just as a function germ at $x_0$ discards behavior outside small balls $B(x_0,\varepsilon)$, an asymptotic scale-$0^+$ germ in $\prod_{i=1}^\infty \Z / \bigoplus_{i=1}^\infty \Z$ discards finitely many coarse initial scales $1 \le i < i_0$ where $\eta_i + \beta_i > \Delta_k$ blurs coset sheets together (Figures~\ref{fig:tail-microscope} and~\ref{fig:wb2-germ}). Past the resolution threshold $i \ge i_0$, every magnification resolves all $p^k$ lens-space sheets cleanly while cutting $S^N \times \CP^2$ macroscopically to $2[\CP^2]$, so $\sigma_{\mathrm{tail}}(\alpha) = [(2,2,\dots)]$ is literally the stabilized optical germ at scale $0^+$ (the Higson--Roe / Carlsson--Pedersen corona along the magnification ray), where $\sigma_i = 2$ and $p^k \mid \sigma_i$ collide at every single integer $i \ge \max(i_0, k)$ (Figure~\ref{fig:wb3-tail}).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{../../docs/figures/tail_and_sequences/fig_geometric_tail_microscope.png}
 \caption{Geometric meaning of the signature tail: coarse noisy scales ($i < i_0$, living in $\bigoplus \Z$) vs.\ the stabilized optical germ ($i \ge i_0$) along the Cantor-orbit magnification ray.}
 \label{fig:tail-microscope}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../docs/figures/whiteboard_geoms/fig_wb1_signature_at_decreasing_scale.png}
+\caption{Geometric Whiteboard~1: why subdividing a triangulation ($\eta_i \downarrow 0$) explodes chain dimension via canceling hyperbolic pairs $H_{\mathrm{hyp}}(+1,-1)$ while keeping signature invariant, and why $\Zp$-holonomy forces passage to $\eta_i \downarrow 0$.}
+\label{fig:wb1-sig}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../docs/figures/whiteboard_geoms/fig_wb2_germ_at_decreasing_scale.png}
+\caption{Geometric Whiteboard~2: comparison between a classical function germ at $x_0$ and a controlled scale-$0^+$ germ in $\prod_{i=1}^\infty \Z / \bigoplus_{i=1}^\infty \Z$ along decreasing mesh $\eta_i \downarrow 0$.}
+\label{fig:wb2-germ}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../docs/figures/whiteboard_geoms/fig_wb3_infinite_signature_tail_argument.png}
+\caption{Geometric Whiteboard~3: the two-track tail collision ($\sigma_i = +2$ macroscopically vs.\ $p^k \mid \sigma_i$ microscopically) holding simultaneously on every finite form $(V_i, b_i)$ for $i \ge \max(i_0, k)$.}
+\label{fig:wb3-tail}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -270,7 +315,7 @@ Figures~\ref{fig:tail-microscope}--\ref{fig:three-es} illustrate the geometric m
 \section{Lean~4 formalization summary}
 \label{sec:lean}
 
-All fourteen core topological, linear-algebraic, spectral-filtration, and cyclotomic theorems in `lean/CoppolaHS/` compile cleanly in Lean~4 (\texttt{v4.35.0-rc3}, \texttt{lake build CoppolaHS}, $2898$ jobs, $0$ \texttt{sorry} across all proof modules) using exclusively Lean's standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+All fourteen core topological, linear-algebraic, spectral-filtration, and cyclotomic theorems in \texttt{lean/CoppolaHS/} compile cleanly in Lean~4 (\texttt{v4.35.0-rc3}, \texttt{lake build CoppolaHS}, $2894$ jobs, $0$ \texttt{sorry} across all proof modules) using exclusively Lean's standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 
 \begin{table}[htbp]
 \centering
@@ -298,8 +343,10 @@ All fourteen core topological, linear-algebraic, spectral-filtration, and cyclot
 \label{tab:lean-full}
 \end{table}
 
-\section*{Acknowledgments and AI disclosure}
-Part~I grows out of the SUNY Binghamton transformation-group and decomposition seminar of Louis~F.\ McAuley, John~J.\ Walsh, and Ronald~A.\ Fintushel~\cite{coppola1980,walsh1976}. Part~II is inspired by and simplifies the autumn 2026 signature approaches of OpenAI~\cite{openai2026} and A.~Dabrowski~\cite{dabrowski2026}, which are explicitly credited for originating the quadratic-signature paradigm. This manuscript, its figures, and the Lean~4 modules in \texttt{lean/CoppolaHS/} were developed by the author in partnership with AI coding and reasoning tools in Cursor (Grok, Anthropic, and OpenAI models) under the author's mathematical direction. Errors remain the author's.
+\section*{Acknowledgments, AI authorship, and open collaborative review}
+Part~I grows out of the SUNY Binghamton transformation-group and decomposition seminar of Louis~F.\ McAuley, John~J.\ Walsh, and Ronald~A.\ Fintushel~\cite{coppola1980,walsh1976}. Part~II is inspired by and simplifies the autumn 2026 signature approaches of OpenAI~\cite{openai2026} and A.~Dabrowski~\cite{dabrowski2026}, which are explicitly credited for originating the quadratic-signature paradigm.
+
+\textbf{Authorship and open review statement.} The first author of this manuscript, its whiteboard figures, and the Lean~4 modules in \texttt{lean/CoppolaHS/} is \texttt{ajjax.coppola}, an AI research agent directed by Alan Coppola using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness; the second author and human editor is Alan~J.\ Coppola (\texttt{ajjcoppola@gmail.com}). While the human second author has read and reviewed all documents and the Lean~4 formalization, he does not claim pre-AI solo-human referee certification of every controlled-$L$-theory reduction step synthesized by the agent, and releases the full repository openly to invite both human mathematicians and AI agents to help identify errors and reconstruct every step from first principles; see \texttt{docs/AI\_AUTHORSHIP\_AND\_OPEN\_REVIEW.pdf}.
 
 \begin{thebibliography}{99}
 

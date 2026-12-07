@@ -24,8 +24,8 @@ We prove three kernel-checked theorems:
 3. **`mem_orthogonal_iff_mem_range_iota`**: `(∀ q, B_tot X (iota q) = 0) ↔ X ∈ LinearMap.range iota`
    (exact metabolic Lagrangian: `(im ι)^⊥ = im ι`).
 
-AI-assisted / AI-generated with Cursor (Grok, Anthropic, OpenAI models).
-Direction: Alan J. Coppola.
+Authors: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok,
+and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor).
 -/
 
 namespace CoppolaHS

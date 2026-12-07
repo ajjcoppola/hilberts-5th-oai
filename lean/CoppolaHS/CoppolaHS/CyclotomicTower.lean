@@ -4,6 +4,9 @@ import Mathlib.Data.Nat.Prime.Basic
 
 /-!
 # Cyclotomic k-tower arithmetic (Theorem F upgrade)
+
+Authors: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok,
+and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor).
 -/
 
 noncomputable section

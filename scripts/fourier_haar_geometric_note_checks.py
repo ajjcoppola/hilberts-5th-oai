@@ -45,7 +45,8 @@ from typing import Dict, List
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "counterexamples" / "hilbert-smith"
+_CE_DIR = ROOT / "counterexamples" / "hilbert-smith"
+OUT_DIR = _CE_DIR if _CE_DIR.exists() else Path("/tmp/coppola_hs_checks")
 LOG_PATH = OUT_DIR / "FOURIER_HAAR_NOTE_CHECKS.md"
 JSON_PATH = OUT_DIR / "FOURIER_HAAR_NOTE_CHECKS.json"
 

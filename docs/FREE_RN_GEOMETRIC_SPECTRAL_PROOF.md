@@ -1,10 +1,10 @@
 # Free $p$-Adic Actions on $\mathbb{R}^N$ ($N \ge 6$): Covering Towers, Sphere Homotopy, and a Two-Spectral-Sequence Architecture
 
-**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
-**Date:** December 5, 2026  
-**Branch:** `feature/free-rn-geometric-spectral` (branched from `checkpoint/fourier-haar-geometric-crux`)  
+**Authors:** `ajjax.coppola` *(AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness)* and **Alan J. Coppola** *(Second author and human editor, `ajjcoppola@gmail.com`)*  
+**Date:** December 7, 2026  
+**Release Branch:** `release/beta-free-padic-manifolds-n6`  
 **LaTeX / PDF manuscript:** [`../papers/free-rn-geometric-hs/main.tex`](../papers/free-rn-geometric-hs/main.tex), [`../papers/free-rn-geometric-hs/main.pdf`](../papers/free-rn-geometric-hs/main.pdf)  
-**5-Tick Sherlock harness (`5/5 PASS`):** [`../scripts/free_rn_geometric_spectral_harness.py`](../scripts/free_rn_geometric_spectral_harness.py), [`../counterexamples/hilbert-smith/FREE_RN_SPECTRAL_LOOP_LOG.md`](../counterexamples/hilbert-smith/FREE_RN_SPECTRAL_LOOP_LOG.md)
+**5-Tick Sherlock harness (`5/5 PASS`):** [`../scripts/free_rn_geometric_spectral_harness.py`](../scripts/free_rn_geometric_spectral_harness.py)
 
 ---
 
@@ -40,4 +40,4 @@ Over the non-shrinking two-mode Fourier–Haar bridge $\mathcal{F}_k = (F_0, \wi
 1. **(SS-1, Theorem 5.2) Microscopic Čech–Mayer–Vietoris Spectral Sequence on $L^{2M-1}(p^k)$:** Covering $L^{2M-1}(p^k)$ by $s$ trivializing balls $U_1,\dots,U_s$, every nerve simplex $U_\sigma$ carries $p^k$ disjoint sheets, so $\nu_k = p^k\,\mathrm{id} - \tau_k$ vanishes identically on $E_1^{a,b}$ and hence on $E_\infty^{a,b} = F^a/F^{a+1}$. The length-$s$ abutment filtration gives $\nu_k^s = 0 \implies \prod_{r=0}^{k-1}\Phi_{p^{a-r}}(1) = p^k \mid \sigma$.
 2. **(SS-2, Corollary 5.3) Macroscopic $N$-Cube Excision + Karoubi-Free $4 \times 2$ Lagrangian $\iota$:** Collapsing $[-\epsilon,\epsilon]^N \times \mathbb{CP}^4$ (or $\mathbb{CP}^2$) along $N$ coordinate hyperplanes with our Karoubi-free $4 \times 2$ free-module Lagrangian gives constant signature **$+2$**, colliding with $p^k \mid 2$ at $k = 1$ for odd $p \ge 3$ and at $k = 2$ ($4 \nmid 2$) for $p = 2$.
 
-*Candor note:* Theorems 2.1, 3.1, 4.1, 5.1, and 5.2 are proved unconditionally in [`papers/free-rn-geometric-hs/main.pdf`](../papers/free-rn-geometric-hs/main.pdf); Corollary 5.3 remains relative only to the controlled chain-tail extraction interface of Dabrowski (10 Oct 2026). Developed by Alan J. Coppola with AI assistance in Cursor (Grok, Anthropic, and OpenAI models).
+*Candor & Authorship note:* Theorems 2.1, 3.1, 4.1, 5.1, and 5.2 are proved unconditionally in [`papers/free-rn-geometric-hs/main.pdf`](../papers/free-rn-geometric-hs/main.pdf); Corollary 5.3 remains relative only to the controlled chain-tail extraction interface of Dabrowski (10 Oct 2026). Authored by `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, `ajjcoppola@gmail.com`); see [`AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).

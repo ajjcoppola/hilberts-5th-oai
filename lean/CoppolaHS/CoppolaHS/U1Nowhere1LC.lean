@@ -29,8 +29,8 @@ This file formalizes the complete point-set, compact-group, and inverse-limit co
    `⋂ k, U_k = {y_0}` (`dim_ℤ {y_0} = 0 ≤ N`) and Menger sponge actions `μ^N` (`N ≥ 6`) evade U1,
    proving sharpness of the `1`-LC hypothesis.
 
-AI-assisted / AI-generated with Cursor (Grok, Anthropic, OpenAI models).
-Direction: Alan J. Coppola.
+Authors: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok,
+and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor).
 -/
 
 noncomputable section

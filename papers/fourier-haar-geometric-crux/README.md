@@ -1,6 +1,6 @@
 # Fourier–Haar Lens Modes, Fixed-Point Excision, and a Karoubi-Free Reflection
 
-**Publishable research note draft (Alan J. Coppola)** — December 3, 2026.
+**Research note (`ajjax.coppola` and Alan J. Coppola)** — December 7, 2026.
 
 | File | Role |
 |------|------|
@@ -16,4 +16,4 @@
 3. **Theorem 3.1 & Theorem 4.1 (Multi-mode Fourier–Haar lens map & single-lens $p^k$-divisibility):** Integrating smooth Euclidean bumps against $\overline{\chi_k}$ embeds a $p^{k-1}H$-free chart ball into $B^n \times S^{2M-1}$ covering a single lens space $L^{2M-1}(p^k)$, where permutation nilpotence forces $\prod_{r=0}^{k-1}\Phi_{p^{a-r}}(1) = p^k \mid \sigma$ in one shot.
 4. **Theorem 5.1 (Karoubi-free reflection & explicit $4 \times 2$ free-module Lagrangian $\iota$):** Replaces Karoubi idempotent completion and Balmer–Schlichting splitting by $[\mathcal{C}, \Phi/2] + [\mathcal{C}, \Phi_{\mathrm{refl}}/2]$ and an explicit $4 \times 2$ free-module Lagrangian $\iota$, giving signature $+2$ vs. $p^k \mid 2$ ($k=1$ for odd $p$, $k=2$ for $p=2$).
 
-**AI disclaimer:** AI-assisted / AI-generated using Cursor (Grok, Anthropic, OpenAI models) under the direction of Alan J. Coppola. Full topological-manifold exclusion remains relative to Dabrowski's shrinking-mesh carrier and sequence-tail framework.
+**Authorship & Open Review:** By `ajjax.coppola` (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, `ajjcoppola@gmail.com`). Full topological-manifold exclusion remains relative to the shrinking-mesh carrier and sequence-tail framework (`SingleLensPoincareTailSpec`). See [`../../docs/AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf`](../../docs/AI_AUTHORSHIP_AND_OPEN_REVIEW.pdf).
