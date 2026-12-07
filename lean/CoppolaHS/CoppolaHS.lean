@@ -1,7 +1,4 @@
 import CoppolaHS.CyclotomicTower
-import CoppolaHS.QuinnIndex
-import CoppolaHS.PadicExclusionENR
-import CoppolaHS.DranishnikovHM6
 import CoppolaHS.U1Nowhere1LC
 import CoppolaHS.KaroubiFreeLagrangian
 import CoppolaHS.SpectralFiltrationNilpotence
