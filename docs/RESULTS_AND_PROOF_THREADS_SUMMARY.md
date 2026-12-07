@@ -1,6 +1,6 @@
 # Summary of Actual Results and Their Proof Threads
 
-**Author:** Alan J. Coppola (`ajjc@optngn.com`)  
+**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
 **Date:** December 5, 2026  
 **Repository:** https://github.com/ajjcoppola/hilberts-5th-oai  
 **PDF edition:** [`RESULTS_AND_PROOF_THREADS_SUMMARY.pdf`](RESULTS_AND_PROOF_THREADS_SUMMARY.pdf)

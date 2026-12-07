@@ -1,6 +1,6 @@
 # Fourier–Haar Lens Modes, Fixed-Point Excision, and a Karoubi-Free Reflection for the Hilbert–Smith Signature Crux
 
-**Author:** Alan J. Coppola (`ajjc@optngn.com`)  
+**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
 **Date:** December 3, 2026  
 **LaTeX / PDF edition:** [`../papers/fourier-haar-geometric-crux/main.tex`](../papers/fourier-haar-geometric-crux/main.tex), [`../papers/fourier-haar-geometric-crux/main.pdf`](../papers/fourier-haar-geometric-crux/main.pdf)  
 **Verification script (`5/5 PASS`):** [`../scripts/fourier_haar_geometric_note_checks.py`](../scripts/fourier_haar_geometric_note_checks.py), [`../counterexamples/hilbert-smith/FOURIER_HAAR_NOTE_CHECKS.md`](../counterexamples/hilbert-smith/FOURIER_HAAR_NOTE_CHECKS.md)

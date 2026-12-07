@@ -63,4 +63,8 @@ export_one \
   "talk3-hm-boundary-lean/index.html" \
   "$ROOT/presentations/talk3-hm-boundary-lean/talk3-hm-boundary-lean.pdf"
 
+export_one \
+  "talk4-spectral-sequences-and-tails/index.html" \
+  "$ROOT/presentations/talk4-spectral-sequences-and-tails/talk4-spectral-sequences-and-tails.pdf"
+
 echo "Done."

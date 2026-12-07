@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- AI disclaimer: AI-assisted / AI-generated using Cursor (Grok, Anthropic, OpenAI models) under the direction of Alan J. Coppola. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Talk 4 — Spectral Sequences, Exact Sequences & Geometric Signature Tails</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --r-main-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --r-heading-font: "Iowan Old Style", Palatino, Georgia, serif;
+      --r-main-color: #1a1a1a;
+      --accent: #8b3a2a;
+      --blue: #3d5a80;
+      --green: #2f6b4f;
+    }
+    .reveal { font-size: 26px; background: #faf8f5; }
+    .reveal .slides { text-align: left; }
+    .reveal h1, .reveal h2, .reveal h3 { color: var(--accent); text-transform: none; line-height: 1.18; }
+    .reveal h2 { font-size: 1.55em; }
+    .reveal h3 { font-size: 1.22em; margin-bottom: 0.35em; }
+    .reveal .title-slide { text-align: center; }
+    .reveal .subtitle { color: #4a453f; font-size: 0.82em; margin-top: 0.3em; }
+    .reveal .meta { color: #666; font-size: 0.66em; margin-top: 0.8em; }
+    .reveal .act-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.54em; letter-spacing: 0.07em; text-transform: uppercase;
+      color: #6b635b; border-bottom: 1px solid #ddd6cc; padding-bottom: 0.22em; margin-bottom: 0.45em;
+    }
+    .reveal .badge {
+      display: inline-block; padding: 0.08em 0.48em; border-radius: 3px;
+      font-size: 0.62em; font-weight: bold; margin-right: 0.35em; vertical-align: middle;
+    }
+    .reveal .badge.unc { background: #d5e8dc; color: #1f5138; border: 1px solid #2f6b4f; }
+    .reveal .badge.rel { background: #d6e4f0; color: #264060; border: 1px solid #3d5a80; }
+    .reveal .badge.opn { background: #efe4c6; color: #7a5c12; border: 1px solid #b08d3a; }
+    .reveal .box {
+      background: #f3efe8; border-left: 4px solid var(--accent);
+      padding: 0.48em 0.75em; margin: 0.4em 0; font-size: 0.84em;
+    }
+    .reveal .thm {
+      background: #eaf2ee; border-left: 4px solid var(--green);
+      padding: 0.48em 0.75em; margin: 0.4em 0; font-size: 0.84em;
+    }
+    .reveal .def {
+      background: #ebf1f6; border-left: 4px solid var(--blue);
+      padding: 0.48em 0.75em; margin: 0.4em 0; font-size: 0.84em;
+    }
+    .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9em; align-items: start; }
+    .reveal .fig-wrap { text-align: center; margin: 0.25em 0; }
+    .reveal .fig-wrap img {
+      max-height: 455px; max-width: 98%; width: auto; height: auto;
+      border: 1px solid #dfd9cf; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .reveal .fig-cap { font-size: 0.60em; color: #5a534c; margin-top: 0.2em; text-align: center; }
+    .reveal table { font-size: 0.66em; width: 100%; border-collapse: collapse; margin: 0.35em 0; }
+    .reveal th, .reveal td { border-bottom: 1px solid #d8d1c7; padding: 0.32em 0.45em; text-align: left; }
+    .reveal th { background: #efeae1; color: #1a1a1a; }
+    .reveal ul, .reveal ol { font-size: 0.84em; line-height: 1.38; margin-left: 1.1em; }
+    .reveal li { margin-bottom: 0.28em; }
+    .reveal .small { font-size: 0.68em; color: #555; }
+    .reveal .footer-disc {
+      position: absolute; bottom: 8px; left: 16px; right: 110px;
+      font-size: 11px; color: #8a8279; z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="title-slide">
+        <h2>Where Signature Tails Live Geometrically</h2>
+        <p class="subtitle">Spectral Sequences, Exact Sequences, and the Scoped Geometric Spine Beta in Lean 4</p>
+        <p class="meta"><strong>Alan J. Coppola</strong> (SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
+        Graduate / Co-Author Seminar on the Two-Part $N \ge 6$ Exclusion Proof · 60-Minute Lecture (50 min + 10 min Q&amp;A)<br/>
+        Repository: <code>github.com/ajjcoppola/hilberts-5th-oai</code></p>
+        <aside class="notes">Walk the audience visually through the two parts of our Scoped Geometric Spine Beta: how Part I (U1) forces Part II (Poincaré self-duality), where infinite tail invariants actually live in space, and how the 750-line Lean 4 spine validates the deductions.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Scoped Geometric Spine Beta</span><span>00–08 min</span></div>
+        <h3>Why Release a Scoped Geometric Spine Beta Now?</h3>
+
+        <div class="cols">
+          <div class="box">
+            <strong>The 2026 Verification Bottleneck:</strong><br/>
+            30-page derived-category preprints and 100k-line formalization monoliths take years of closed human refereeing while hiding the geometry from working topologists.
+          </div>
+          <div class="thm">
+            <strong>Scoped Geometric Spine Beta:</strong><br/>
+            1. Scope to <em>free</em> $\mathbb{Z}_p$-actions on manifolds ($N \ge 6$).<br/>
+            2. Write every move in classical geometry.<br/>
+            3. Label classical interfaces explicitly.<br/>
+            4. Validate the spine in ~750 readable lines of Lean 4 (<code>0 sorry</code>).
+          </div>
+        </div>
+        <aside class="notes">Frame the talk around Thurston's 'On Proof and Progress in Mathematics': human inspectability + machine-checked spine.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Scoped Geometric Spine Beta</span><span>08–15 min</span></div>
+        <h3>End-to-End Two-Part Architecture (Part I $\to$ Part II)</h3>
+
+        <div class="fig-wrap">
+          <img src="../shared-figures/u1_fig3_u1_to_poincare_completion.png" alt="Part I to Part II architecture" />
+          <div class="fig-cap">Part I (U1 coherent sections) rules out $1$-LC points and proves via $\mu^N$ ($N\ge 6$) why Part II (local Poincaré self-duality) is unavoidable.</div>
+        </div>
+        <aside class="notes">Trace the exact baton pass from the blue box (U1) through the gold box (Menger mu^N barrier) into the green boxes (Part II).</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Where Tail Invariants Live</span><span>15–24 min</span></div>
+        <h3>Geometric Meaning of Tail Invariants: The Magnification Ray</h3>
+
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_geometric_tail_microscope.png" alt="Geometric tail microscope" />
+          <div class="fig-cap">$\sigma_{\mathrm{tail}}(\alpha) \in \mathbb{Z}^{\mathbb{N}} / \mathbb{Z}^{(\mathbb{N})}$ is the stabilized optical germ at scale $\eta_i \to 0^+$ along the Cantor-orbit magnification ray!</div>
+        </div>
+        <aside class="notes">Dwell on this picture: finitely many coarse scales i < i_0 blur cosets together (direct sum, killed to 0!); past i_0, every magnification resolves all p^k sheets cleanly!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Where Tail Invariants Live</span><span>24–32 min</span></div>
+        <h3>Borel Cohomology ($N+2$ Halt) vs. Macroscopic Excision ($\sigma = +2$)</h3>
+
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_ss2_smith_yang_vs_macro_excision.png" alt="Borel SS vs Macroscopic Excision" />
+          <div class="fig-cap">Left: Classical Borel spectral sequence halts at Yang's $N+2$ Prüfer wall. Right: $N$-fold equatorial Poincaré excision lands on $\pm 2[\mathbb{CP}^2]$.</div>
+        </div>
+        <aside class="notes">Compare side by side why ordinary cohomology stops at N+2 while quadratic Poincaré excision extracts +2.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Čech Staircase & Exact Sequences</span><span>32–40 min</span></div>
+        <h3>Microscopic Čech–MV Grid &amp; Staircase Nilpotence ($\nu_k^s = 0$)</h3>
+
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_ss1_cech_mayer_vietoris_staircase.png" alt="Cech-MV grid and staircase" />
+          <div class="fig-cap">Over every nerve simplex $U_\sigma \subset L^{2M-1}(p^k)$, $p^k$ disjoint sheets force $\nu_k = 0$ on $E_1$ and $E_\infty$, stepping down $F^0 \supset \cdots \supset F^s = 0$.</div>
+        </div>
+        <aside class="notes">Point to the staircase on the right: constructively proved in SpectralFiltrationNilpotence.lean using only propext and Quot.sound!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Čech Staircase & Exact Sequences</span><span>40–46 min</span></div>
+        <h3>The Three Exact Sequences Connecting Cuts to Forms $(V_i, b_i)$</h3>
+
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_es_three_exact_sequences.png" alt="Three exact sequences" />
+          <div class="fig-cap">ES-1 (collar/equator localization), ES-2 (corona tail extraction $\partial=0$), and ES-3 (Rothenberg decoration isomorphism via $K_{-r}(\mathbb{Q}[G_i])=0$).</div>
+        </div>
+        <aside class="notes">Walk down ES-1, ES-2, ES-3 so every algebraic step has an explicit geometric address.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act IV · Lean-to-Human Spine</span><span>46–50 min + Q&amp;A</span></div>
+        <h3>Kernel-Verified Lean 4 Spine (<code>0 sorry</code>, Standard 3 Axioms)</h3>
+
+        <table>
+          <tr><th>Lean Module</th><th>Main Verified Statements</th><th>Kernel Axioms</th></tr>
+          <tr><td><code>U1Nowhere1LC</code></td><td><code>isClosedEmbedding_limitSection</code>, <code>u1_no_coherent_sections</code>, <code>u1_exists_broken_stage</code></td><td><code>propext, choice, Quot.sound</code></td></tr>
+          <tr><td><code>KaroubiFreeLagrangian</code></td><td>$4\times 2$ $\iota$: <code>piLeft_comp_iota</code>, <code>B_tot_iota_zero</code>, $(\mathrm{im}\,\iota)^\perp = \mathrm{im}\,\iota$</td><td><code>propext, choice, Quot.sound</code></td></tr>
+          <tr><td><code>SpectralFiltrationNilpotence</code></td><td><code>spectral_filtration_nilpotent</code> ($\nu=0$ on $F^a/F^{a+1} \Rightarrow \nu^s=0$)</td><td><code>propext, Quot.sound</code></td></tr>
+          <tr><td><code>SingleLensFullExclusion</code></td><td><code>not_prime_pow_lensExponent_dvd_two</code> ($p\nmid 2, 4\nmid 2$), master deduction</td><td><code>propext, choice, Quot.sound</code></td></tr>
+        </table>
+        <p class="small">Full Lean-to-Human statement dictionary in <code>docs/LEAN_TO_HUMAN_SUMMARY.pdf</code> · Beta branch: <code>release/beta-free-padic-manifolds-n6</code></p>
+        <aside class="notes">Invite co-authors and seminar participants to clone the beta branch and run lake build CoppolaHS!</aside>
+      </section>
+    </div>
+    <div class="footer-disc">Alan J. Coppola · Talk 4: Spectral/Exact Sequences & Tail Microscope · Press <strong>S</strong> for speaker notes · AI-assisted with Cursor (Grok, Anthropic, OpenAI)</div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.06,
+      hash: true,
+      slideNumber: "c/t",
+      transition: "fade",
+      plugins: [RevealMath.KaTeX, RevealNotes],
+      katex: {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>

@@ -102,7 +102,9 @@ def B_tot (X Y : M × M × C × C) : R :=
 def iota : (M × C) →ₗ[R] (M × M × C × C) where
   toFun p := (p.1, p.1 - D.E p.1 + D.v p.2, D.u p.1, p.2)
   map_add' p q := by
-    ext <;> simp [E] <;> abel
+    refine Prod.ext rfl (Prod.ext ?_ (Prod.ext (map_add D.u p.1 q.1) rfl))
+    simp [E]
+    abel
   map_smul' r p := by
     refine Prod.ext rfl (Prod.ext ?_ (Prod.ext (map_smul D.u r p.1) rfl))
     simp [E, smul_sub, smul_add]

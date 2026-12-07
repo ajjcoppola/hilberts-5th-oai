@@ -1,6 +1,6 @@
 # Free $p$-Adic Actions on $\mathbb{R}^N$ ($N \ge 6$): Covering Towers, Sphere Homotopy, and a Two-Spectral-Sequence Architecture
 
-**Author:** Alan J. Coppola (`ajjc@optngn.com`)  
+**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
 **Date:** December 5, 2026  
 **Branch:** `feature/free-rn-geometric-spectral` (branched from `checkpoint/fourier-haar-geometric-crux`)  
 **LaTeX / PDF manuscript:** [`../papers/free-rn-geometric-hs/main.tex`](../papers/free-rn-geometric-hs/main.tex), [`../papers/free-rn-geometric-hs/main.pdf`](../papers/free-rn-geometric-hs/main.pdf)  

@@ -1,6 +1,6 @@
 # Vocabulary and Definitional Appendix
 
-**Author:** Alan J. Coppola (`ajjc@optngn.com`)  
+**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
 **Date:** December 5, 2026  
 **PDF edition:** [`VOCABULARY_DEFINITIONAL_APPENDIX.pdf`](VOCABULARY_DEFINITIONAL_APPENDIX.pdf)
 

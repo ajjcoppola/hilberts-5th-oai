@@ -1,6 +1,6 @@
 # Lean 4 Validated Proofs Plan (`lean/CoppolaHS` v2)
 
-**Author:** Alan J. Coppola (`ajjc@optngn.com`)  
+**Author:** Alan J. Coppola (`ajjcoppola@gmail.com`)  
 **Date:** December 5, 2026  
 **Existing Lean package:** [`../lean/CoppolaHS/`](../lean/CoppolaHS/) (`leanprover/lean4:v4.35.0-rc3`, Mathlib `1a547d8`)
 

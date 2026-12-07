@@ -138,7 +138,7 @@ def title_slide(title: str, subtitle: str, venue: str, notes: str) -> str:
     return f"""      <section class="title-slide">
         <h2>{title}</h2>
         <p class="subtitle">{subtitle}</p>
-        <p class="meta"><strong>Alan J. Coppola</strong> (SUNY Binghamton Ph.D. 1980 · <code>ajjc@optngn.com</code>)<br/>
+        <p class="meta"><strong>Alan J. Coppola</strong> (SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
         {venue} · 60-Minute Lecture (50 min + 10 min Q&amp;A)<br/>
         Repository: <code>github.com/ajjcoppola/hilberts-5th-oai</code></p>
         <aside class="notes">{notes}</aside>
@@ -702,11 +702,108 @@ def build_talk3() -> Tuple[str, str]:
     return html, readme
 
 
+# ===========================================================================
+# TALK 4 — Spectral Sequences, Exact Sequences, Tail Geometry & Lean Spine
+# ===========================================================================
+
+def build_talk4() -> Tuple[str, str]:
+    s: List[str] = []
+    s.append(title_slide(
+        "Where Signature Tails Live Geometrically",
+        "Spectral Sequences, Exact Sequences, and the Scoped Geometric Spine Beta in Lean 4",
+        "Graduate / Co-Author Seminar on the Two-Part $N \\ge 6$ Exclusion Proof",
+        "Walk the audience visually through the two parts of our Scoped Geometric Spine Beta: how Part I (U1) forces Part II (Poincaré self-duality), where infinite tail invariants actually live in space, and how the 750-line Lean 4 spine validates the deductions."
+    ))
+
+    s.append(slide("Act I · Scoped Geometric Spine Beta", "00–08 min", "Why Release a Scoped Geometric Spine Beta Now?", """
+        <div class="cols">
+          <div class="box">
+            <strong>The 2026 Verification Bottleneck:</strong><br/>
+            30-page derived-category preprints and 100k-line formalization monoliths take years of closed human refereeing while hiding the geometry from working topologists.
+          </div>
+          <div class="thm">
+            <strong>Scoped Geometric Spine Beta:</strong><br/>
+            1. Scope to <em>free</em> $\\mathbb{Z}_p$-actions on manifolds ($N \\ge 6$).<br/>
+            2. Write every move in classical geometry.<br/>
+            3. Label classical interfaces explicitly.<br/>
+            4. Validate the spine in ~750 readable lines of Lean 4 (<code>0 sorry</code>).
+          </div>
+        </div>""",
+        "Frame the talk around Thurston's 'On Proof and Progress in Mathematics': human inspectability + machine-checked spine."
+    ))
+
+    s.append(slide("Act I · Scoped Geometric Spine Beta", "08–15 min", "End-to-End Two-Part Architecture (Part I $\\to$ Part II)", """
+        <div class="fig-wrap">
+          <img src="../shared-figures/u1_fig3_u1_to_poincare_completion.png" alt="Part I to Part II architecture" />
+          <div class="fig-cap">Part I (U1 coherent sections) rules out $1$-LC points and proves via $\\mu^N$ ($N\\ge 6$) why Part II (local Poincaré self-duality) is unavoidable.</div>
+        </div>""",
+        "Trace the exact baton pass from the blue box (U1) through the gold box (Menger mu^N barrier) into the green boxes (Part II)."
+    ))
+
+    s.append(slide("Act II · Where Tail Invariants Live", "15–24 min", "Geometric Meaning of Tail Invariants: The Magnification Ray", """
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_geometric_tail_microscope.png" alt="Geometric tail microscope" />
+          <div class="fig-cap">$\\sigma_{\\mathrm{tail}}(\\alpha) \\in \\mathbb{Z}^{\\mathbb{N}} / \\mathbb{Z}^{(\\mathbb{N})}$ is the stabilized optical germ at scale $\\eta_i \\to 0^+$ along the Cantor-orbit magnification ray!</div>
+        </div>""",
+        "Dwell on this picture: finitely many coarse scales i < i_0 blur cosets together (direct sum, killed to 0!); past i_0, every magnification resolves all p^k sheets cleanly!"
+    ))
+
+    s.append(slide("Act II · Where Tail Invariants Live", "24–32 min", "Borel Cohomology ($N+2$ Halt) vs. Macroscopic Excision ($\\sigma = +2$)", """
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_ss2_smith_yang_vs_macro_excision.png" alt="Borel SS vs Macroscopic Excision" />
+          <div class="fig-cap">Left: Classical Borel spectral sequence halts at Yang's $N+2$ Prüfer wall. Right: $N$-fold equatorial Poincaré excision lands on $\\pm 2[\\mathbb{CP}^2]$.</div>
+        </div>""",
+        "Compare side by side why ordinary cohomology stops at N+2 while quadratic Poincaré excision extracts +2."
+    ))
+
+    s.append(slide("Act III · Čech Staircase & Exact Sequences", "32–40 min", "Microscopic Čech–MV Grid &amp; Staircase Nilpotence ($\\nu_k^s = 0$)", """
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_ss1_cech_mayer_vietoris_staircase.png" alt="Cech-MV grid and staircase" />
+          <div class="fig-cap">Over every nerve simplex $U_\\sigma \\subset L^{2M-1}(p^k)$, $p^k$ disjoint sheets force $\\nu_k = 0$ on $E_1$ and $E_\\infty$, stepping down $F^0 \\supset \\cdots \\supset F^s = 0$.</div>
+        </div>""",
+        "Point to the staircase on the right: constructively proved in SpectralFiltrationNilpotence.lean using only propext and Quot.sound!"
+    ))
+
+    s.append(slide("Act III · Čech Staircase & Exact Sequences", "40–46 min", "The Three Exact Sequences Connecting Cuts to Forms $(V_i, b_i)$", """
+        <div class="fig-wrap">
+          <img src="../shared-figures/fig_es_three_exact_sequences.png" alt="Three exact sequences" />
+          <div class="fig-cap">ES-1 (collar/equator localization), ES-2 (corona tail extraction $\\partial=0$), and ES-3 (Rothenberg decoration isomorphism via $K_{-r}(\\mathbb{Q}[G_i])=0$).</div>
+        </div>""",
+        "Walk down ES-1, ES-2, ES-3 so every algebraic step has an explicit geometric address."
+    ))
+
+    s.append(slide("Act IV · Lean-to-Human Spine", "46–50 min + Q&amp;A", "Kernel-Verified Lean 4 Spine (<code>0 sorry</code>, Standard 3 Axioms)", """
+        <table>
+          <tr><th>Lean Module</th><th>Main Verified Statements</th><th>Kernel Axioms</th></tr>
+          <tr><td><code>U1Nowhere1LC</code></td><td><code>isClosedEmbedding_limitSection</code>, <code>u1_no_coherent_sections</code>, <code>u1_exists_broken_stage</code></td><td><code>propext, choice, Quot.sound</code></td></tr>
+          <tr><td><code>KaroubiFreeLagrangian</code></td><td>$4\\times 2$ $\\iota$: <code>piLeft_comp_iota</code>, <code>B_tot_iota_zero</code>, $(\\mathrm{im}\\,\\iota)^\\perp = \\mathrm{im}\\,\\iota$</td><td><code>propext, choice, Quot.sound</code></td></tr>
+          <tr><td><code>SpectralFiltrationNilpotence</code></td><td><code>spectral_filtration_nilpotent</code> ($\\nu=0$ on $F^a/F^{a+1} \\Rightarrow \\nu^s=0$)</td><td><code>propext, Quot.sound</code></td></tr>
+          <tr><td><code>SingleLensFullExclusion</code></td><td><code>not_prime_pow_lensExponent_dvd_two</code> ($p\\nmid 2, 4\\nmid 2$), master deduction</td><td><code>propext, choice, Quot.sound</code></td></tr>
+        </table>
+        <p class="small">Full Lean-to-Human statement dictionary in <code>docs/LEAN_TO_HUMAN_SUMMARY.pdf</code> · Beta branch: <code>release/beta-free-padic-manifolds-n6</code></p>""",
+        "Invite co-authors and seminar participants to clone the beta branch and run lake build CoppolaHS!"
+    ))
+
+    html = CSS_TEMPLATE.format(
+        title="Talk 4 — Spectral Sequences, Exact Sequences & Geometric Signature Tails",
+        short_label="Talk 4: Spectral/Exact Sequences & Tail Microscope",
+        slides_html="\n\n".join(s),
+    )
+    readme = """# Talk 4 (60 Min): Where Signature Tails Live Geometrically — Spectral & Exact Sequences + Lean Spine
+
+- **Live Reveal.js + KaTeX deck:** [`index.html`](index.html) (press `S` for speaker notes)
+- **GitHub-viewable 1920x1080 PDF:** [`talk4-spectral-sequences-and-tails.pdf`](talk4-spectral-sequences-and-tails.pdf)
+- **Companion unified beta paper:** [`../../papers/free-padic-manifold-exclusion/main.pdf`](../../papers/free-padic-manifold-exclusion/main.pdf)
+"""
+    return html, readme
+
+
 def main():
     builders = [
         ("talk1-free-rn-spectral", build_talk1),
         ("talk2-pardon-fourier-haar", build_talk2),
         ("talk3-hm-boundary-lean", build_talk3),
+        ("talk4-spectral-sequences-and-tails", build_talk4),
     ]
     for folder, fn in builders:
         html, readme = fn()

@@ -35,9 +35,10 @@
 Excluding Free $p$-Adic Group Actions on Topological Manifolds}
 \author{Alan J.\ Coppola\thanks{%
 Ph.D., State University of New York at Binghamton, 1980 (advisor: Louis~F.\ McAuley).
-Email: \texttt{ajjc@optngn.com}.
+Email: \texttt{ajjcoppola@gmail.com}.
 Lean~4 formalization and figures archived at \url{https://github.com/ajjcoppola/hilberts-5th-oai}.}}
-\date{December 5, 2026}
+\date{December 6, 2026\\[0.3em]
+\small\textit{Scoped Geometric Spine Beta Release --- Human-Inspectable Geometry + Lean~4 Spine}}
 
 \begin{document}
 \maketitle
@@ -239,6 +240,31 @@ Choosing the sign $\varepsilon \in \{\pm 1\}$ so $\alpha = \varepsilon \Delta_{T
 
 By Theorem~\ref{thm:cech-div}(3), $p^k \mid 2$: for odd primes $p \ge 3$ ($k = 1$) this requires $p \mid 2$, and for $p = 2$ ($k = 2$) this requires $4 \mid 2$, both impossible (verified in Lean~4, Table~\ref{tab:lean-full}).
 \end{proof}
+
+\subsection{Where tail invariants live geometrically: the Cantor-orbit magnification ray}
+
+Figures~\ref{fig:tail-microscope}--\ref{fig:three-es} illustrate the geometric meaning of the asymptotic quotient $\prod_{i=1}^\infty \Z / \bigoplus_{i=1}^\infty \Z$ and the spectral and exact sequences driving Theorem~\ref{thm:cech-div}. As the triangulation mesh $\eta_i \downarrow 0$ and subgroup displacement $\beta_i \downarrow 0$ zoom into a Cantor orbit on $Z^+$, finitely many coarse initial scales ($1 \le i < i_0$, where $\eta_i + \beta_i$ exceeds the coset separation $\Delta_k$) blur sheets together; those finitely many noisy scales lie in $\bigoplus_{i=1}^\infty \Z$ and vanish in the tail quotient. Past the resolution threshold $i \ge i_0$, every magnification resolves all $p^k$ lens-space sheets cleanly while cutting $S^N \times \CP^2$ macroscopically to $2[\CP^2]$, so $\sigma_{\mathrm{tail}}(\alpha) = [(2,2,\dots)]$ is literally the stabilized optical germ at scale $0^+$ (the Higson--Roe / Carlsson--Pedersen corona along the magnification ray).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../docs/figures/tail_and_sequences/fig_geometric_tail_microscope.png}
+\caption{Geometric meaning of the signature tail: coarse noisy scales ($i < i_0$, living in $\bigoplus \Z$) vs.\ the stabilized optical germ ($i \ge i_0$) along the Cantor-orbit magnification ray.}
+\label{fig:tail-microscope}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../docs/figures/tail_and_sequences/fig_ss1_cech_mayer_vietoris_staircase.png}
+\caption{Microscopic \v{C}ech--Mayer--Vietoris $E_1$-grid and the $s$-step abutment filtration staircase forcing $\nu_k^s = 0$ on $L_4(\mathcal{A}_{\mathbf{G}}(T_k))$.}
+\label{fig:ss1-staircase}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../docs/figures/tail_and_sequences/fig_es_three_exact_sequences.png}
+\caption{The three exact sequences connecting manifold collar/equator cuts (ES-1), corona tail extraction (ES-2), and semisimple negative-$K$ decoration comparison (ES-3).}
+\label{fig:three-es}
+\end{figure}
 
 %======================================================================
 \section{Lean~4 formalization summary}

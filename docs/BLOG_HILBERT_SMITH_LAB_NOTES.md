@@ -128,4 +128,4 @@ I am still trying to construct the class-six example. Until the glue is verified
 
 ---
 
-*Alan J. Coppola, Ph.D. SUNY Binghamton 1979/80. Email: ajjc@optngn.com.*
+*Alan J. Coppola, Ph.D. SUNY Binghamton 1979/80. Email: ajjcoppola@gmail.com.*
