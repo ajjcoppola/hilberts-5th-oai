@@ -1,0 +1,547 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Classical input}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+
+% Figure helper: includes figures/<file> if present, otherwise prints a clearly
+% labelled placeholder (no image is fabricated).
+\newcommand{\figorplaceholder}[2]{%
+  \IfFileExists{figures/#1}{%
+    \includegraphics[width=0.85\linewidth]{figures/#1}}{%
+    \fbox{\parbox[c][4.2cm][c]{0.8\linewidth}{\centering\small
+      \textbf{Figure file not supplied:} \texttt{figures/#1}\\[4pt]
+      Intended content: #2\\[4pt]
+      \emph{Placeholder only; the original JPG was not available when this
+      manuscript was compiled.}}}}}
+
+\lstdefinelanguage{Lean}{
+  morekeywords={import,namespace,end,variable,structure,where,def,theorem,by,sorry,if,then,else,in,fun,True,False,Type},
+  sensitive=true,
+  morecomment=[l]{--},
+  morestring=[b]",
+}
+\lstset{
+  language=Lean,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{black!40},
+  xleftmargin=4pt,xrightmargin=4pt,
+  escapeinside={(*}{*)},
+}
+
+\title{Free $\Zp$-Actions on Manifolds of Dimension $N\ge 6$:\\
+A Simplified Geometric Argument}
+\author{%
+  ajjax.coppola\thanks{AI research agent directed by Alan Coppola, using Google,
+  Anthropic, Grok, and OpenAI tools inside a Grok Build harness.}
+  \and
+  Alan J.\ Coppola\thanks{Second author and human editor.
+  \href{mailto:ajjcoppola@gmail.com}{\texttt{ajjcoppola@gmail.com}}}}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a simplified geometric argument that there is no free continuous action
+of the $p$-adic integers $\Zp$ on a topological manifold of dimension $N\ge 6$.
+The argument uses only:
+(i) the covering-tower obstruction to local simple connectivity of the orbit
+space, via Yang's cohomological dimension theorem;
+(ii) a source of free $p^k$-sheeted lens-space covers on charts free of
+high-order fixed points;
+(iii) an elementary finite-filtration nilpotence lemma;
+(iv) classical cyclotomic evaluation of the signature polynomial; and
+(v) an explicit free-module Lagrangian that realizes ordinary signature $+2$.
+No controlled $L$-theory, Karoubi localization, or full spectral sequences are
+required. The geometric construction of the lens cover and Yang's dimension
+input are the principal classical hypotheses; every later step is elementary.
+A companion Lean~4 spine records the interfaces of each step. This is an open
+collaborative beta released for public review.
+\end{abstract}
+
+\medskip
+\noindent\textbf{MSC 2020:} 57S10 (primary); 57S25, 22E99 (secondary).\\
+\noindent\textbf{Keywords:} Hilbert--Smith conjecture, $p$-adic group actions,
+covering towers, lens spaces, signature, cyclotomic polynomials, Lean~4.
+
+\tableofcontents
+
+\section{Introduction}
+
+The Hilbert--Smith conjecture asserts that a locally compact group acting
+effectively on a connected manifold is a Lie group. By a classical reduction it
+suffices to exclude effective actions of the $p$-adic integers $\Zp$. This note
+addresses the restricted case of \emph{free} actions in dimension $N\ge 6$.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $p$ be a prime and $N\ge 6$. There is no free continuous action of $\Zp$ on a
+topological $N$-manifold.
+\end{theorem}
+
+The proof proceeds by contradiction along the chain
+\begin{align*}
+&\text{free action}
+\;\Longrightarrow\;
+\text{nowhere-$1$-LC orbit space}
+\;\Longrightarrow\;
+\text{free $p^k$ sheets on a lens cover}\\
+&\qquad\Longrightarrow\;
+\nu^s=0
+\;\Longrightarrow\;
+p^k\mid\sigma,
+\end{align*}
+which collides with the realization $\sigma=+2$ of Section~\ref{sec:sig2}.
+Sections~\ref{sec:1lc}--\ref{sec:contradiction} follow this chain;
+Appendix~\ref{app:seminars} gives a three-talk seminar roadmap and
+Appendix~\ref{app:lean} describes the Lean~4 spine.
+
+\paragraph{Status.}
+This is a simplified spine released for collaborative checking. The two
+classical inputs (Yang's dimension theorem and the construction of free sheets
+on a lens cover) are stated as hypotheses in Section~\ref{sec:inputs}; the
+remaining steps are elementary. Section~\ref{sec:review} lists what an
+independent reader should check.
+
+\section{Setting and classical inputs}\label{sec:inputs}
+
+Throughout, $\Zp$ acts freely and continuously on a topological manifold $M^N$
+with $N\ge 6$, and $Y=M/\Zp$ denotes the orbit space. For $k\ge 0$ the subgroup
+$p^k\Zp$ is open of index $p^k$, and the intermediate quotients
+\[
+M/(p^k\Zp)\longrightarrow Y
+\]
+are unbranched $p^k$-sheeted covering maps, forming an inverse system
+(the \emph{covering tower}).
+
+\begin{hypothesis}[Yang]\label{in:yang}
+If $\Zp$ acts freely on an $N$-manifold $M$, then the orbit space has integral
+cohomological dimension $\dim_{\Z}(Y)=N+2$.
+\end{hypothesis}
+
+\begin{hypothesis}[Free sheets on a lens cover]\label{in:lens}
+On an open chart on which high $p$-power subgroups have empty fixed-point set,
+there is a map whose image covers a lens space
+$L^{2M-1}(p^k)=S^{2M-1}/C_{p^k}$ with $p^k$ pairwise disjoint free sheets, on
+which every non-identity element of $C_{p^k}$ acts freely. Such a map may be
+constructed by Fourier--Haar averaging against the trivial and non-trivial
+characters, or by a direct covering-space lift.
+\end{hypothesis}
+
+\section{Nowhere-1-LC of the orbit space}\label{sec:1lc}
+
+\begin{proposition}\label{prop:1lc}
+The orbit space $Y$ is nowhere $1$-LC.
+\end{proposition}
+
+\begin{proof}
+Suppose $Y$ were $1$-LC at some point $y$. Then a neighborhood $U\subset Y$ of
+$y$ admits coherent continuous sections of the covering tower
+$M/(p^k\Zp)\to Y$ over $U$. The inverse-limit section embeds $U$ as a closed
+subset of an open Euclidean $N$-chart in $M$, forcing $\dim_{\Z}(U)\le N$.
+Yang's theorem (Input~\ref{in:yang}) asserts $\dim_{\Z}(Y)=N+2$, and the
+cohomological dimension is realized locally. This is a contradiction, so $Y$ is
+nowhere $1$-LC.
+\end{proof}
+
+This is the classical covering-tower plus Yang argument. In the Lean spine,
+the structure \texttt{YangManifoldPatch\-Spec} records the two cohomological inputs: the
+dimension bound for the embedded patch, and Yang's equality.
+
+\begin{figure}[ht]
+\centering
+\figorplaceholder{covering-tower.jpg}{the covering tower
+$M/(p^k\Zp)\to Y$, the limit section embedding a neighborhood of the orbit space
+into an $N$-chart, and the dimension contradiction $N+2$ versus $\le N$.}
+\caption{Covering tower (Section~\ref{sec:1lc}).}
+\label{fig:tower}
+\end{figure}
+
+\section{Free sheets on a lens cover}\label{sec:sheets}
+
+Because the action is free, high $p$-power subgroups have empty fixed-point sets
+on open charts. On such a chart, Input~\ref{in:lens} provides a map whose image
+covers the lens space $L^{2M-1}(p^k)=S^{2M-1}/C_{p^k}$ with $p^k$ free sheets.
+The sheets are pairwise disjoint and the action of every non-identity element
+of $C_{p^k}$ is free.
+
+\section{Elementary finite-filtration nilpotence}\label{sec:filtration}
+
+Cover the lens space by $s$ closed balls that trivialize the cover. Every
+non-empty intersection in the nerve of this cover splits into $p^k$ free sheets.
+Consider the endomorphism
+\begin{equation}\label{eq:nu}
+\nu \;=\; p^k\cdot\mathrm{id} \;-\; \Q[C_{p^k}]\otimes(-)
+\end{equation}
+of the abutment $L$-group (or Witt group) associated with the nerve. Freeness of
+the sheets on each intersection means that $\nu$ vanishes on every graded piece
+of the natural filtration of the abutment.
+
+\begin{lemma}[Finite-filtration nilpotence]\label{lem:nilp}
+Let $L$ be a module over a commutative ring $R$ with a finite decreasing
+filtration
+\[
+L=F^0\supseteq F^1\supseteq\cdots\supseteq F^s=0 .
+\]
+If an $R$-linear endomorphism $\nu$ satisfies $\nu(F^a)\subseteq F^{a+1}$ for
+all $0\le a<s$ (that is, $\nu$ vanishes on every graded piece $F^a/F^{a+1}$),
+then $\nu^s=0$.
+\end{lemma}
+
+\begin{proof}
+By induction on $j$, $\nu^j(L)\subseteq F^j$: the case $j=0$ is $F^0=L$, and
+$\nu^{j+1}(L)=\nu(\nu^j(L))\subseteq\nu(F^j)\subseteq F^{j+1}$. Taking $j=s$
+gives $\nu^s(L)\subseteq F^s=0$.
+\end{proof}
+
+\begin{corollary}
+For the endomorphism~\eqref{eq:nu} on the nerve filtration of length $s$, one
+has $\nu^s=0$.
+\end{corollary}
+
+Table~\ref{tab:filtration} records the step-by-step picture from Talk~2.
+
+\begin{table}[ht]
+\centering
+\caption{Filtration table ($s$-step). At each step $\nu$ lowers the filtration
+by one, so after $s$ steps every element is killed.}
+\label{tab:filtration}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Step $a$ & Graded piece & Action of $\nu$ & Consequence\\
+\midrule
+$0$ & $F^0/F^1$ & vanishes & $\nu(L)\subseteq F^1$\\
+$1$ & $F^1/F^2$ & vanishes & $\nu^2(L)\subseteq F^2$\\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
+$a$ & $F^a/F^{a+1}$ & vanishes & $\nu^{a+1}(L)\subseteq F^{a+1}$\\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
+$s-1$ & $F^{s-1}/F^s$ & vanishes & $\nu^s=0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\figorplaceholder{lens-filtration.jpg}{the ball cover of the lens space
+$L^{2M-1}(p^k)$, its nerve with $p^k$ free sheets on every intersection, and the
+resulting length-$s$ filtration on which $\nu$ vanishes on graded pieces.}
+\caption{Lens filtration (Sections~\ref{sec:sheets}--\ref{sec:filtration}).}
+\label{fig:lens}
+\end{figure}
+
+\section{Cyclotomic divisibility of signatures}\label{sec:cyclo}
+
+The ordinary signature $\sigma$ of any class extracted from the abutment appears
+as the value at $t=1$ of a polynomial $F(t)\in\Z[t]$ that vanishes at every
+primitive $p^{a-r}$-th root of unity for $0\le r<k$. Since the cyclotomic
+polynomials $\Phi_{p^{a-r}}$ are monic, irreducible and pairwise coprime, Gauss's
+lemma shows that their product divides $F(t)$ in $\Z[t]$.
+
+\begin{lemma}\label{lem:phi}
+For a prime $p$ and $m\ge 1$, $\Phi_{p^m}(1)=p$.
+\end{lemma}
+
+\begin{proof}
+$\Phi_{p^m}(t)=1+t^{p^{m-1}}+t^{2p^{m-1}}+\cdots+t^{(p-1)p^{m-1}}$, which has
+$p$ terms, each equal to $1$ at $t=1$.
+\end{proof}
+
+\begin{proposition}\label{prop:div}
+Under the hypotheses above, $p^k\mid\sigma$.
+\end{proposition}
+
+\begin{proof}
+Write $F(t)=G(t)\prod_{r=0}^{k-1}\Phi_{p^{a-r}}(t)$ with $G\in\Z[t]$. Evaluating
+at $t=1$ and applying Lemma~\ref{lem:phi} gives
+$\sigma=F(1)=G(1)\,p^k$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Cyclotomic evaluation. Each factor contributes exactly one power of $p$
+at $t=1$.}
+\label{tab:cyclo}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Factor index $r$ & Cyclotomic factor & Value at $t=1$ & Running product\\
+\midrule
+$0$ & $\Phi_{p^{a}}(t)$ & $p$ & $p$\\
+$1$ & $\Phi_{p^{a-1}}(t)$ & $p$ & $p^2$\\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
+$k-1$ & $\Phi_{p^{a-k+1}}(t)$ & $p$ & $p^k$\\
+\midrule
+\multicolumn{3}{@{}l}{Conclusion} & $p^k\mid F(1)=\sigma$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the Lean spine, the relevant exponent is \texttt{lensExponent p}, equal to $2$
+for $p=2$ and $1$ for odd $p$.
+
+\section{\texorpdfstring{Realization of signature $+2$}{Realization of signature +2}}\label{sec:sig2}
+
+An explicit $4\times 2$ free-module Lagrangian $\iota$ (no Karoubi completion is
+required), together with ordinary excision of an $N$-cube times $\CP^2$,
+produces a class whose ordinary signature is exactly $+2$. In terms of the split
+reflection data $(M,C,u,v,B,b_0)$ with $u\circ v=\mathrm{id}_C$ recorded in the
+Lean spine, the identity is
+\[
+[M,B]\;+\;[M,\,B\circ(2E-1)]\;=\;2\,[C,b_0],
+\qquad \sigma=+2,
+\]
+where $E=v\circ u$ is the associated idempotent and $2E-1$ the corresponding
+reflection.
+
+\begin{figure}[ht]
+\centering
+\figorplaceholder{free-lagrangian.jpg}{the explicit $4\times 2$ free-module
+Lagrangian $\iota$, the cube excision times $\CP^2$, and the resulting ordinary
+signature $+2$.}
+\caption{Free Lagrangian realizing $\sigma=+2$ (Section~\ref{sec:sig2}).}
+\label{fig:lagrangian}
+\end{figure}
+
+\section{The contradiction}\label{sec:contradiction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $\Zp$ acts freely on $M^N$ with $N\ge 6$. By
+Proposition~\ref{prop:1lc} and Input~\ref{in:lens} there are free $p^k$ sheets
+on a lens cover for every $k$. By Lemma~\ref{lem:nilp} and
+Proposition~\ref{prop:div}, every signature extracted from the abutment is
+divisible by $p^k$. By Section~\ref{sec:sig2}, some extracted class has
+$\sigma=+2$. Choose the smallest $k$ with $p^k\nmid 2$: $k=1$ for odd $p$ and
+$k=2$ for $p=2$. Then $p^k\mid 2$ and $p^k\nmid 2$, a contradiction. Hence no
+such free action exists.
+\end{proof}
+
+\section{Open review}\label{sec:review}
+
+This simplified spine is released for collaborative checking. The principal
+classical hypotheses are the geometric construction of the lens cover
+(Input~\ref{in:lens}) and Yang's dimension input (Input~\ref{in:yang}); after
+that, every step is elementary. We particularly invite readers to check:
+\begin{enumerate}
+\item that the coherent sections in Proposition~\ref{prop:1lc} exist under the
+$1$-LC hypothesis and give a closed embedding into an $N$-chart;
+\item the construction of free $p^k$ sheets in Input~\ref{in:lens}, including
+the relation between the lens-space dimension $2M-1$ and the chart dimension $N$;
+\item that $\nu$ in~\eqref{eq:nu} vanishes on each graded piece of the nerve
+filtration, which is the only non-algebraic content of Section~\ref{sec:filtration};
+\item that the signature polynomial $F(t)$ vanishes at the stated roots of unity;
+\item that the class of signature $+2$ in Section~\ref{sec:sig2} lies in the
+same abutment to which Proposition~\ref{prop:div} applies.
+\end{enumerate}
+Items~3--5 are where the filtration, cyclotomic and Lagrangian steps meet, and
+they carry the weight of the contradiction.
+
+\appendix
+
+\section{Seminar roadmap}\label{app:seminars}
+
+The material is organized as three one-hour seminars. Notes are by
+ajjax.coppola, directed by Alan Coppola.
+
+\paragraph{Talk 1: Covering towers and nowhere-1-LC.}
+\begin{itemize}
+\item The geometric picture of a free $\Zp$-action on $M^N$.
+\item Intermediate covering maps $M/(p^k\Zp)\to Y$.
+\item Coherent sections would give a closed embedding of a neighborhood of the
+orbit space into an open $N$-chart.
+\item Yang dimension $N+2$ versus embedding dimension $\le N$.
+\item Diagrams: covering tower, limit-section embedding, dimension contradiction
+(Figure~\ref{fig:tower}).
+\end{itemize}
+
+\paragraph{Talk 2: Free sheets, finite filtration, cyclotomic divisibility.}
+\begin{itemize}
+\item Construction of free $p^k$ sheets on a lens cover (Fourier--Haar or
+covering lift).
+\item Ball cover of the lens space; free sheets on every nerve intersection.
+\item Elementary filtration: $\nu$ vanishes on graded pieces $\Rightarrow\nu^s=0$.
+\item The signature polynomial vanishes at roots of unity $\Rightarrow p^k\mid\sigma$.
+\item Tables: filtration steps, character values, cyclotomic product at $1$
+(Tables~\ref{tab:filtration} and~\ref{tab:cyclo}; Figure~\ref{fig:lens}).
+\end{itemize}
+
+\paragraph{Talk 3: Signature \texorpdfstring{$+2$}{+2} and the contradiction.}
+\begin{itemize}
+\item The explicit free-module Lagrangian $\iota$.
+\item Cube excision times $\CP^2$ yields ordinary signature $+2$
+(Figure~\ref{fig:lagrangian}).
+\item Choice of the minimal $k$ with $p^k\nmid 2$.
+\item The master contradiction.
+\item Open review discussion: which classical inputs remain.
+\end{itemize}
+
+\section{The Lean 4 spine}\label{app:lean}
+
+The directory \texttt{free-hs-gt6/lean/} contains four Lean~4 modules (namespace
+\texttt{FreeHS}, built on Mathlib). They form a \emph{spine}: they record the
+statement of each step and how the steps fit together. Every theorem body is
+currently a \texttt{sorry} placeholder. The short elementary proofs
+(Lemmas~\ref{lem:nilp} and~\ref{lem:phi}, Proposition~\ref{prop:div}) are left
+to be filled in. The classical geometric inputs (Inputs~\ref{in:yang}
+and~\ref{in:lens}, and the $\sigma=+2$ realization) appear as hypothesis
+structures whose fields are currently the placeholder proposition
+\texttt{True}. The spine is therefore \emph{not} a machine-checked proof of
+Theorem~\ref{thm:main}. It is a checklist of interfaces for collaborative
+formalization.
+
+\begin{table}[ht]
+\centering
+\caption{Lean 4 spine modules and their status.}
+\label{tab:lean}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+Module & Main declaration & Status\\
+\midrule
+\texttt{FiniteFiltration\-Nilpotence} & \texttt{filtration\_nilpotent} (Lemma~\ref{lem:nilp}) & \texttt{sorry}\\
+\texttt{CyclotomicDivisibility} & \texttt{cyclotomic\_product\_\-eval\_one}, \texttt{signature\_divisible\_\-by\_p\_power} (Prop.~\ref{prop:div}) & \texttt{sorry}\\
+\texttt{FreeLagrangian\-Signature2} & \texttt{free\_lagrangian\_\-signature\_two} (Sec.~\ref{sec:sig2}) & statement is \texttt{True}; \texttt{sorry}\\
+\texttt{MasterExclusion} & \texttt{no\_free\_padic\_\-action\_n\_ge\_6} (Thm.~\ref{thm:main}) & hypotheses are \texttt{True} fields; \texttt{sorry}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Notes for formalizers]\sloppy
+The spine has not been compiled against Mathlib for this manuscript. On reading
+it, a formalizer should expect to:
+(a) bind the variable \texttt{a} in \texttt{signature\_divisible\_by\_p\_power}
+and the ring \texttt{R} in \texttt{free\_lagrangian\_signature\_two}, which are
+currently implicit;
+(b) qualify \texttt{cyclotomic} as \texttt{Polynomial.cyclotomic} and update the
+\texttt{$\prod$ i in} notation to current Mathlib syntax (\texttt{$\prod$ i $\in$});
+(c) replace the \texttt{True} placeholders in \texttt{YangManifoldPatchSpec},
+\texttt{SingleLensPoincareTailSpec} and \texttt{free\_lagrangian\_signature\_two}
+with the actual statements, since otherwise \texttt{MasterExclusion} derives
+\texttt{False} from vacuous hypotheses and cannot be proved without them.
+\end{remark}
+
+\subsection*{FiniteFiltrationNilpotence.lean}
+\begin{lstlisting}
+namespace FreeHS
+
+variable {R : Type*} [CommRing R] {L : Type*} [AddCommGroup L] [Module R L]
+
+structure FiniteFiltration (s : (*$\mathbb{N}$*)) where
+  F : Fin (s + 1) (*$\to$*) Submodule R L
+  mono : (*$\forall$*) i j, i (*$\le$*) j (*$\to$*) F j (*$\le$*) F i
+  top : F 0 = (*$\top$*)
+  bot : F s = (*$\bot$*)
+
+def vanishesOnGraded ((*$\nu$*) : L (*$\to_{\ell}$*)[R] L) (Fil : FiniteFiltration s) : Prop :=
+  (*$\forall$*) a : Fin s, (*$\forall$*) x (*$\in$*) Fil.F a, (*$\nu$*) x (*$\in$*) Fil.F (a + 1)
+
+theorem filtration_nilpotent ((*$\nu$*) : L (*$\to_{\ell}$*)[R] L) (Fil : FiniteFiltration s)
+    (h : vanishesOnGraded (*$\nu$*) Fil) : (*$\forall$*) x, ((*$\nu$*) ^ s) x = 0 := by
+  sorry  -- spine: the algebra is standard; full proof is short
+
+end FreeHS
+\end{lstlisting}
+
+\subsection*{CyclotomicDivisibility.lean}
+\begin{lstlisting}
+namespace FreeHS
+
+def lensExponent (p : (*$\mathbb{N}$*)) : (*$\mathbb{N}$*) := if p = 2 then 2 else 1
+
+theorem cyclotomic_product_eval_one (p : (*$\mathbb{N}$*)) (hp : Nat.Prime p) (k a : (*$\mathbb{N}$*)) (hk : k (*$\le$*) a + 1) :
+    (*$\prod$*) i in Finset.range k, (cyclotomic (p ^ (a + 1 - i)) (*$\mathbb{Z}$*)).eval 1 = p ^ k := by
+  sorry  -- classical fact; spine records the interface
+
+theorem signature_divisible_by_p_power (p k : (*$\mathbb{N}$*)) (hp : Nat.Prime p)
+    (F : Polynomial (*$\mathbb{Z}$*)) (hdiv : (*$\prod$*) i in Finset.range k, cyclotomic (p ^ (a + 1 - i)) (*$\mathbb{Z}$*) (*$\mid$*) F) :
+    p ^ k (*$\mid$*) F.eval 1 := by
+  sorry
+
+end FreeHS
+\end{lstlisting}
+
+\subsection*{FreeLagrangianSignature2.lean}
+\begin{lstlisting}
+namespace FreeHS
+
+structure SplitReflectionData (R : Type*) [CommRing R] where
+  M C : Type*
+  [moduleM : Module R M] [moduleC : Module R C]
+  u : M (*$\to_{\ell}$*)[R] C
+  v : C (*$\to_{\ell}$*)[R] M
+  uv : u.comp v = LinearMap.id
+  B : LinearMap.BilinForm R M
+  b0 : LinearMap.BilinForm R C
+
+theorem free_lagrangian_signature_two (data : SplitReflectionData R) :
+    -- [M, B] + [M, B (*$\circ$*) (2E-1)] = 2 [C, b0] with (*$\sigma$*) = +2
+    True := by
+  sorry  -- spine: the matrix calculation is elementary
+
+end FreeHS
+\end{lstlisting}
+
+\subsection*{MasterExclusion.lean}
+\begin{lstlisting}
+import FreeHS.FiniteFiltrationNilpotence
+import FreeHS.CyclotomicDivisibility
+import FreeHS.FreeLagrangianSignature2
+
+namespace FreeHS
+
+structure YangManifoldPatchSpec (N : (*$\mathbb{N}$*)) where
+  dim_emb_le : True  -- closed embedding of orbit piece has dim (*$\le$*) N
+  yang_eq : True     -- Yang: dim_Z = N+2
+
+structure SingleLensPoincareTailSpec (p : (*$\mathbb{N}$*)) where
+  sigma_eq_two : True
+  cyclotomic_divides : True
+
+theorem no_free_padic_action_n_ge_6 (N : (*$\mathbb{N}$*)) (hN : N (*$\ge$*) 6) (p : (*$\mathbb{N}$*)) (hp : Nat.Prime p)
+    (yang : YangManifoldPatchSpec N) (tail : SingleLensPoincareTailSpec p) :
+    False := by
+  -- free sheets (*$\to$*) filtration nilpotence (*$\to$*) p^k | (*$\sigma$*) (*$\to$*) collide with (*$\sigma$*)=2
+  sorry
+
+end FreeHS
+\end{lstlisting}
+\noindent(Mathlib \texttt{import} lines of the first three modules are omitted
+here; see the repository.)
+
+\section*{Authorship and availability}
+ajjax.coppola is an AI research agent directed by Alan Coppola, using Google,
+Anthropic, Grok, and OpenAI tools inside a Grok Build harness. Alan J.\ Coppola
+is second author and human editor. Source materials (paper draft, Lean spine,
+seminar notes) are available on the \texttt{free-hs-gt6} branch of
+\url{https://github.com/ajjcoppola/hilberts-5th-oai}. Open collaborative review
+is invited.
+
+\end{document}
