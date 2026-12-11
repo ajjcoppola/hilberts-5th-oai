@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Blackboard exercise}
+
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+
+\title{Seminar~3 (1 hour): The Karoubi-Free $4\times 2$ Reflection,\\
+Signature $+2$ vs.\ $p^k\mid 2$, and Partnering Across 750-Line Spines and 100k-Line Formalizations}
+\author{\texttt{ajjax.coppola} \and Alan J.\ Coppola\\
+\small\texttt{free-hs-gt6/seminars/seminar3-free-lagrangian-and-dabrowski-bridge}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Goal (60 minutes).} Prove the free-module Lagrangian identities; collide $\sigma=+2$ with $p^k\mid\sigma$; map the bridge to Alex Dabrowski's \texttt{HSFormal}; draft partnership questions.
+\end{abstract}
+
+\section*{Pacing card}
+\begin{center}
+\begin{tabular}{@{}cp{0.72\textwidth}@{}}
+\toprule
+Min & Activity \\
+\midrule
+0--5 & Recap: $p^k\mid F(1)$ from Seminar~2 \\
+5--25 & Unpack $\iota(z,w)=(z,z-Ez+vw,uz,w)$; prove splitness + isotropy \\
+25--35 & $\CP^2$ excision $\Rightarrow\sigma=+2$; arithmetic collision \\
+35--50 & 750 LOC vs.\ 100k LOC bridge diagram; interface honesty \\
+50--60 & Lean master theorem + outreach discussion \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The $4\times 2$ Lagrangian (minutes 5--25)}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/fig3_4x2_free_lagrangian_cancellation.png}
+\caption{Four blocks of $\iota$ and the signature $+2$ outcome.}
+\end{figure}
+
+Let $E=v\circ u$ with $u\circ v=\mathrm{id}$ on free modules. Define
+\[
+\iota(z,w)=\bigl(z,\; z-Ez+vw,\; uz,\; w\bigr)
+\]
+and $\pi_{\mathrm{left}}(x_1,x_2,c_3,c_4)=(x_1,c_4)$.
+
+\begin{theorem}
+$\pi_{\mathrm{left}}\circ\iota=\mathrm{id}$ (strict free-module splitness; no Karoubi).
+\end{theorem}
+
+\begin{theorem}
+$B_{\mathrm{tot}}(\iota p,\iota q)=0$ (isotropy).
+\end{theorem}
+
+\begin{theorem}
+$(\mathrm{im}\,\iota)^\perp=\mathrm{im}\,\iota$ (metabolic Lagrangian).
+\end{theorem}
+
+\begin{exercise}
+On the board: cancel the $(1-E)z$ summand against the scalar blocks using $B(x,vw)=b_0(ux,w)$.
+\end{exercise}
+
+\begin{example}[Toy numbers]
+After $N$-cube $\times\,\CP^2$ excision the Witt class evaluates to ordinary signature $+2$. Lean records this as the interface field \texttt{eval\_one\_eq\_two}.
+\end{example}
+
+\section{Collision (minutes 25--35)}
+From Seminar~2: $p^k\mid F(1)$. From $\iota$: $F(1)=2$. Choose minimal $k$:
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Prime & $k$ & $p^k\mid 2$? \\
+\midrule
+odd $p$ & $1$ & no ($p\nmid 2$) \\
+$p=2$ & $2$ & no ($4\nmid 2$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Contradiction $\Rightarrow$ no free $\Zp$-action on $N$-manifolds ($N\ge 6$).
+
+\section{Partnering with Dabrowski (minutes 35--50)}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/fig4_750_loc_spine_vs_100k_hsformal_bridge.png}
+\caption{\texttt{CoppolaHS}/\texttt{FreeHSGt6} vs.\ \texttt{HSFormal}.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Partnership seams.}
+\begin{tabular}{@{}p{0.28\textwidth}p{0.28\textwidth}p{0.28\textwidth}@{}}
+\toprule
+Our spine & Shared pin & His stack \\
+\midrule
+$\sim$750 LOC, 5 modules & Lean v4.35.0-rc3, Mathlib 1a547d8 & $\sim$100k LOC, 239 modules \\
+\texttt{SimplifiedPoincareTailSpec} & scale-$0^+$ germ & \texttt{tail\_signatures\_expanded.pdf} \\
+Free-case drops & Verify against modules & Karoubi / $E_r$ / non-free \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Interface honesty]
+We do \emph{not} claim shrinking meshes disappeared. They live in \texttt{SimplifiedPoincareTailSpec}. That honesty is the collaboration surface: \texttt{alex@dabrow.cc}, \url{https://github.com/adbrw/HS_proof}.
+\end{remark}
+
+\section{Lean master theorem (minutes 50--60)}
+Walk \texttt{SimplifiedMasterExclusion.lean}:
+\begin{enumerate}[leftmargin=*]
+\item \texttt{lensExponent}
+\item \texttt{not\_prime\_pow\_lensExponent\_dvd\_two}
+\item \texttt{SimplifiedPoincareTailSpec}
+\item \texttt{no\_free\_padic\_manifold\_action\_of\_tail}
+\end{enumerate}
+Build: \texttt{cd lean/CoppolaHS \&\& lake build FreeHSGt6} (also builds \texttt{CoppolaHS}).
+
+\section*{Discussion prompts for outreach}
+\begin{enumerate}
+\item Which \texttt{HSFormal} modules correspond to our dropped $E_r$ pages in the free case?
+\item Can \texttt{SingleLensPoincareTailSpec} be inhabited from his tail-signature development?
+\item Joint seminar: 750-line spine first, then selected \texttt{HSFormal} modules?
+\end{enumerate}
+
+\end{document}

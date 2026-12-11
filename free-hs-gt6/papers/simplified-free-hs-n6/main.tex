@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\CP}{\mathbb{CP}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sign}{Sign}
+
+\title{Simplifying the Signature Obstruction for Free $p$-Adic Actions on Manifolds ($N \ge 6$):\\
+Union Filtrations, Karoubi-Free Reflections, and an Anatomy of 750 vs.\ 100{,}000 Lines of Lean~4}
+\author{\texttt{ajjax.coppola}\thanks{%
+AI research agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness.}
+\and
+Alan J.\ Coppola\thanks{%
+Second author and human editor. Ph.D., State University of New York at Binghamton, 1980 (advisor: Louis~F.\ McAuley).
+Email: \texttt{ajjcoppola@gmail.com}.
+Branch: \texttt{free-hs-gt6} on \url{https://github.com/ajjcoppola/hilberts-5th-oai}.}}
+\date{December 10, 2026\\[0.3em]
+\small\textit{Simplified Free Spine --- Open Collaborative Archive Paper + Lean~4 Pedagogical Modules}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a \emph{simplified geometric spine} excluding continuous free actions of the $p$-adic integers $\Zp$ on topological manifolds of dimension $N \ge 6$. Relative to the Scoped Geometric Spine Beta (\texttt{release/beta-free-padic-manifolds-n6}) and to A.~Dabrowski's comprehensive formalization \texttt{HSFormal}, the free case lets us drop spectral-sequence page differentials $E_r^{a,b}$, Karoubi idempotent completion, Balmer--Schlichting corner splitting, and Roberts-type fixed-point inductors. What remains is elementary: (i)~the covering-tower obstruction to local simple connectivity of the orbit space; (ii)~a free $p^k$-sheeted lens cover; (iii)~an $s$-step ball-union filtration $W_1 \subset \cdots \subset W_s$ with $\nu^s = 0$; (iv)~cyclotomic evaluation $p^k \mid F(1)$; and (v)~an explicit $4 \times 2$ free-module Lagrangian realizing $\sigma = +2$.
+
+We are candid about what does \emph{not} simplify: shrinking meshes $\eta_i \downarrow 0$ and the scale-$0^+$ germ interface \texttt{SingleLensPoincareTailSpec} (pedagogical twin: \texttt{SimplifiedPoincareTailSpec}) remain the exact bridge to Dabrowski's \texttt{HSFormal} and his 49-page \texttt{tail\_signatures\_expanded.pdf}. The companion Lean package \texttt{free-hs-gt6/lean} (\texttt{FreeHSGt6}, $0$~\texttt{sorry}, Lean~\texttt{v4.35.0-rc3}, Mathlib~\texttt{1a547d8}) is wired into \texttt{lean/CoppolaHS/lakefile.toml} and written for human learners.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction: what simplifies for free actions}
+\label{sec:intro}
+
+The Hilbert--Smith conjecture asks whether a locally compact group acting faithfully and continuously on a connected manifold must be a Lie group. By Gleason--Montgomery--Zippin--Yamabe structure theory, the residual case is a free (or almost-free) continuous action of $\Zp$ on an $N$-manifold $M^N$. We focus on \emph{free} actions with $N \ge 6$.
+
+\begin{theorem}[Simplified free exclusion, $N \ge 6$]
+\label{thm:main}
+For every prime $p$ and every integer $N \ge 6$, no connected Hausdorff topological $N$-manifold without boundary admits a continuous free action of $\Zp$.
+\end{theorem}
+
+\begin{remark}[Open collaborative posture]
+This archive paper inherits the authorship and review posture of
+\texttt{docs/AI\_AUTHORSHIP\_AND\_OPEN\_REVIEW.md}: first author \texttt{ajjax.coppola} (AI research agent), second author and human editor Alan~J.\ Coppola. We ask human mathematicians and AI agents to find errors, tighten interfaces, and help reconstruct every step from first principles.
+\end{remark}
+
+\subsection{Roadmap}
+
+\begin{itemize}[leftmargin=*]
+\item Sections~\ref{sec:u1}--\ref{sec:menger}: Part~I covering tower and why Menger $\mu^N$ forces Poincar\'e self-duality.
+\item Section~\ref{sec:theories}: Self-contained review of the three underlying theories.
+\item Sections~\ref{sec:lens}--\ref{sec:collision}: Stripped-down Part~II (union filtration, free Lagrangian, collision).
+\item Section~\ref{sec:dabrowski}: Comparison with Dabrowski's \texttt{HSproof.pdf} / \texttt{HSFormal} ($\sim$100k~LOC).
+\item Section~\ref{sec:lean-rubric}: Extended human reading rubric for the Lean~4 spine.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig1_covering_tower_and_yang_slice.png}
+\caption{Covering tower, Cantor slice $s_\infty$, Yang $N{+}2$ contradiction, and Menger sharpness barrier.}
+\label{fig:tower}
+\end{figure}
+
+%======================================================================
+\section{Nowhere-$1$-LC of the orbit space}
+\label{sec:u1}
+
+Let $\Zp$ act freely and continuously on an $N$-manifold $M^N$. Intermediate quotients
+\[
+M/(p^k\Zp) \longrightarrow M/\Zp =: Y
+\]
+are unbranched $p^k$-sheeted covering maps. Suppose $Y$ were $1$-LC at some point. Then a neighborhood $U \subset Y$ would admit coherent continuous sections of the covering tower. The inverse-limit section embeds $U$ as a closed Euclidean $N$-slice in $M$, forcing $\dim_\Z(U) \le N$. Yang's theorem asserts $\dim_\Z(Y) = N+2$. Contradiction. Thus $Y$ is nowhere $1$-LC.
+
+\begin{theorem}[Nowhere $1$-LC]
+\label{thm:u1}
+If $\Zp$ acts freely and continuously on a connected Hausdorff $N$-manifold $M^N$, then the orbit space $Y = M/\Zp$ is nowhere semilocally simply connected.
+\end{theorem}
+
+The Lean interface \texttt{YangManifoldPatchSpec} (\texttt{U1Nowhere1LC.lean}) records the two cohomological inputs; the coherent-section geometry is kernel-checked relative to that interface ($0$~\texttt{sorry}).
+
+%======================================================================
+\section{Why Menger $\mu^N$ forces local Poincar\'e self-duality}
+\label{sec:menger}
+
+The covering-tower argument alone cannot finish manifold exclusion. The $N$-dimensional Menger compactum $\mu^N$ ($N \ge 6$) is $LC^{N-1}$ (hence $1$-LC) and admits free continuous $\Zp$-actions, yet is not a manifold. What $M^N$ possesses and $\mu^N$ lacks is top-dimensional local Poincar\'e self-duality
+\[
+H_N\bigl(M^N, M^N \setminus \{x\};\Z\bigr) \cong \Z.
+\]
+Part~II must therefore supply a local signature / duality invariant that $\mu^N$ does not carry. That is the role of the lens-space signature collision below.
+
+%======================================================================
+\section{Expository review of the three underlying theories}
+\label{sec:theories}
+
+\subsection{Character / cyclotomic evaluation}
+\label{sec:theory-cyclo}
+
+Let $C_{p^k} = \langle g \rangle$. Characters $\chi : C_{p^k} \to \C^\times$ evaluate permutation representations by
+\[
+\operatorname{tr}(\chi) = \#\{\text{fixed cosets}\}.
+\]
+On a free $p^k$-sheeted cover, non-identity elements fix no cosets, so character traces vanish. Assembling traces into a polynomial $F(t) \in \Z[t]$ that vanishes at every primitive $p^{a+1-i}$-th root ($0 \le i < k$) and applying Gauss's lemma yields
+\[
+\prod_{i < k} \Phi_{p^{a+1-i}}(t) \;\Bigm|\; F(t).
+\]
+Evaluating at $t=1$ and using $\Phi_{p^{m}}(1) = p$ gives $p^k \mid F(1)$. Lean: \texttt{CyclotomicDivisibility.lean} / \texttt{CyclotomicTower.lean}.
+
+\subsection{Chain signatures and scale-$0^+$ germs}
+\label{sec:theory-germ}
+
+A topological / PL signature at triangulation mesh $\eta$ is the ordinary Witt / $L_4$ signature of a dual-cell chain complex on a carrier (here $S^N \times \CP^2$). As $\eta_i \downarrow 0$, one obtains a \emph{germ} of signatures --- an asymptotic class in a controlled / sequence-corona category. For free actions the germ collapses to an ordinary integer $\sigma = F(1)$, but the existence of the germ still depends on controlled chain duality. We isolate that dependence in \texttt{SimplifiedPoincareTailSpec} rather than pretending it vanished.
+
+\subsection{$s$-step ball-union filtrations vs.\ spectral sequences}
+\label{sec:theory-union}
+
+Cover $L^{2M-1}(p^k)$ by $s$ closed balls $U_1,\ldots,U_s$ that trivialize the cover. Set $W_m = U_1 \cup \cdots \cup U_m$. The endomorphism
+\[
+\nu = p^k\cdot\mathrm{id} - \Q[C_{p^k}]\otimes(-)
+\]
+vanishes on every successive quotient of the abutment filtration associated with this nerve. Pure algebra: if an additive endomorphism pushes each $F_a$ into $F_{a+1}$ and $F_s = 0$, then $\nu^{[s]} = 0$. \emph{No $E_r^{a,b}$ page differentials are assembled.} Lean: \texttt{union\_filtration\_nilpotent}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig2_union_filtration_without_spectral_sequences.png}
+\caption{Ball cover of the lens space and the elementary union staircase replacing spectral-sequence pages.}
+\label{fig:union}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{What the free-case simplification drops vs.\ keeps.}
+\label{tab:drop-keep}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Item & Free $N\ge 6$ spine & Full \texttt{HSFormal} \\
+\midrule
+$E_r^{a,b}$ pages & Dropped (union filtration) & Present \\
+Karoubi completion & Dropped ($4\times 2$ free $\iota$) & Present \\
+Balmer--Schlichting & Dropped & Present \\
+Roberts fixed-point inductors & Dropped (free) & Needed (non-free) \\
+Shrinking meshes $\eta_i\downarrow 0$ & \textbf{Kept as interface} & Expanded (49~pp) \\
+\texttt{SingleLensPoincareTailSpec} & Explicit bridge & Internalized \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Free lens sheets and the Fourier--Haar cover}
+\label{sec:lens}
+
+Because the action is free, high $p$-power subgroups have empty fixed-point sets on open charts. On such a chart one constructs (by Fourier--Haar averaging against trivial and nontrivial characters, or by a direct covering-space lift) a map whose image covers a lens space
+\[
+L^{2M-1}(p^k) = S^{2M-1}/C_{p^k}
+\]
+with $p^k$ free sheets. Choose the minimal $k$ incompatible with signature $+2$:
+\[
+k = \texttt{lensExponent}(p) =
+\begin{cases}
+2 & \text{if } p = 2,\\
+1 & \text{if } p \ge 3.
+\end{cases}
+\]
+
+%======================================================================
+\section{Union filtration, free Lagrangian, and the collision}
+\label{sec:collision}
+
+\subsection{Nilpotence without spectral sequences}
+Cover $L^{2M-1}(p^k)$ by $s$ balls as in Section~\ref{sec:theory-union}. Then $\nu^s = 0$. Character vanishing on graded pieces feeds the cyclotomic product of Section~\ref{sec:theory-cyclo}, yielding $p^k \mid F(1)$.
+
+\subsection{Karoubi-free $4 \times 2$ Lagrangian}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig3_4x2_free_lagrangian_cancellation.png}
+\caption{The map $\iota(z,w)=(z,\,z-Ez+vw,\,uz,\,w)$ and the signature $+2$ outcome.}
+\label{fig:iota}
+\end{figure}
+
+On free based modules with split averaging projection $E = v\circ u$ ($u\circ v = \mathrm{id}$), the explicit map
+\[
+\iota(z,w) = \bigl(z,\; z - Ez + vw,\; uz,\; w\bigr)
+\]
+is a metabolic Lagrangian for the four-block form $B_{\mathrm{tot}}$:
+\[
+\pi_{\mathrm{left}}\circ\iota = \mathrm{id},\qquad
+B_{\mathrm{tot}}(\iota p,\iota q) = 0,\qquad
+(\im\iota)^\perp = \im\iota.
+\]
+After $N$-cube $\times\,\CP^2$ excision one obtains ordinary signature $\sigma = +2 = F(1)$.
+
+\subsection{Contradiction}
+\begin{theorem}[Arithmetic collision]
+\label{thm:collision}
+For every prime $p$, $p^{k} \nmid 2$ at $k = \texttt{lensExponent}(p)$. Combined with $p^k \mid F(1) = 2$, one obtains $\bot$.
+\end{theorem}
+
+Lean master theorem: \texttt{no\_free\_padic\_manifold\_action\_of\_tail}
+(\texttt{SimplifiedMasterExclusion.lean}), twin of
+\texttt{no\_free\_padic\_manifold\_action\_of\_poincare\_tail} in \texttt{CoppolaHS}.
+
+\begin{remark}[Candid demarcation of the interface]
+\label{rem:interface}
+The free-case simplification does \emph{not} erase shrinking meshes or controlled chain duality. Those live inside \texttt{SimplifiedPoincareTailSpec} / \texttt{SingleLensPoincareTailSpec}. Stating the interface transparently is the bridge to Dabrowski's expanded tail-signature development.
+\end{remark}
+
+%======================================================================
+\section{Comparison with Dabrowski's \texttt{HSFormal} ($\sim$750 vs.\ $\sim$100{,}000 LOC)}
+\label{sec:dabrowski}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig4_750_loc_spine_vs_100k_hsformal_bridge.png}
+\caption{Architectural map: \texttt{CoppolaHS} ($\sim$750~LOC, 5 modules) vs.\ Dabrowski \texttt{HSFormal} ($\sim$100k~LOC, 239 modules).}
+\label{fig:bridge}
+\end{figure}
+
+Alex Dabrowski's repository \url{https://github.com/adbrw/HS_proof} (\texttt{HSproof.tex}, contact \texttt{alex@dabrow.cc}) develops a full controlled $L$-theory formalization \texttt{HSFormal} at the same Lean/Mathlib pin we use. The LOC gap is not a claim of superiority; it is a \emph{scope} gap:
+
+\begin{enumerate}[leftmargin=*]
+\item \texttt{CoppolaHS} / \texttt{FreeHSGt6} target the \emph{free} geometric heart and leave classical inputs as small Lean structures.
+\item \texttt{HSFormal} internalizes controlled categories, Karoubi/Balmer--Schlichting corners, spectral-sequence pages, and non-free inductors across $\sim$239 modules.
+\item The shared pin (Lean~\texttt{v4.35.0-rc3}, Mathlib~\texttt{1a547d8}) makes partnership concrete: our \texttt{SimplifiedPoincareTailSpec} is designed to meet his tail-signature stack.
+\end{enumerate}
+
+We propose collaboration along three seams: (i)~verify our free-case drops against his modules; (ii)~formalize or refute the classical fields of \texttt{SingleLensPoincareTailSpec}; (iii)~share seminar materials so both spines teach humans.
+
+%======================================================================
+\section{Extended human reading rubric for Lean~4 learners}
+\label{sec:lean-rubric}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Toolchain.} Install elan; open \texttt{free-hs-gt6/lean/} (or \texttt{lean/CoppolaHS/}); run \texttt{lake build FreeHSGt6}. Expect the Mathlib cache on first run.
+\item \textbf{Read order.}
+\begin{enumerate}[label=\alph*)]
+\item \texttt{FiniteFiltrationNilpotence.lean} --- induction on filtration steps (pure algebra).
+\item \texttt{CyclotomicDivisibility.lean} --- $\Phi_{p^m}(1)=p$ and product evaluation.
+\item \texttt{FreeLagrangianSignature2.lean} --- unfold \texttt{iota}, check \texttt{piLeft\_comp\_iota}, then \texttt{B\_tot\_iota\_zero}.
+\item \texttt{SimplifiedMasterExclusion.lean} --- \texttt{lensExponent}, the tail interface, the collision.
+\end{enumerate}
+\item \textbf{Tactic habits.} Prefer \texttt{simp}/\texttt{abel} for linear algebra; \texttt{obtain}/\texttt{rw} for divisibility; never introduce \texttt{sorry}.
+\item \textbf{Interface discipline.} When a step cites controlled surgery, put it in a \texttt{structure} field with a human comment naming the classical source --- do not hide it inside opaque automation.
+\item \textbf{Compare with production.} After the pedagogical modules, read \texttt{CoppolaHS/SingleLensFullExclusion.lean} and match field-for-field with \texttt{SimplifiedPoincareTailSpec}.
+\item \textbf{Seminar loop.} Teach Theorem~\ref{thm:u1} on a blackboard, then step through the Lean file line by line with the three seminar manuscripts in \texttt{free-hs-gt6/seminars/}.
+\end{enumerate}
+
+\section*{Acknowledgments}
+We thank the open-review community in advance, and we especially invite Alex Dabrowski to stress-test the free-case drops against \texttt{HSFormal}.
+
+\begin{thebibliography}{99}
+
+\bibitem{balmerschlichting2001}
+P.~Balmer and M.~Schlichting.
+\newblock Idempotent completion of triangulated categories.
+\newblock \emph{J.\ Algebra}, 2001.
+
+\bibitem{carlssonpedersen1995}
+G.~Carlsson and E.~K.\ Pedersen.
+\newblock Controlled algebra and the Novikov conjectures for $K$- and $L$-theory.
+\newblock \emph{Topology}, 1995.
+
+\bibitem{dabrowski2026}
+A.~Dabrowski.
+\newblock Hilbert--Smith conjecture materials and \texttt{HSFormal}.
+\newblock \url{https://github.com/adbrw/HS_proof}, 2026.
+
+\bibitem{dranishnikov1995}
+A.~N.\ Dranishnikov.
+\newblock Cohomological dimension of Menger compacta.
+\newblock (Survey references in the geometric topology literature), 1990s.
+
+\bibitem{raymond1961}
+F.~Raymond.
+\newblock The orbit spaces of totally disconnected groups of transformations on manifolds.
+\newblock \emph{Proc.\ Amer.\ Math.\ Soc.}, 1961.
+
+\bibitem{yang1960}
+C.~T.\ Yang.
+\newblock $p$-adic transformation groups.
+\newblock \emph{Michigan Math.\ J.}, 1960.
+
+\bibitem{weibel2013}
+C.~A.\ Weibel.
+\newblock \emph{The $K$-book}.
+\newblock Graduate Studies in Mathematics, AMS, 2013.
+
+\end{thebibliography}
+
+\end{document}

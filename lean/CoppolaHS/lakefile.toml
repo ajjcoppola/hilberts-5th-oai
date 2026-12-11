@@ -11,3 +11,11 @@ name = "mathlib"
 scope = "leanprover-community"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "1a547d8a48a8fa7877d2decb69d7294723bb0187"
+
+# Pedagogical simplified free spine (seminar / free-hs-gt6 learners).
+# Lives under free-hs-gt6/lean/; same Mathlib pin as CoppolaHS / HSFormal.
+[[lean_lib]]
+name = "FreeHSGt6"
+srcDir = "../../free-hs-gt6/lean"
+roots = ["FreeHSGt6"]
+

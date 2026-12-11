@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,backgroundcolor=\color{gray!8}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Blackboard exercise}
+
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Seminar~1 (1 hour): Covering Towers, Cantor Slices,\\
+Nowhere-$1$-LC Orbit Spaces, and Reading \texttt{U1Nowhere1LC.lean}}
+\author{\texttt{ajjax.coppola} \and Alan J.\ Coppola\\
+\small\texttt{free-hs-gt6/seminars/seminar1-covering-towers-1lc}}
+\date{December 10, 2026\\[0.3em]
+\small\textit{Pacing cues in margins / italics --- open collaborative seminar manuscript}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Goal (60 minutes).} Prove that a free continuous $\Zp$-action on an $N$-manifold forces the orbit space to be nowhere $1$-LC; explain the Menger sharpness barrier; and walk the Lean file \texttt{U1Nowhere1LC.lean} line by line.
+\end{abstract}
+
+\section*{Pacing card}
+\begin{center}
+\begin{tabular}{@{}cp{0.75\textwidth}@{}}
+\toprule
+Min & Activity \\
+\midrule
+0--5 & Setup, Hilbert--Smith reduction to $\Zp$, free vs.\ non-free \\
+5--20 & Covering tower + coherent sections $\Rightarrow$ Cantor slice \\
+20--30 & Yang $N{+}2$ contradiction; blackboard diagram (Fig.~1) \\
+30--40 & Menger $\mu^N$ sharpness; why Part~II needs Poincar\'e duality \\
+40--55 & Lean walkthrough: \texttt{YangManifoldPatchSpec}, closed-slice lemma \\
+55--60 & Exercises + preview of Seminar~2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Setup (minutes 0--5)}
+\begin{definition}
+A space $Y$ is \emph{$1$-LC} (semilocally simply connected) at $y$ if every neighborhood of $y$ contains a neighborhood $U$ such that $\pi_1(U,y)\to\pi_1(Y,y)$ is trivial.
+\end{definition}
+
+\textit{Say aloud:} ``Free $\Zp$ on a manifold gives an inverse system of unbranched finite covers. If the orbit space were $1$-LC at even one point, those covers would admit coherent sections.''
+
+\section{Covering tower and Cantor slice (minutes 5--20)}
+Let $M^N$ be a connected Hausdorff $N$-manifold and $\Zp$ act freely and continuously. Write
+\[
+E_k := M/(p^k\Zp),\qquad Y := M/\Zp.
+\]
+Each $r_k : E_k \to Y$ is an unbranched $p^k$-sheeted covering.
+
+\begin{lemma}[Coherent sections]
+If $Y$ is $1$-LC at $y_0$, there is a neighborhood $U\ni y_0$ and continuous sections $s_k : U \to E_k$ with $r_{k,\ell}\circ s_\ell = s_k$ whenever $\ell \ge k$.
+\end{lemma}
+
+\begin{theorem}[Closed Euclidean slice]
+The inverse limit $s_\infty = \varprojlim s_k$ embeds $U$ as a closed subset of an open Euclidean chart in $M$. In particular $\dim_\Z(U)\le N$.
+\end{theorem}
+
+\begin{example}[Worked $p=2$, $k=0,1,2$]
+Draw three sheets over a disk $U$. Coherent sections pick one point in each fiber compatibly under the doubling maps $E_{k+1}\to E_k$. The inverse limit is a continuous choice of a point in the $\Zp$-fiber --- a slice.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/fig1_covering_tower_and_yang_slice.png}
+\caption{Whiteboard target for minutes 20--30.}
+\label{fig:s1}
+\end{figure}
+
+\section{Yang contradiction (minutes 20--30)}
+\begin{theorem}[Yang]
+$\dim_\Z(Y)=N+2$ for free $\Zp$-actions on $N$-manifolds.
+\end{theorem}
+Combined with the slice: $\dim_\Z(U)\le N < N+2$, contradiction. Hence $Y$ is nowhere $1$-LC.
+
+\begin{exercise}
+On the board: assume a coherent section exists; exhibit the closed embedding $U\hookrightarrow M$; mark where Yang's dimension jump enters.
+\end{exercise}
+
+\section{Menger sharpness (minutes 30--40)}
+\begin{theorem}[Sharpness]
+The Menger compactum $\mu^N$ ($N\ge 6$) is $LC^{N-1}$ (hence $1$-LC) and admits free $\Zp$-actions, yet is not a manifold.
+\end{theorem}
+\textit{Moral:} covering sections alone cannot finish manifold exclusion. Manifolds need local Poincar\'e self-duality --- the subject of Seminars~2--3.
+
+\begin{table}[htbp]
+\centering
+\caption{What Part~I can and cannot do.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Object & $1$-LC? & Free $\Zp$? \\
+\midrule
+Manifold orbit space $Y$ & Nowhere (Thm) & Assumed for contradiction \\
+Menger $\mu^N$ & Yes & Yes (exists) \\
+Raymond shrinking $U_k$ & Stagewise trivial & Lives in $Y$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean walkthrough (minutes 40--55)}
+\textbf{File:} \texttt{lean/CoppolaHS/CoppolaHS/U1Nowhere1LC.lean} (production) and comments in \texttt{FreeHSGt6}.
+
+\begin{enumerate}[leftmargin=*]
+\item Find \texttt{structure YangManifoldPatchSpec} --- two cohomological fields.
+\item Find the closed-slice proposition; note which tactics discharge topology vs.\ algebra.
+\item Confirm \texttt{sorry}-free build: \texttt{lake build CoppolaHS}.
+\item Comparison callout: Dabrowski's \texttt{HSFormal} also needs a Yang-type dimension input; our interface makes it inspectable in $<20$ lines.
+\end{enumerate}
+
+\begin{lstlisting}[language={},caption={Reading habit}]
+-- Look for: structure ...Spec where
+-- Ask: which fields are classical citations?
+-- Ask: which theorems are 0-sorry kernel checks?
+\end{lstlisting}
+
+\section{Close (minutes 55--60)}
+Preview Seminar~2: free lens sheets, $s$-step union filtration replacing $E_r$ pages, cyclotomic tables.
+
+\section*{Take-home exercises}
+\begin{enumerate}
+\item Reconstruct the coherent-section argument without notes.
+\item Explain why $\mu^N$ does not contradict Theorem~1.
+\item Open \texttt{U1Nowhere1LC.lean} and annotate every \texttt{structure} field in your own words.
+\end{enumerate}
+
+\end{document}

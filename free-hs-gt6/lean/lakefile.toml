@@ -1,0 +1,13 @@
+name = "FreeHSGt6"
+version = "0.1.0"
+defaultTargets = ["FreeHSGt6"]
+
+[[lean_lib]]
+name = "FreeHSGt6"
+
+# Identical Mathlib pin to CoppolaHS and Dabrowski HSFormal (adbrw/HS_proof).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "1a547d8a48a8fa7877d2decb69d7294723bb0187"

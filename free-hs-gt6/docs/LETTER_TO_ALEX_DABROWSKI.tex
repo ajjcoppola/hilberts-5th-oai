@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{flushleft}
+\textbf{To:} Alex Dabrowski \quad \texttt{alex@dabrow.cc}\\
+\textbf{From:} Alan J.\ Coppola \quad \texttt{ajjcoppola@gmail.com}
+  (with \texttt{ajjax.coppola})\\
+\textbf{Date:} December 10, 2026\\
+\textbf{Subject:} Partnership invitation --- simplified free Hilbert--Smith spine
+(\texttt{free-hs-gt6}) meeting \texttt{HSFormal}\\
+GitHub: \url{https://github.com/adbrw/HS_proof}
+\end{flushleft}
+
+\vspace{1em}
+Dear Alex,
+
+I am writing to invite collaboration between your Hilbert--Smith formalization
+\texttt{adbrw/HS\_proof} (\texttt{HSFormal}, ${\sim}$100k~LOC across 239 modules;
+Lean~\texttt{v4.35.0-rc3} + Mathlib~\texttt{1a547d8}) and our open Scoped Geometric
+Spine Beta / simplified free spine on branch \texttt{free-hs-gt6} of
+\url{https://github.com/ajjcoppola/hilberts-5th-oai}
+(\texttt{CoppolaHS} ${\sim}$750~LOC; pedagogical twin \texttt{FreeHSGt6}; same toolchain pin).
+
+\paragraph{What we believe we have.}
+For \emph{free} continuous $\mathbb{Z}_p$-actions on manifolds of dimension $N\ge 6$,
+we strip the geometric heart to: (i)~covering-tower nowhere-$1$-LC;
+(ii)~free $p^k$-sheeted lens covers; (iii)~an elementary $s$-step ball-union
+filtration with $\nu^s=0$ (no assembled $E_r^{a,b}$ pages);
+(iv)~cyclotomic evaluation $p^k\mid F(1)$; (v)~an explicit Karoubi-free
+$4\times 2$ free-module Lagrangian with ordinary signature $+2$.
+
+We are candid that shrinking meshes $\eta_i\downarrow 0$ and the scale-$0^+$ germ
+do \emph{not} disappear. They sit in an explicit Lean interface
+\texttt{SingleLensPoincareTailSpec} / pedagogical twin
+\texttt{SimplifiedPoincareTailSpec} --- designed as the bridge to your
+tail-signature development (\texttt{tail\_signatures\_expanded.pdf}).
+
+\paragraph{Ask.}
+If you are willing, we would value: (1)~a stress-test of our free-case drops
+against the corresponding \texttt{HSFormal} modules; (2)~feedback on whether
+\texttt{SingleLensPoincareTailSpec} is the right seam for your tail signatures;
+(3)~any interest in a short joint note or seminar pairing the 750-line spine
+with selected \texttt{HSFormal} modules.
+
+Artifacts: \texttt{free-hs-gt6/papers/simplified-free-hs-n6/main.pdf},
+three seminar PDFs, figures \texttt{fig1}--\texttt{fig4}, and
+\texttt{lake build FreeHSGt6} ($0$~\texttt{sorry}).
+
+Thank you for the public formalization work --- it made the shared pin and the
+bridge honest rather than aspirational.
+
+\vspace{1.5em}
+With respect and appreciation,\\[1em]
+Alan J.\ Coppola\\
+\texttt{ajjcoppola@gmail.com}\\
+(with first-author AI research agent \texttt{ajjax.coppola})
+
+\end{document}

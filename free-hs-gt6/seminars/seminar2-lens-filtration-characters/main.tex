@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Blackboard exercise}
+
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Seminar~2 (1 hour): Free Lens Sheets, Bare $s$-Step Union Filtrations\\
+(Replacing Spectral Sequences), Character Theory, and Cyclotomic Divisibility}
+\author{\texttt{ajjax.coppola} \and Alan J.\ Coppola\\
+\small\texttt{free-hs-gt6/seminars/seminar2-lens-filtration-characters}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Goal (60 minutes).} Construct free $p^k$-sheeted lens covers; replace spectral-sequence pages by an elementary union filtration with $\nu^s=0$; compute character traces; evaluate cyclotomic products to get $p^k \mid F(1)$.
+\end{abstract}
+
+\section*{Pacing card}
+\begin{center}
+\begin{tabular}{@{}cp{0.72\textwidth}@{}}
+\toprule
+Min & Activity \\
+\midrule
+0--8 & Recap Seminar~1; why we need a local signature invariant \\
+8--20 & Fourier--Haar / covering lift to $L^{2M-1}(p^k)$ \\
+20--35 & Ball cover $\Rightarrow$ union staircase $W_m$; prove $\nu^s=0$ \\
+35--50 & Character table + cyclotomic evaluation table \\
+50--60 & Lean: \texttt{FiniteFiltrationNilpotence}, \texttt{CyclotomicDivisibility} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Free lens sheets (minutes 8--20)}
+Because the $\Zp$-action is free, high $p$-power subgroups act freely on charts. One obtains a map whose image covers
+\[
+L^{2M-1}(p^k)=S^{2M-1}/C_{p^k}
+\]
+with $p^k$ pairwise disjoint free sheets.
+
+\begin{definition}[Minimal lens exponent]
+\[
+k=\begin{cases}2&p=2\\1&p\ge 3\end{cases}
+\qquad\text{(Lean: \texttt{lensExponent}).}
+\]
+\end{definition}
+
+\begin{example}[Odd prime $p=3$, $k=1$]
+Lens space $L^{2M-1}(3)$ has $3$ free sheets. Non-identity deck transformations fix no cosets $\Rightarrow$ character traces vanish.
+\end{example}
+
+\section{Union filtration without $E_r$ pages (minutes 20--35)}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/fig2_union_filtration_without_spectral_sequences.png}
+\caption{Drop $E_r^{a,b}$; keep the union staircase.}
+\end{figure}
+
+Cover $L^{2M-1}(p^k)$ by $s$ closed balls $U_1,\ldots,U_s$ trivializing the cover. Set
+\[
+W_m = U_1\cup\cdots\cup U_m,\qquad W_1\subset\cdots\subset W_s = L^{2M-1}(p^k).
+\]
+Let $L$ be the abutment Witt / $L_4$ group and $F_a\subset L$ the filtration by support in the nerve. Define
+\[
+\nu = p^k\cdot\mathrm{id}-\Q[C_{p^k}]\otimes(-).
+\]
+Free sheets $\Rightarrow$ $\nu$ vanishes on each graded piece $\Rightarrow$ $\nu$ pushes $F_a$ into $F_{a+1}$.
+
+\begin{theorem}[$\nu^s=0$]
+If $F_0=\top$, $F_s=\bot$, and $\nu(F_a)\subset F_{a+1}$ for $a<s$, then $\nu^{[s]}=0$ on $L$.
+\end{theorem}
+
+\begin{exercise}
+Prove the induction: $(\nu^{[m]})x\in F_m$ for $m\le s$. (This is exactly \texttt{iterate\_mem\_filtration}.)
+\end{exercise}
+
+\begin{table}[htbp]
+\centering
+\caption{Filtration bookkeeping ($s=4$ toy model).}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Step $a$ & Support & Graded piece & $\nu$ on graded & Iterate lands in \\
+\midrule
+0 & $W_4$ & $F_0/F_1$ & $0$ & $F_1$ \\
+1 & $W_3$ & $F_1/F_2$ & $0$ & $F_2$ \\
+2 & $W_2$ & $F_2/F_3$ & $0$ & $F_3$ \\
+3 & $W_1$ & $F_3/F_4$ & $0$ & $F_4=\bot$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Characters and cyclotomic divisibility (minutes 35--50)}
+\begin{table}[htbp]
+\centering
+\caption{Character traces on free $C_{p^k}$-sheets ($p^k=4$ toy, $p=2$, $k=2$).}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Element $g^j$ & Fixed cosets & $\operatorname{tr}$ & Enters $F(\zeta)$? \\
+\midrule
+$1$ & $4$ & $4$ & constant term \\
+$g$ & $0$ & $0$ & root of unity vanishing \\
+$g^2$ & $0$ & $0$ & root of unity vanishing \\
+$g^3$ & $0$ & $0$ & root of unity vanishing \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Assembling vanishing into $F(t)\in\Z[t]$ and applying Gauss:
+\[
+\prod_{i<k}\Phi_{p^{a+1-i}}(t)\;\Bigm|\; F(t).
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Cyclotomic evaluation at $t=1$.}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Factor & $\Phi_{p^{m}}(1)$ & Contribution \\
+\midrule
+$\Phi_{p^{a+1}}(1)$ & $p$ & first $p$ \\
+$\Phi_{p^{a}}(1)$ & $p$ & second $p$ \\
+$\vdots$ ($k$ factors) & $p$ & $p^k$ total \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}
+$p^k \mid F(1)$.
+\end{theorem}
+
+\section{Lean (minutes 50--60)}
+\begin{enumerate}[leftmargin=*]
+\item \texttt{free-hs-gt6/lean/FreeHSGt6/FiniteFiltrationNilpotence.lean} --- read every comment on \texttt{iterate\_mem\_filtration}.
+\item \texttt{CyclotomicDivisibility.lean} --- match the tables above to \texttt{eval\_one\_cyclotomic\_prime\_pow\_tower}.
+\item Comparison callout: full spectral-sequence pages live in Dabrowski \texttt{HSFormal}; free case needs only this algebra.
+\end{enumerate}
+
+\section*{Take-home}
+\begin{enumerate}
+\item Compute $F(1)$ divisibility for $p=5$, $k=1$ by hand.
+\item Explain in one paragraph why $\nu^s=0$ does not require naming $E_2^{a,b}$.
+\item Diff \texttt{union\_filtration\_nilpotent} against \texttt{CoppolaHS.spectral\_filtration\_nilpotent}.
+\end{enumerate}
+
+\end{document}
