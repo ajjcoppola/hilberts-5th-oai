@@ -10,6 +10,7 @@ Simplified geometric proof that there is no free continuous action of \(\mathbb{
 - `lean/` — Lean 4 spine (interfaces + elementary algebra)
 - `seminars/seminar-series-outline.md` — three one-hour seminar outlines
 - `figures/` — geometric diagrams (covering tower, lens filtration, free Lagrangian)
+- `arxiv/` — manuscript package (`main.tex`, `main.pdf`, and `free-hs-gt6-arxiv.tar.gz`)
 
 Open collaborative review invited. The Lean files are a spine with `sorry` placeholders for the short elementary proofs; the geometric interfaces are recorded explicitly.
 
