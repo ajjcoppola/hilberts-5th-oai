@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!-- Authorship: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, ajjcoppola@gmail.com). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seminar 3 — Witt Theory in 3 Sentences & the 3-Cylinder Lagrangian ι</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --r-main-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --r-heading-font: "Iowan Old Style", Palatino, Georgia, serif;
+      --r-main-color: #1c2127;
+      --accent: #8b3222;
+      --blue: #1d4e89;
+      --green: #1f6f50;
+      --gold: #9c6b19;
+      --purple: #5b3e85;
+    }
+    .reveal { font-size: 24px; background: #fcfbf7; }
+    .reveal .slides { text-align: left; }
+    .reveal h1, .reveal h2, .reveal h3 { color: var(--accent); text-transform: none; line-height: 1.16; }
+    .reveal h2 { font-size: 1.50em; }
+    .reveal h3 { font-size: 1.18em; margin-bottom: 0.30em; }
+    .reveal .title-slide { text-align: center; }
+    .reveal .subtitle { color: #47413b; font-size: 0.84em; margin-top: 0.25em; }
+    .reveal .meta { color: #635c55; font-size: 0.64em; margin-top: 0.75em; line-height: 1.45; }
+    .reveal .act-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.52em; letter-spacing: 0.07em; text-transform: uppercase;
+      color: #6b635b; border-bottom: 1.5px solid #dfd8cc; padding-bottom: 0.20em; margin-bottom: 0.42em;
+    }
+    .reveal .badge {
+      display: inline-block; padding: 0.08em 0.48em; border-radius: 3px;
+      font-size: 0.58em; font-weight: bold; margin-right: 0.35em; vertical-align: middle;
+      letter-spacing: 0.03em;
+    }
+    .reveal .badge.unc { background: #e8f5ee; color: #1f6f50; border: 1px solid #1f6f50; }
+    .reveal .badge.cmp { background: #eaf2fb; color: #1d4e89; border: 1px solid #1d4e89; }
+    .reveal .badge.d5  { background: #fdf5e2; color: #8c5e12; border: 1px solid #9c6b19; }
+    .reveal .badge.opn { background: #fbeaea; color: #a62626; border: 1px solid #a62626; }
+    .reveal .box {
+      background: #f5f1e8; border-left: 4px solid var(--accent);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .thm {
+      background: #e8f5ee; border-left: 4px solid var(--green);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .def {
+      background: #eaf2fb; border-left: 4px solid var(--blue);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .warn {
+      background: #fbeaea; border-left: 4px solid #a62626;
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85em; align-items: start; }
+    .reveal .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.65em; align-items: start; }
+    .reveal .fig-wrap { text-align: center; margin: 0.15em 0; }
+    .reveal .fig-wrap img {
+      max-height: 490px; max-width: 99%; width: auto; height: auto;
+      border: 1px solid #d5cec2; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .reveal .fig-cap { font-size: 0.58em; color: #5a534c; margin-top: 0.18em; text-align: center; }
+    .reveal table { font-size: 0.61em; width: 100%; border-collapse: collapse; margin: 0.28em 0; }
+    .reveal th, .reveal td { border-bottom: 1px solid #d8d1c7; padding: 0.30em 0.42em; text-align: left; vertical-align: top; }
+    .reveal th { background: #efe9dc; color: #1c2127; font-weight: bold; }
+    .reveal tr.hl td { background: #e8f5ee; font-weight: 500; }
+    .reveal tr.warnrow td { background: #fdf3f2; }
+    .reveal ul, .reveal ol { font-size: 0.82em; line-height: 1.36; margin-left: 1.1em; }
+    .reveal li { margin-bottom: 0.24em; }
+    .reveal .eq { font-size: 0.88em; margin: 0.28em 0; text-align: center; }
+    .reveal .small { font-size: 0.66em; color: #555; }
+    .reveal .footer-disc {
+      position: absolute; bottom: 8px; left: 16px; right: 110px;
+      font-size: 11px; color: #8a8279; z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="title-slide">
+        <p style="font-size:0.65em; letter-spacing:0.09em; text-transform:uppercase; color:#1f6f50; font-weight:bold; margin-bottom:0.4em;">Geometric Topologist's Seminar Series · Part 3 of 4 (Live 50m / YouTube Ep. 5–6)</p>
+        <h2>Seminar 3: Witt Theory in 3 Sentences &amp; the 3-Cylinder Lagrangian $\iota$</h2>
+        <p class="subtitle">Why No Simpler Invariant Survives the Gates, Why Fixed Points Break Dimension 4, and How Three Cylinder Cobordisms Eliminate Karoubi Completion</p>
+        <p class="meta"><strong><code>ajjax.coppola</code></strong> (AI research agent directed by Alan Coppola · Grok Build)<br/>
+        and <strong>Alan J. Coppola</strong> (Second author &amp; human editor · SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
+        Subproject <code>subprojects/geom-free-hs-gt6/</code> (Branch <code>free-hs-gt6</code> · Depth-5 Geometric Edition · December 2026)</p>
+        <aside class="notes">Welcome to Seminar 3! Many geometric topologists glaze over the moment they hear 'Witt groups', 'Lagrangians', and 'Karoubi idempotent completion'. Today we strip away every ounce of mystery: first we prove why signature/Witt is genuinely unavoidable (by testing four simpler invariants against concrete counterexamples), then we teach all the Witt theory you ever need in 3 sentences of 5-manifold cobordism, and finally we unpack the 4x2 matrix iota as three literal cylinder cobordisms!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Why Signature Is Unavoidable</span><span>00–08 min</span></div>
+        <h3><span class='badge cmp'>COMPARISON</span> Five Candidate Invariants Tested Against Adversarial Gates</h3>
+        <p class="small">Before buying into Witt theory, a good Pólya mathematician asks: <em>could we finish the proof with a simpler invariant?</em></p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%">Candidate Invariant</th>
+              <th style="width:20%">Gate Failed</th>
+              <th style="width:58%">Exact Counterexample Witness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="warnrow">
+              <td><strong>1. Euler characteristic $\chi$</strong></td>
+              <td>Cobordism / odd dim</td>
+              <td>$\chi(S^N \times \mathbb{CP}^2) = 0$ for every odd $N$; moreover $\chi$ is <em>not</em> invariant under oriented cobordism.</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>2. Čech / singular $\check{H}^*$</strong></td>
+              <td>Menger $\mu^N$ barrier</td>
+              <td>Menger $\mu^N$ ($N \ge 6$) is $LC^{N-1}$ with $\dim_{\mathbb{Z}}(\mu^N) = N$ and admits free $\mathbb{Z}_p$-actions!</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>3. Cohomotopy $\pi_N(S^{N-q})$</strong></td>
+              <td>Yang torsion wall</td>
+              <td>Positive-stem $p$-primary torsion is killed when multiplying by $D_s$ ($p^k \mid s$) to clear Yang's $p$-torsion on $Y - V$.</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>4. Intersection form WITH fixed points</strong></td>
+              <td>Smooth $\Sigma^4$ gate</td>
+              <td>$\Sigma^4 = \mathbb{CP}^2 \#_{C_p}(S^1\times S^3)^{\# p}$ has smooth $C_p$-action with $\sigma = +1 \notin p\mathbb{Z}$, balanced by <strong>3 isolated fixed points</strong>!</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>5. Free Witt class / Signature $\sigma$</strong></td>
+              <td><strong>Passes ALL gates!</strong></td>
+              <td>Requires local degree-$N$ Poincaré self-duality (kills $\mu^N$); $\mathbb{Z}$-valued non-torsion (survives Yang wall); subdivision-invariant as $\eta_i \downarrow 0$!</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="notes">This table justifies Witt theory completely. Don't apologize for using signature — celebrate WHY it is the exact Goldilocks invariant: blind to subdivision noise, blind to torsion walls, lethal to Menger sponges, and unobstructed when actions are free!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Dimension 3 vs. Dimension 4 vs. Dimension N ≥ 6</span><span>08–14 min</span></div>
+        <h3><span class='badge cmp'>COMPARISON</span> Why Pardon's 3D Trick Breaks in Dimension 4 — the Smooth $\Sigma^4$ Trap</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension Regime</th>
+              <th>Geometry of Invariant Hypersurface / Slice</th>
+              <th>What Happens to $C_p$ / $\mathbb{Z}_p$</th>
+              <th>Lesson for Our Proof</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>$N = 3$ (Pardon 2013)</strong></td>
+              <td>2-scale Urysohn hull $\to$ minimal surface $F^2 \subset M^3$ with nontrivial $G$-action on $H_1(F^2)$</td>
+              <td>Surface mapping-class group + Nielsen realization forbid arbitrary $p^k$-actions on bounded genus</td>
+              <td>Works brilliantly in dim 3 — <strong>zero</strong> quadratic forms needed</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>$N = 4$ (Fixed-point trap!)</strong></td>
+              <td>Urysohn shell $\Sigma_t$ still exists in every $N \ge 3$ with nontrivial $\check{H}^1$ (Theorem U2)...</td>
+              <td>...but $\Sigma^4 = \mathbb{CP}^2 \#_{C_p}(S^1\times S^3)^{\# p}$ acts nontrivially on $H^1$ while fixing $H_2 = \langle+1\rangle$ ($\sigma = +1 \notin p\mathbb{Z}$)!</td>
+              <td>Atiyah–Singer $G$-signature defect at 3 fixed points $= -\sum \cot(a_m\pi/p)\cot(b_m\pi/p) = +1$! <strong>Free action is mandatory!</strong></td>
+            </tr>
+            <tr class="hl">
+              <td><strong>$N \ge 6$ (Free action)</strong></td>
+              <td>Keep $S^N \times \mathbb{CP}^2$ intact; free action excises $\mathrm{Fix}(p^{k-1}H) = \varnothing$ completely</td>
+              <td>No Atiyah–Singer fixed-point defects exist; $N$ equatorial cuts + 3-cylinder $\iota$ yield pure $\sigma = +2$</td>
+              <td>Clean high-dimensional laboratory (verified numerically in <code>checks/verify_witt_geometry.py</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="notes">Highlight Theorem U2! Even though Pardon's Urysohn shell generalizes to ALL N >= 3, smooth Sigma^4 proves you CANNOT deduce signature divisibility from nontrivial H^1 action alone when fixed points are allowed. Free action eliminates those 3 fixed-point cotangent defects completely.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Witt Theory in Three Sentences</span><span>14–21 min</span></div>
+        <h3><span class='badge d5'>DEPTH-5</span> All the Witt Theory a Geometric Topologist Needs (3 Sentences!)</h3>
+        <div class="thm">
+          <ol>
+            <li><strong>Forms = $4$-manifold intersections.</strong> A symmetric bilinear form $(V, Q)$ over $\mathbb{Q}$ models the middle intersection pairing on $H_2(X^4;\mathbb{Q})$ of a closed oriented $4$-manifold $X^4$ (e.g., $\mathbb{CP}^2 \leftrightarrow \langle +1 \rangle$, $-\mathbb{CP}^2 \leftrightarrow \langle -1 \rangle$).</li>
+            <li><strong>Lagrangian = bounding a $5$-manifold.</strong> Whenever $X^4 = \partial W^5$ bounds a compact oriented $5$-manifold, Poincaré–Lefschetz duality makes $L = \ker\bigl(H_2(X^4;\mathbb{Q}) \to H_2(W^5;\mathbb{Q})\bigr)$ a half-dimensional self-orthogonal subspace ($L = L^\perp$). Such a subspace is a <em>Lagrangian</em>, and $(V, Q)$ is <em>metabolic</em> ($\sigma = 0$).</li>
+            <li><strong>Witt equivalence = oriented cobordism.</strong> $(V_1, Q_1) \sim_{\mathrm{Witt}} (V_2, Q_2)$ iff $(V_1, Q_1) \oplus (V_2, -Q_2)$ admits a Lagrangian $L = L^\perp$ — the algebraic shadow of $\partial W^5 = X_1^4 \sqcup (-X_2^4)$.</li>
+          </ol>
+        </div>
+        <div class="box">
+          <strong>Why subdivision doesn't hurt us as mesh $\eta_i \downarrow 0$:</strong> Refining a triangulation of $\mathbb{CP}^2$ explodes the simplex count ($18 \to 72 \to \infty$), but every barycentric subdivision only adds canceling hyperbolic pairs $\langle +1 \rangle \oplus \langle -1 \rangle$ — leaving $\sigma = n_+ - n_- = +1$ rock-solid!
+        </div>
+        <aside class="notes">Read those three sentences aloud slowly! Tell the audience: 'If you know that the signature of a bounding 4-manifold is zero because the kernel in H_2 is half-dimensional and self-orthogonal, you ALREADY know Witt theory!'</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Reference Whiteboard — Subdivision Invariance</span><span>21–27 min</span></div>
+        <h3>Refining Triangulations ($\eta_i \downarrow 0$): Why $\sigma(\mathbb{CP}^2) = +1$ Never Drifts</h3>
+        <div class="fig-wrap">
+          <img src="../figures/wb_ref_subdivision_scale.png" alt="Refining Triangulations ($\eta_i \downarrow 0$): Why $\sigma(\mathbb{CP}^2) = +1$ Never Drifts" />
+          <div class="fig-cap">As the triangulation mesh refines (1/3 → 1/6 → η_i ↓ 0), chain dimension explodes, yet every subdivision adds only canceling (+1, -1) hyperbolic pairs — keeping net signature σ = +1 strictly constant!</div>
+        </div>
+        <aside class="notes">Show this classic whiteboard from our free-action branch! It makes subdivision invariance visceral: look at CP^1 meeting its push-off CP^1' at a single +1 transverse intersection across coarse, medium, and fine meshes.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Reflection &amp; the 3-Cylinder Meaning of ι</span><span>27–35 min</span></div>
+        <h3><span class='badge d5'>DEPTH-5</span> Eliminating Karoubi Completion: Three Literal Cylinder Cobordisms</h3>
+        <p>Every sheeted chain $z \in M = C \otimes \mathbb{Q}[G_i]$ splits orthogonally into <strong>orbit-average</strong> $Ez = v(uz)$ (constant across sheets) plus <strong>sheet-oscillation</strong> $(1-E)z$ (sums to $0$). The reflection $J := 2E - 1$ keeps orientation $+1$ on average and flips oscillation to $-1$.</p>
+        <div class="cols">
+          <div class="def">
+            <strong>Why Reflection Works Directly on Free Modules:</strong><br/>
+            $J^2 = (2E - 1)^2 = 1 + 4(E^2 - E) \simeq 1$, so $(M, B \circ J)$ is already Poincaré-invertible on free $M$ without ever splitting $M$ into projective summands!
+            <ul>
+              <li>Average part: $+b_0$ in Copy 1 and $+b_0$ in Copy 2 $\Rightarrow$ <strong>doubles to $2[\mathbb{CP}^2]$ ($\sigma = +2$)</strong>.</li>
+              <li>Oscillation part: $+B$ in Copy 1 and $-B$ in Copy 2 $\Rightarrow$ <strong>cancels to $0$</strong>!</li>
+            </ul>
+          </div>
+          <div class="thm">
+            <strong>The $4\times 2$ Lagrangian $\iota(z, w) = (z,\; (1-E)z + vw,\; uz,\; w)$ Splits Into 3 Cylinders:</strong>
+            <ol>
+              <li>$\iota((1-E)z, 0) = ((1-E)z,\, (1-E)z,\, 0,\, 0)$ — <em>Cylinder 1:</em> $\partial(X_{\mathrm{osc}}\times[0,1])$ cancels Copy 1 vs. Copy 2 oscillation!</li>
+              <li>$\iota(vw_1, 0) = (vw_1,\, 0,\, w_1,\, 0)$ — <em>Cylinder 2:</em> cancels Copy 1 average vs. first $-\mathbb{CP}^2$.</li>
+              <li>$\iota(0, w_2) = (0,\, vw_2,\, 0,\, w_2)$ — <em>Cylinder 3:</em> cancels Copy 2 average vs. second $-\mathbb{CP}^2$.</li>
+            </ol>
+            <strong>Strict left inverse:</strong> $\pi_{\mathrm{left}}(x_1, x_2, c_3, c_4) = (x_1, c_4)$!
+          </div>
+        </div>
+        <aside class="notes">This is the big 'Aha!' moment of Seminar 3. What looked like an intimidating 4x2 algebraic matrix is literally three product cylinders X x [0,1] glued end-to-end! And because pi_left is an elementary coordinate projection, Karoubi completion disappears completely.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Whiteboard Walkthrough</span><span>35–42 min</span></div>
+        <h3>Whiteboard 5 — Witt Cobordism, Average vs. Oscillation, Three Cylinders of $\iota$ &amp; $\Sigma^4$</h3>
+        <div class="fig-wrap">
+          <img src="../figures/wb05_witt_cobordism_3cylinders.png" alt="Whiteboard 5 — Witt Cobordism, Average vs. Oscillation, Three Cylinders of $\iota$ &amp; $\Sigma^4$" />
+          <div class="fig-cap">Top-left: 5-manifold cobordism tube W^5. Top-middle: flat average (+2) vs. flipped oscillation (0). Top-right: smooth Σ^4 with 3 fixed points. Bottom: the 3 literal cylinder cobordisms of ι.</div>
+        </div>
+        <aside class="notes">Walk through all four panels of Whiteboard 5. Pause on Panel B (the flat green average bar vs. the blue/red flipped sine waves) and Panel D (the three horizontal cylinder tubes). Every geometric topologist in the room will nod immediately.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Comparing Three Extraction Paths</span><span>42–47 min</span></div>
+        <h3><span class='badge cmp'>COMPARISON</span> Extracting the Persistent Signature Class Across Three Proofs</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Proof Path</th>
+              <th>How the Averaging Idempotent $E$ Is Handled</th>
+              <th>Categorical Machinery Required</th>
+              <th>Resulting Signature Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>OpenAI (Sep 2026)</strong></td>
+              <td>Sheaf pushforward $Rt_*\mathcal{H}$ in idempotent-complete derived category $\mathcal{T}(S^d)$</td>
+              <td>Balmer–Walter localization + dense doubling + character coproduct</td>
+              <td>$4/p^k$ equal parts against a fixed denominator lattice</td>
+            </tr>
+            <tr>
+              <td><strong>Dabrowski (Oct 2026)</strong></td>
+              <td>Split homotopy idempotent $E^2 \simeq E$ via Karoubi completion $\operatorname{Idem}(\mathcal{A})$</td>
+              <td>Karoubi idempotent completion + Balmer–Schlichting + $K_{-m}$</td>
+              <td>$\sigma = +1$ (single copy of $\mathbb{CP}^2$, then $p \mid 1$)</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>Depth-5 Geometry</strong> (<code>geom-free-hs-gt6</code>)</td>
+              <td><strong>Never split $E$!</strong> Form reflection sum $(M, B) \oplus (M, B\circ(2E-1))$ on free $M$ + 3-cylinder $\iota$</td>
+              <td><strong>None!</strong> Pure free-module arithmetic (Lean 4 <code>KaroubiFreeLagrangian.lean</code>, 0 sorry)</td>
+              <td><strong>$\sigma = +2$</strong> ($2[\mathbb{CP}^2]$; needs $p^k > 2$, so $k=2$ at $p=2$!)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="box">
+          <strong>Notice the clean tradeoff!</strong> Avoiding Karoubi completion doubles the signature from $+1$ to $+2$. That costs nothing for odd primes ($p \nmid 2$), and for $p = 2$ it simply tells us to take $k = 2$ ($L^{2M-1}(4)$) so $4 \nmid 2$!
+        </div>
+        <aside class="notes">Highlight that tradeoff — mathematicians LOVE seeing an honest tradeoff! Skipping Karoubi completion costs a factor of 2 in the signature (+1 -> +2), which is effortlessly absorbed by choosing k=2 when p=2!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Bridge to Seminar 4</span><span>47–50 min</span></div>
+        <h3>Takeaway &amp; Cliffhanger for Seminar 4</h3>
+        <div class="cols">
+          <div class="thm">
+            <strong>What We Proved Today:</strong>
+            <ul>
+              <li>Tested 5 invariants: Witt/signature is uniquely capable of clearing $\mu^N$, Yang's torsion wall, and $\eta_i\downarrow 0$ subdivision.</li>
+              <li>Smooth $\Sigma^4$ proves free action is mandatory in dim $\ge 4$.</li>
+              <li>Witt theory = 3 sentences of $5$-manifold cobordism; $\iota$ = 3 diagonal cylinder cobordisms giving persistent <strong>$\sigma_i = +2$</strong> without Karoubi completion!</li>
+            </ul>
+          </div>
+          <div class="def">
+            <strong>The Finale in Seminar 4:</strong><br/>
+            We have $\mathrm{Sign}_{G_i}(g) = 0$ off $Q_i$ (Seminar 2) and persistent $\sigma_i = +2$ (Seminar 3). How do we deduce $p^k \mid \sigma_i$ — <em>without a single cyclotomic polynomial or Gauss's lemma</em>?<br/><br/>
+            <strong>Next time:</strong> Dual inverse limits, the <strong>3-line $Q_i$-subcover Fourier miracle</strong>, the master 6-gate stress test, and the open HM-6 &amp; surgery frontiers!
+          </div>
+        </div>
+        <aside class="notes">Close Seminar 3 with momentum leading straight into the 3-line Fourier climax of Seminar 4.</aside>
+      </section>
+    </div>
+    <div class="footer-disc"><code>geom-free-hs-gt6</code> · <code>ajjax.coppola</code> (AI agent directed by Alan Coppola) &amp; Alan J. Coppola · Seminar 3/4 · Witt Cobordism &amp; 3-Cylinder ι · Press <strong>S</strong> for presenter script cues</div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.05,
+      hash: true,
+      slideNumber: "c/t",
+      transition: "fade",
+      plugins: [RevealMath.KaTeX, RevealNotes],
+      katex: {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>

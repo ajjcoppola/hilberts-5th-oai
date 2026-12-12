@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<!-- Authorship: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, ajjcoppola@gmail.com). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seminar 2 — The Pullback Hinge & Iterated Sheet-Peeling</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --r-main-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --r-heading-font: "Iowan Old Style", Palatino, Georgia, serif;
+      --r-main-color: #1c2127;
+      --accent: #8b3222;
+      --blue: #1d4e89;
+      --green: #1f6f50;
+      --gold: #9c6b19;
+      --purple: #5b3e85;
+    }
+    .reveal { font-size: 24px; background: #fcfbf7; }
+    .reveal .slides { text-align: left; }
+    .reveal h1, .reveal h2, .reveal h3 { color: var(--accent); text-transform: none; line-height: 1.16; }
+    .reveal h2 { font-size: 1.50em; }
+    .reveal h3 { font-size: 1.18em; margin-bottom: 0.30em; }
+    .reveal .title-slide { text-align: center; }
+    .reveal .subtitle { color: #47413b; font-size: 0.84em; margin-top: 0.25em; }
+    .reveal .meta { color: #635c55; font-size: 0.64em; margin-top: 0.75em; line-height: 1.45; }
+    .reveal .act-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.52em; letter-spacing: 0.07em; text-transform: uppercase;
+      color: #6b635b; border-bottom: 1.5px solid #dfd8cc; padding-bottom: 0.20em; margin-bottom: 0.42em;
+    }
+    .reveal .badge {
+      display: inline-block; padding: 0.08em 0.48em; border-radius: 3px;
+      font-size: 0.58em; font-weight: bold; margin-right: 0.35em; vertical-align: middle;
+      letter-spacing: 0.03em;
+    }
+    .reveal .badge.unc { background: #e8f5ee; color: #1f6f50; border: 1px solid #1f6f50; }
+    .reveal .badge.cmp { background: #eaf2fb; color: #1d4e89; border: 1px solid #1d4e89; }
+    .reveal .badge.d5  { background: #fdf5e2; color: #8c5e12; border: 1px solid #9c6b19; }
+    .reveal .badge.opn { background: #fbeaea; color: #a62626; border: 1px solid #a62626; }
+    .reveal .box {
+      background: #f5f1e8; border-left: 4px solid var(--accent);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .thm {
+      background: #e8f5ee; border-left: 4px solid var(--green);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .def {
+      background: #eaf2fb; border-left: 4px solid var(--blue);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .warn {
+      background: #fbeaea; border-left: 4px solid #a62626;
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85em; align-items: start; }
+    .reveal .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.65em; align-items: start; }
+    .reveal .fig-wrap { text-align: center; margin: 0.15em 0; }
+    .reveal .fig-wrap img {
+      max-height: 490px; max-width: 99%; width: auto; height: auto;
+      border: 1px solid #d5cec2; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .reveal .fig-cap { font-size: 0.58em; color: #5a534c; margin-top: 0.18em; text-align: center; }
+    .reveal table { font-size: 0.61em; width: 100%; border-collapse: collapse; margin: 0.28em 0; }
+    .reveal th, .reveal td { border-bottom: 1px solid #d8d1c7; padding: 0.30em 0.42em; text-align: left; vertical-align: top; }
+    .reveal th { background: #efe9dc; color: #1c2127; font-weight: bold; }
+    .reveal tr.hl td { background: #e8f5ee; font-weight: 500; }
+    .reveal tr.warnrow td { background: #fdf3f2; }
+    .reveal ul, .reveal ol { font-size: 0.82em; line-height: 1.36; margin-left: 1.1em; }
+    .reveal li { margin-bottom: 0.24em; }
+    .reveal .eq { font-size: 0.88em; margin: 0.28em 0; text-align: center; }
+    .reveal .small { font-size: 0.66em; color: #555; }
+    .reveal .footer-disc {
+      position: absolute; bottom: 8px; left: 16px; right: 110px;
+      font-size: 11px; color: #8a8279; z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="title-slide">
+        <p style="font-size:0.65em; letter-spacing:0.09em; text-transform:uppercase; color:#1f6f50; font-weight:bold; margin-bottom:0.4em;">Geometric Topologist's Seminar Series · Part 2 of 4 (Live 50m / YouTube Ep. 3–4)</p>
+        <h2>Seminar 2: The Pullback Hinge &amp; Iterated Sheet-Peeling</h2>
+        <p class="subtitle">Exporting Wild Orbit Spaces onto Smooth Lens Spaces $L^{2M-1}(p^k)$ — and Replacing Spectral Sequences by Ball-by-Ball Peeling</p>
+        <p class="meta"><strong><code>ajjax.coppola</code></strong> (AI research agent directed by Alan Coppola · Grok Build)<br/>
+        and <strong>Alan J. Coppola</strong> (Second author &amp; human editor · SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
+        Subproject <code>subprojects/geom-free-hs-gt6/</code> (Branch <code>free-hs-gt6</code> · Depth-5 Geometric Edition · December 2026)</p>
+        <aside class="notes">Welcome back to Seminar 2! Last time we proved Y = M^N/Z_p is nowhere 1-LC and saw why Menger mu^N forces local Poincaré duality. Today we solve the wild-quotient bottleneck with a single strict pullback square onto a smooth lens space, explain why 1-line Hirzebruch multiplicativity fails for Z_p, and replace the entire Čech-Mayer-Vietoris spectral sequence by iterated sheet-peeling.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Taming Wild Orbit Spaces</span><span>00–07 min</span></div>
+        <h3><span class='badge cmp'>COMPARISON</span> Four Ways to Escape the Wild Orbit Quotient $Y = M^N/\mathbb{Z}_p$</h3>
+        <p class="small">Part I proved $Y$ is nowhere $1$-LC (and could even have $\dim(Y) = \infty$!). How do the four high-dimensional approaches avoid doing excision directly on $Y$?</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Surrogate Target Space</th>
+              <th>How It Handles $\dim(Y) = \infty$</th>
+              <th>Geometric Tradeoff</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="warnrow">
+              <td><strong>Naive direct excision on $Y$</strong></td>
+              <td>$Y = M^N/\mathbb{Z}_p$ itself</td>
+              <td><strong>FAILS:</strong> nerve dimension unbounded; Raymond $U_m \to \{y_0\}$</td>
+              <td>Dead end (also breaks McAuley 2001 order-$(n+1)$ cover!)</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI (Sep 2026)</strong></td>
+              <td>Odd-sphere telescope $S^d \xrightarrow{D_s} S^d \simeq K(\mathbb{Q}, d)$</td>
+              <td>Serre finiteness of $\pi_j(S^d)$ ($j > d$ odd) kills obstructions on arbitrarily huge nerves</td>
+              <td>Clever, but forces sheaf Witt lattices &amp; dense doubling</td>
+            </tr>
+            <tr>
+              <td><strong>Dabrowski (Oct 2026)</strong></td>
+              <td>General free $C_p$-space $T$ ($k=1$ only)</td>
+              <td>Compact $Z^+/H^0 \to Z^+/H$ trivializes over finitely many opens $U_1,\dots,U_s$</td>
+              <td>Only $p^1$ sheets $\Rightarrow$ misses $p\mid I(X)$ on ENR; needs 238 modules</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>Depth-5 Pullback Hinge</strong> (<code>geom-free-hs-gt6</code>)</td>
+              <td><strong>One smooth lens space</strong> $S^{2M-1} \to L^{2M-1}(p^k)$ ($k=1$ odd $p$, $k=2$ for $p=2$)</td>
+              <td>Compact smooth $(2M-1)$-manifold has finite ball cover $U_1,\dots,U_s$ AND uniform cap gap $\Delta_{\mathrm{lens}} > 0$!</td>
+              <td><strong>Cleanest geometry:</strong> rigid unitary rotations $z \mapsto e^{2\pi i a/p^k} z$!</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="notes">Pause on this table! Most listeners wonder: 'Wait, if Y might have infinite covering dimension, doesn't your nerve cover have infinite dimension?' NO! Because we push the data forward onto ONE fixed smooth compact lens space L^{2M-1}(p^k) whose ball count s is finite regardless of dim(Y)!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Two-Mode Fourier–Haar Map</span><span>07–14 min</span></div>
+        <h3><span class='badge unc'>UNCONDITIONAL</span> Building $\mathcal{F}_k = (F_0, \widetilde{\rho}_k)$ from Gaussian Coset Bumps</h3>
+        <p>Pass to a deep open subgroup $H = p^j\mathbb{Z}_p \cong \mathbb{Z}_p$ moving $\overline{B(0,2)} \subset \mathbb{R}^N$ by $< 1/64$, and fix the minimal exponent $k = 1$ ($p \ge 3$) or $k = 2$ ($p = 2$) so that <strong>$p^k > 2$</strong>.</p>
+        <div class="cols">
+          <div class="def">
+            <strong>Mode 0 (Macroscopic Coordinate Average):</strong>
+            $$F_0(x) := \int_H h\cdot x\, d\mu_H(h) \in \mathbb{R}^N$$
+            <ul>
+              <li>$H$-invariant (factors through $Z^+/H$).</li>
+              <li>Close to $\mathrm{id}$ on $\partial B(0,2)$ $\Rightarrow$ Brouwer <strong>degree $1$</strong> on $S^N = \mathbb{R}^N \cup \{\infty\}$!</li>
+            </ul>
+          </div>
+          <div class="thm">
+            <strong>Mode $\chi_k$ (Microscopic Coset Phase):</strong>
+            $$F_{\chi_k}(x) := \int_H \overline{\chi_k(h)}\,\Phi(hx)\, d\mu_H(h) \in \mathbb{C}^M \setminus \{0\}$$
+            <ul>
+              <li>Freeness separates the $p^k$ compact cosets $(a + p^k H)x_0$ by $\Delta_0 > 0$.</li>
+              <li>Smooth bump $\phi_{x_0} \equiv 1$ on $a=0$, $0$ on $a\ne 0$ gives $|F_{\chi_k}(x_0)| \ge p^{-k} > 0$.</li>
+              <li>Compactness of $Z^+$ needs only $M < \infty$ bumps; normalize $\widetilde{\rho}_k = F_{\chi_k}/\|F_{\chi_k}\| : Z^+ \to S^{2M-1}$!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="box">
+          <strong>Strict Pullback Square:</strong> Since $\widetilde{\rho}_k(gx) = \chi_k(g)\widetilde{\rho}_k(x)$ and $C_{p^k}$ acts freely on both compact Hausdorff total spaces, $Z^+/(p^k H) \xrightarrow{\sim} (Z^+/H) \times_{L^{2M-1}(p^k)} S^{2M-1}$ is a homeomorphism!
+        </div>
+        <aside class="notes">Explain the Fourier-Haar trick in plain English: F_0 is the DC (zero-frequency) mode — it keeps the global sphere degree 1. F_{chi_k} is the first harmonic mod p^k — it turns wild topological homeomorphisms into literal rigid rotations by 2*pi/p^k on a smooth sphere!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Whiteboard Walkthrough</span><span>14–21 min</span></div>
+        <h3>Whiteboard 3 — The Pullback Hinge: Coset Bumps $\to$ Rigid $S^{2M-1}$ $\to$ Smooth $L^{2M-1}(p^k)$</h3>
+        <div class="fig-wrap">
+          <img src="../figures/wb03_fourier_haar_pullback_lens.png" alt="Whiteboard 3 — The Pullback Hinge: Coset Bumps $\to$ Rigid $S^{2M-1}$ $\to$ Smooth $L^{2M-1}(p^k)$" />
+          <div class="fig-cap">Left: Gaussian bump isolates coset a=0. Center: rigid unitary phase wheel and strict pullback square. Right: smooth lens space gives finite ball cover s < ∞ and uniform cap gap Δ_lens > 0.</div>
+        </div>
+        <aside class="notes">Walk left-to-right on Whiteboard 3. Emphasize the bug we caught in 9d15: C_{p^k} NEVER acts on the lens space base L^{2M-1}(p^k); it rotates the sphere S^{2M-1} upstairs!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Why 1-Line Hirzebruch Fails</span><span>21–29 min</span></div>
+        <h3><span class='badge cmp'>COMPARISON</span> Four Regimes for $G$-Signature Vanishing on Free Covers</h3>
+        <p class="small">Wait: if $C_{p^k}$ acted freely on a smooth closed $4$-manifold $\widetilde{X}^4$, Hirzebruch's signature multiplicativity would give $\sigma(\widetilde{X}) = p^k\sigma(\widetilde{X}/C_{p^k})$ in <strong>one line</strong>! Why can't we do that for $\mathbb{Z}_p$?</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Geometric Regime</th>
+              <th>Tool / Formula</th>
+              <th>Verdict for $\mathbb{Z}_p$ on $M^N$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Smooth free $C_{p^k}$-manifold $\widetilde{X}^4$</strong></td>
+              <td>Hirzebruch $\sigma(\widetilde{X}) = p^k \sigma(\widetilde{X}/C_{p^k})$</td>
+              <td>Works in 1 line — <strong>blocked for $\mathbb{Z}_p$</strong> because $\mathbb{Z}_p$ is torsion-free (no finite subgroup $C_{p^k} \subset \mathbb{Z}_p$)!</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>2. Cut-first transversality slice</strong> $Q_0^4 = \widetilde{F}_0^{-1}(0)$</td>
+              <td>Oriented bordism $\Omega_4^{SO}(L^{2M-1}(p^k))$</td>
+              <td><strong>FAILS (Cut-First Trap):</strong> $F_0$ is $H$-invariant, so cobordisms in $F_0^{-1}(B(0,2\delta))$ traverse full $H$-orbits and smear $\widetilde{\rho}_k$ across chord $\ge \sin(\pi/p^k)$!</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>3. Ordinary homology transfer</strong></td>
+              <td>$\pi_{k*}\pi_k^* = p^k\mathrm{id}$ on $H_*$</td>
+              <td><strong>Insufficient:</strong> holds verbatim on Menger $\mu^N$ and solenoids too!</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>4. Shrinking-mesh carrier over $L^{2M-1}(p^k)$</strong></td>
+              <td><strong>Iterated Sheet-Peeling</strong> $\nu_k^s = 0$ ($\nu_k[X] = p^k[X] - [\widetilde{X}]$)</td>
+              <td><strong>WORKS:</strong> keeps $S^N\times\mathbb{CP}^2$ intact under Edwards–Kirby isotopies $\beta_i\downarrow 0$, proving controlled $\mathrm{Sign}_{G_i}(g) = 0$ ($\forall g\notin Q_i$)!</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="notes">This table answers the #1 question every geometric topologist asks in the middle of a Hilbert-Smith talk: 'Why do you need nilpotence at all when Hirzebruch multiplicativity is 1 line?' Answer: torsion-freeness of Z_p + the cut-first orbit-smearing trap!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Sheet-Peeling vs. Spectral Sequences</span><span>29–36 min</span></div>
+        <h3><span class='badge d5'>DEPTH-5</span> Geometrizing Nilpotence: $\nu_k([X]) = p^k[X] - [\widetilde{X}]$</h3>
+        <div class="def">
+          <strong>What IS the operator $\nu_k = p^k\,\mathrm{id} - \mathbb{Q}[C_{p^k}]\otimes (-)$ geometrically?</strong><br/>
+          Tensoring a controlled object $X$ over $L^{2M-1}(p^k)$ with the regular permutation module $\tau_k = \mathbb{Q}[C_{p^k}]$ forms its <strong>pullback $p^k$-sheeted cover</strong> $\widetilde{X} = X \times_{L^{2M-1}(p^k)} S^{2M-1}$. So
+          $$\nu_k([X]) \;:=\; p^k\,[X] \;-\; [\widetilde{X}]$$
+          is literally the <strong>covering-trivialization defect</strong>!
+        </div>
+        <div class="cols">
+          <div class="thm">
+            <strong>Ball-by-Ball Peeling Proof ($s$ steps, ZERO spectral sequences!):</strong>
+            <ol>
+              <li>Cover $L^{2M-1}(p^k) = U_1 \cup \cdots \cup U_s$ by $s$ contractible geodesic balls; set $W_m = U_1 \cup \cdots \cup U_m$ ($W_0 = \varnothing$).</li>
+              <li>Over each single ball $U_\alpha$, $\pi_k^{-1}(U_\alpha) \cong U_\alpha \times C_{p^k}$ splits into $p^k$ disjoint caps separated by $\Delta_{\mathrm{lens}} > 0$.</li>
+              <li>Once mesh + blur $\eta_i + \beta_i < \Delta_{\mathrm{lens}}$, $\widetilde{X}|_{U_\alpha} \cong X|_{U_\alpha}^{\sqcup p^k}$, so <strong>$\nu_k|_{U_\alpha} = 0$</strong>.</li>
+              <li>By Mayer–Vietoris excision $W_m/W_{m-1} \simeq U_m/(W_{m-1}\cap U_m)$, each $\nu_k$ peels off $U_m$ and pushes support into $W_{m-1}$. After $s$ applications: support $\subseteq W_0 = \varnothing \implies \mathbf{\nu_k^s = 0}$!</li>
+            </ol>
+          </div>
+          <div class="box">
+            <strong>Instant Payoff — Controlled $G$-Signature Vanishing:</strong><br/>
+            On $G_i = H/K_i \cong C_{p^{a_i}}$ with subcover kernel $Q_i = p^k G_i$:
+            <ul>
+              <li>$g \in Q_i$ fixes all $p^k$ lens sheets $\Rightarrow \chi_{\tau_k}(g) = p^k \Rightarrow \chi_{\nu_k}(g) = 0$.</li>
+              <li>$g \notin Q_i$ moves all $p^k$ sheets freely $\Rightarrow \chi_{\tau_k}(g) = 0 \Rightarrow \chi_{\nu_k}(g) = p^k$.</li>
+            </ul>
+            Therefore $\nu_k^s[V_i, b_i] = 0$ forces
+            $$(p^k)^s \cdot \mathrm{Sign}_{G_i}(V_i, b_i)(g) = 0 \;\Longrightarrow\; \mathbf{\mathrm{Sign}_{G_i}(g) = 0\;(\forall g \notin Q_i)}!$$
+          </div>
+        </div>
+        <aside class="notes">Walk through the peeling argument with your hands! Four overlapping balls on the board: hit it with nu_k once, ball 4 disappears. Hit it again, ball 3 disappears. After s steps, nothing is left! No double complexes, no E_r^{a,b} spectral sequence indices needed!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Whiteboard Walkthrough</span><span>36–43 min</span></div>
+        <h3>Whiteboard 4 — Why 1-Line Hirzebruch Fails &amp; Ball-by-Ball Sheet-Peeling</h3>
+        <div class="fig-wrap">
+          <img src="../figures/wb04_sheet_peeling_vs_hirzebruch.png" alt="Whiteboard 4 — Why 1-Line Hirzebruch Fails &amp; Ball-by-Ball Sheet-Peeling" />
+          <div class="fig-cap">Top: smooth Hirzebruch ideal vs. torsion-freeness + cut-first smearing arc on S^{2M-1}. Bottom: four overlapping geodesic balls peeled off one by one by ν_k until W_0 = ∅.</div>
+        </div>
+        <aside class="notes">On YouTube, this whiteboard begs to be animated! Imagine the four overlapping translucent circles on L^{2M-1}(p^k) vanishing one at a time as nu_k sweeps across them.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Comparing Three Nilpotence Frameworks</span><span>43–48 min</span></div>
+        <h3><span class='badge cmp'>COMPARISON</span> Three Views of the Same Nilpotence Engine</h3>
+        <div class="cols">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Framework</th>
+                  <th>Machinery Used</th>
+                  <th>Audience Fit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Dabrowski (2026)</strong></td>
+                  <td>Controlled Mayer–Vietoris excision in $L_4(\mathcal{A}_G(T))$ ($k=1$)</td>
+                  <td>Controlled $L$-theory specialists &amp; Lean monolith</td>
+                </tr>
+                <tr>
+                  <td><strong>Scoped Spine Beta</strong></td>
+                  <td>Čech–Mayer–Vietoris spectral sequence $E_1^{a,b} \Rightarrow L_{b-a}$; <code>SpectralFiltrationNilpotence.lean</code></td>
+                  <td>Algebraic topologists (explicit $F^0 \supset F^1 \supset \cdots \supset F^s = 0$ staircase)</td>
+                </tr>
+                <tr class="hl">
+                  <td><strong>Depth-5 Sheet-Peeling</strong></td>
+                  <td>Growing ball union $W_m = U_1\cup\cdots\cup U_m$; $\nu_k = p^k[X]-[\widetilde{X}]$ kills one ball per step</td>
+                  <td><strong>Geometric topologists &amp; YouTube viewers!</strong> Pure covering-space transfer</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="box"><strong>Key insight:</strong> All three prove the <em>exact same algebraic equation</em> $\nu_k^s = 0$ (verified in Lean 4 with 0 sorry and in <code>checks/verify_transfer.py</code>) — Depth-5 simply reveals its geometric soul!</div>
+          </div>
+          <div class="fig-wrap">
+            <img src="../figures/wb_ref_cech_mv_staircase.png" style="max-height:365px;" alt="Čech-MV staircase comparison" />
+            <div class="fig-cap">For algebraic topologists: the equivalent Čech–MV spectral-sequence staircase (Scoped Spine Beta) that ball-by-ball peeling replaces.</div>
+          </div>
+        </div>
+        <aside class="notes">Show both views side-by-side! Algebraic topologists in the room immediately see how ball-by-ball peeling maps to the diagonal b-a=4 filtration staircase, while geometric topologists never need to open a spectral sequence textbook.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Bridge to Seminar 3</span><span>48–50 min</span></div>
+        <h3>Takeaway &amp; Cliffhanger for Seminar 3</h3>
+        <div class="cols">
+          <div class="thm">
+            <strong>What We Proved Today:</strong>
+            <ul>
+              <li>Gaussian coset bumps + Haar averaging export wild $Z^+/H$ onto smooth $L^{2M-1}(p^k)$ via a strict pullback square (defeating $\dim(Y)=\infty$).</li>
+              <li>Torsion-freeness + cut-first smearing block 1-line Hirzebruch, so we use ball-by-ball <strong>sheet-peeling</strong> $\nu_k^s = 0$.</li>
+              <li>Sheet-peeling forces <strong>$\mathrm{Sign}_{G_i}(g) = 0$ for every $g \in G_i \setminus Q_i$</strong>!</li>
+            </ul>
+          </div>
+          <div class="def">
+            <strong>The Cliffhanger for Seminar 3:</strong><br/>
+            We now know every sheet-moving element $g \notin Q_i$ has equivariant signature $0$. To get a contradiction, we need a <em>nonzero</em> persistent signature class ($\sigma = +2$) — without using Karoubi completion or Balmer–Schlichting!<br/><br/>
+            <strong>Next time:</strong> Witt theory in <strong>3 geometric sentences</strong>, why fixed points destroy dimension 4 (smooth $\Sigma^4$), and the <strong>3 diagonal cylinder cobordisms</strong> hiding inside the $4\times 2$ Lagrangian $\iota$!
+          </div>
+        </div>
+        <aside class="notes">Wrap Seminar 2 cleanly. Preview the three literal cylinder tubes of Seminar 3.</aside>
+      </section>
+    </div>
+    <div class="footer-disc"><code>geom-free-hs-gt6</code> · <code>ajjax.coppola</code> (AI agent directed by Alan Coppola) &amp; Alan J. Coppola · Seminar 2/4 · Pullback Lens &amp; Sheet-Peeling · Press <strong>S</strong> for presenter script cues</div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.05,
+      hash: true,
+      slideNumber: "c/t",
+      transition: "fade",
+      plugins: [RevealMath.KaTeX, RevealNotes],
+      katex: {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!-- Authorship: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, ajjcoppola@gmail.com). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seminar 4 — Dual Inverse Limits, 3-Line Q_i Fourier & the 6-Gate Stress Test</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --r-main-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --r-heading-font: "Iowan Old Style", Palatino, Georgia, serif;
+      --r-main-color: #1c2127;
+      --accent: #8b3222;
+      --blue: #1d4e89;
+      --green: #1f6f50;
+      --gold: #9c6b19;
+      --purple: #5b3e85;
+    }
+    .reveal { font-size: 24px; background: #fcfbf7; }
+    .reveal .slides { text-align: left; }
+    .reveal h1, .reveal h2, .reveal h3 { color: var(--accent); text-transform: none; line-height: 1.16; }
+    .reveal h2 { font-size: 1.50em; }
+    .reveal h3 { font-size: 1.18em; margin-bottom: 0.30em; }
+    .reveal .title-slide { text-align: center; }
+    .reveal .subtitle { color: #47413b; font-size: 0.84em; margin-top: 0.25em; }
+    .reveal .meta { color: #635c55; font-size: 0.64em; margin-top: 0.75em; line-height: 1.45; }
+    .reveal .act-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.52em; letter-spacing: 0.07em; text-transform: uppercase;
+      color: #6b635b; border-bottom: 1.5px solid #dfd8cc; padding-bottom: 0.20em; margin-bottom: 0.42em;
+    }
+    .reveal .badge {
+      display: inline-block; padding: 0.08em 0.48em; border-radius: 3px;
+      font-size: 0.58em; font-weight: bold; margin-right: 0.35em; vertical-align: middle;
+      letter-spacing: 0.03em;
+    }
+    .reveal .badge.unc { background: #e8f5ee; color: #1f6f50; border: 1px solid #1f6f50; }
+    .reveal .badge.cmp { background: #eaf2fb; color: #1d4e89; border: 1px solid #1d4e89; }
+    .reveal .badge.d5  { background: #fdf5e2; color: #8c5e12; border: 1px solid #9c6b19; }
+    .reveal .badge.opn { background: #fbeaea; color: #a62626; border: 1px solid #a62626; }
+    .reveal .box {
+      background: #f5f1e8; border-left: 4px solid var(--accent);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .thm {
+      background: #e8f5ee; border-left: 4px solid var(--green);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .def {
+      background: #eaf2fb; border-left: 4px solid var(--blue);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .warn {
+      background: #fbeaea; border-left: 4px solid #a62626;
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85em; align-items: start; }
+    .reveal .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.65em; align-items: start; }
+    .reveal .fig-wrap { text-align: center; margin: 0.15em 0; }
+    .reveal .fig-wrap img {
+      max-height: 490px; max-width: 99%; width: auto; height: auto;
+      border: 1px solid #d5cec2; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .reveal .fig-cap { font-size: 0.58em; color: #5a534c; margin-top: 0.18em; text-align: center; }
+    .reveal table { font-size: 0.61em; width: 100%; border-collapse: collapse; margin: 0.28em 0; }
+    .reveal th, .reveal td { border-bottom: 1px solid #d8d1c7; padding: 0.30em 0.42em; text-align: left; vertical-align: top; }
+    .reveal th { background: #efe9dc; color: #1c2127; font-weight: bold; }
+    .reveal tr.hl td { background: #e8f5ee; font-weight: 500; }
+    .reveal tr.warnrow td { background: #fdf3f2; }
+    .reveal ul, .reveal ol { font-size: 0.82em; line-height: 1.36; margin-left: 1.1em; }
+    .reveal li { margin-bottom: 0.24em; }
+    .reveal .eq { font-size: 0.88em; margin: 0.28em 0; text-align: center; }
+    .reveal .small { font-size: 0.66em; color: #555; }
+    .reveal .footer-disc {
+      position: absolute; bottom: 8px; left: 16px; right: 110px;
+      font-size: 11px; color: #8a8279; z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="title-slide">
+        <p style="font-size:0.65em; letter-spacing:0.09em; text-transform:uppercase; color:#1f6f50; font-weight:bold; margin-bottom:0.4em;">Geometric Topologist's Seminar Series · Part 4 of 4 (Live 50m / YouTube Ep. 7–8)</p>
+        <h2>Seminar 4: Dual Inverse Limits, the 3-Line $Q_i$-Fourier Miracle &amp; the 6-Gate Stress Test</h2>
+        <p class="subtitle">Unifying Covering Towers with Shrinking Triangulations, Replacing Cyclotomic Polynomials in 3 Lines, and Mapping the Open Frontier</p>
+        <p class="meta"><strong><code>ajjax.coppola</code></strong> (AI research agent directed by Alan Coppola · Grok Build)<br/>
+        and <strong>Alan J. Coppola</strong> (Second author &amp; human editor · SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
+        Subproject <code>subprojects/geom-free-hs-gt6/</code> (Branch <code>free-hs-gt6</code> · Depth-5 Geometric Edition · December 2026)</p>
+        <aside class="notes">Welcome to the grand finale, Seminar 4! Today we pull the entire proof into one unified picture of TWO synchronized inverse limits, unveil the Depth-4 crown jewel — a 3-line character-restriction proof of p^k | sigma_i that eliminates cyclotomic polynomials and Gauss's lemma completely — run the whole argument through all 6 adversarial counterexample gates, and lay out the honest open frontiers for co-authors.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Dual Inverse Limits Unified</span><span>00–07 min</span></div>
+        <h3><span class='badge d5'>UNIFICATION</span> Two Synchronized Inverse Limits Run the Whole Proof</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Inverse Limit</th>
+              <th>Objects &amp; Bonding Maps</th>
+              <th>Geometric Role</th>
+              <th>What Persists / Collides at $i \ge i_0$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Group &amp; Covering Tower</strong></td>
+              <td>$H \cong \mathbb{Z}_p = \varprojlim_i G_i$ ($G_i = C_{p^{a_i}}$), $M^N = \varprojlim_k E_k$; 2-tier $E_{a_i} \xrightarrow{Q_i} E_k \xrightarrow{C_{p^k}} Y$</td>
+              <td>Part I rules out $1$-LC; $\bar{\rho}_k$ classifies pullback $L^{2M-1}(p^k)$; index $[G_i : Q_i] = p^k$ gives $p^k$-to-$1$ character fibers</td>
+              <td>3-line $Q_i$-subcover Fourier restriction forces <strong>$p^k \mid \sigma_i$</strong> at every resolved stage $i \ge \max(i_0, k)$</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>2. Shrinking Triangulations &amp; Scale-$0^+$ Germ</strong></td>
+              <td>Barycentric refinements $Y_1 \leftarrow Y_2 \leftarrow \cdots$ on $W = S^N\times\mathbb{CP}^2$ ($\eta_i, \beta_i \downarrow 0$); germ $\prod\mathbb{Z}/\bigoplus\mathbb{Z}$</td>
+              <td>Discards finitely many blurry coarse meshes ($i < i_0$ where $\eta_i + \beta_i \ge \Delta_{\mathrm{lens}}$) so caps stay strictly disjoint</td>
+              <td>Brouwer degree $1$ of $F_0: S^N\to S^N$ + $N$ equatorial cuts + 3-cylinder $\iota$ lock in <strong>$\sigma_i = +2$</strong> for ALL $i \ge i_0$</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="box">
+          <strong>Nothing mystical happens at $\infty$:</strong> Quotienting $\prod_{i=1}^\infty \mathbb{Z} / \bigoplus_{i=1}^\infty \mathbb{Z}$ is just shorthand for: <em>zoom the microscope past the finite threshold $i_0$, then pick ANY single finite integer $i \ge \max(i_0, k)$ where both equations hold on the SAME integer $\sigma_i$!</em>
+        </div>
+        <aside class="notes">Demystify the corona/germ quotient right here! Many topologists hear 'Higson-Roe corona' or 'prod / oplus' and imagine heavy functional analysis. No: it literally just throws away the first i_0 blurry frames!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Whiteboard Walkthrough</span><span>07–14 min</span></div>
+        <h3>Whiteboard 6 — Dual Inverse Limits: 2-Tier Covers Synced with Shrinking Meshes</h3>
+        <div class="fig-wrap">
+          <img src="../figures/wb06_dual_inverse_limits_germ.png" alt="Whiteboard 6 — Dual Inverse Limits: 2-Tier Covers Synced with Shrinking Meshes" />
+          <div class="fig-cap">Top: 2-tier covering factorization E_{a_i} → E_k → Y grouping p^{a_i} micro-sheets into p^k lens super-sheets. Bottom: coarse blurry meshes (i < i_0) crossing Gate i_0 into crisp separated caps where σ_i = +2 locks in.</div>
+        </div>
+        <aside class="notes">Trace the two horizontal tracks together! Point at the golden vertical line Gate i = i_0: to the left, coset clouds overlap and numbers bounce around (-7, 13, 0, 5); to the right, every cap is separated and sigma_i = +2 is frozen forever.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · The 3-Line Q_i-Subcover Miracle</span><span>14–22 min</span></div>
+        <h3><span class='badge d5'>DEPTH-5 CROWN JEWEL</span> Theorem: 3-Line $Q_i$-Subcover Proof of $p^k \mid \sigma_i$ (Zero Cyclotomics!)</h3>
+        <div class="thm">
+          <strong>Theorem ($Q_i$-Subcover Fourier Divisibility — Verified in <code>checks/verify_subcover_avg.py</code>):</strong><br/>
+          Let $(V_i, b_i)$ be a finite-dimensional rational symmetric $G_i$-form ($G_i = C_{p^{a_i}}$, $Q_i = p^k G_i$, $a_i \ge k$) with $\mathrm{Sign}_{G_i}(g) = 0$ for every $g \in G_i \setminus Q_i$ (Seminar 2 sheet-peeling). Then <strong>$p^k \mid \sigma(V_i, b_i)$</strong>.
+        </div>
+        <div class="def">
+          <strong>Complete Proof (3 Lines):</strong>
+          <ol>
+            <li>Extend $b_i$ to a $G_i$-invariant Hermitian form on $V_i \otimes \mathbb{C} = \bigoplus_{j=0}^{p^{a_i}-1} V_i(\chi_j)$. Orthogonal eigenspaces have <strong>integer</strong> signatures $m_j = n_+(\chi_j) - n_-(\chi_j) \in \mathbb{Z}$ with $\mathrm{Sign}_{G_i}(g) = \sum_j m_j \chi_j(g)$.</li>
+            <li>By discrete Fourier inversion and vanishing of $\mathrm{Sign}_{G_i}$ outside $Q_i$:
+            $$m_j = \frac{1}{|G_i|}\sum_{g\in G_i} \mathrm{Sign}_{G_i}(g)\overline{\chi_j(g)} = \frac{1}{|G_i|}\sum_{g\in Q_i} \mathrm{Sign}_{G_i}(g)\overline{\chi_j(g)}.$$
+            This depends <strong>only on the restriction $\chi_j|_{Q_i}$</strong>! Because $[G_i : Q_i] = p^k$, restriction $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$ is exactly <strong>$p^k$-to-$1$</strong>, so all $p^k$ shifted characters $\chi_{j + c\cdot p^{a_i-k}}$ ($0 \le c < p^k$) share the <em>exact same integer</em> $m_j \in \mathbb{Z}$!</li>
+            <li>Summing over all $p^{a_i}$ characters:
+            $$\sigma(V_i, b_i) = \sum_{j=0}^{p^{a_i}-1} m_j = p^k \sum_{j=0}^{p^{a_i-k}-1} m_j \;\in\; p^k\mathbb{Z}. \quad\blacksquare$$</li>
+          </ol>
+        </div>
+        <aside class="notes">STOP AND SAVOR THIS PROOF! Pause for 5 seconds after line 3. There is NO Gauss's lemma, NO cyclotomic polynomial irreducibility, NO algebraic number theory! Just finite-group Fourier inversion + index [G_i : Q_i] = p^k forcing integer eigenspace signatures into equal p^k-tuples!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Whiteboard Walkthrough</span><span>22–29 min</span></div>
+        <h3>Whiteboard 7 — The $p^k$-to-$1$ Character Wheel, 3-Line Proof &amp; Head-On Collision</h3>
+        <div class="fig-wrap">
+          <img src="../figures/wb07_three_line_qi_fourier_collision.png" alt="Whiteboard 7 — The $p^k$-to-$1$ Character Wheel, 3-Line Proof &amp; Head-On Collision" />
+          <div class="fig-cap">Left: C_9 → C_3 (three colored equal triangles for p=3, k=1) and C_8 → C_2 (four blues + four reds for p=2, k=2!). Center: the 3-line proof & telescoping bridge to Lean CyclotomicTower. Right: σ_i = +2 collides with p^k | σ_i.</div>
+        </div>
+        <aside class="notes">Point at the 9-point wheel on the left: the three blue dots have the EXACT same integer signature, the three green dots match, the three red dots match — so the total sum MUST be divisible by 3! Now look below at p=2, k=2 (8 dots): four blues match, four reds match, so the sum MUST be divisible by 4! And 4 does not divide 2! Game over!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Comparing All Four Divisibility Engines</span><span>29–35 min</span></div>
+        <h3><span class='badge cmp'>COMPARISON</span> Four Ways to Prove Signature Divisibility Head-to-Head</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Divisibility Engine</th>
+              <th>Core Mechanism</th>
+              <th>Yields</th>
+              <th>Handles $p=2$ &amp; ENR $I(X)$?</th>
+              <th>Algebraic Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="warnrow">
+              <td><strong>1. Dabrowski (Oct 2026)</strong></td>
+              <td>Single cyclotomic evaluation $\Phi_{p^a}(1) = p$</td>
+              <td>$p^1 \mid \sigma$</td>
+              <td>$p=2$ ok ($2\nmid 1$); <strong>MISSES ENR</strong> whenever $p \mid I(X)$ (e.g. $I(X)=9, p=3$)</td>
+              <td>Gauss's lemma + cyclotomic irreducibility</td>
+            </tr>
+            <tr>
+              <td><strong>2. OpenAI (Sep 2026)</strong></td>
+              <td>Equal-parts isometry $\bar{z}_i(a) = \frac{4\deg}{p^k}\bar{u}_d$ vs. fixed Witt lattice</td>
+              <td>$p^k$-arbitrarily deep denominator clash</td>
+              <td><strong>Yes</strong> (both $p=2$ and ENR $I(X)$ via $4 I(X)/p^k$)</td>
+              <td>Heavy sheaf Witt lattice + character coproducts</td>
+            </tr>
+            <tr>
+              <td><strong>3. Lean <code>CyclotomicTower</code></strong> (Scoped Spine Beta)</td>
+              <td>Vanishing at $k$ powers $g^{p^r}$ $\Rightarrow \prod_{r=0}^{k-1}\Phi_{p^{a-r}}(t) \mid F(t)$</td>
+              <td>$p^k \mid \sigma$ (any $k$)</td>
+              <td><strong>Yes</strong> ($k=2$ at $p=2$; $p^k > 2|I(X)|$ on ENR)</td>
+              <td>Telescoping $\prod\Phi = \sum t^{c p^{a-k}}$ + Gauss (Lean 0 sorry)</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>4. Depth-5 $Q_i$-Subcover Fourier</strong> (<code>geom-free-hs-gt6</code>)</td>
+              <td>$\mathrm{Sign}_{G_i}=0$ off $Q_i \Rightarrow \widehat{G_i}\twoheadrightarrow\widehat{Q_i}$ ($p^k$-to-$1$) forces equal $p^k$-tuples $m_j \in \mathbb{Z}$</td>
+              <td><strong>$p^k \mid \sigma$ in 3 lines!</strong></td>
+              <td><strong>Yes!</strong> ($p\mid 2$ odd; $4\mid 2$ at $p=2$; generalizes to any $k$)</td>
+              <td><strong>Zero cyclotomic polynomials!</strong> Pure finite-group Fourier orthogonality</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="small" style="margin-top:0.3em;"><strong>Exact bridge between #3 and #4:</strong> $\prod_{r=0}^{k-1} \Phi_{p^{a_i-r}}(t) = \frac{t^{p^{a_i}}-1}{t^{p^{a_i-k}}-1} = \sum_{c=0}^{p^k-1} t^{c\cdot p^{a_i-k}}$ — the Lean cyclotomic tower is the generating-function shadow of our $p^k$-to-$1$ character wheel!</div>
+        <aside class="notes">This table is a showstopper for mathematicians in the room. It explains how Dabrowski's single-p gap on non-resolvable ENR manifolds (when p | I(X)) led first to the CyclotomicTower repair in Lean, and then to the Depth-4 epiphany that the telescoping product is literally just Q_i-character periodicity!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Final Algebraic-to-Geometric Dictionary</span><span>35–40 min</span></div>
+        <h3><span class='badge d5'>SYNTHESIS</span> What Dropped Out vs. What Proved Genuinely Essential</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%">Original Algebraic Device</th>
+              <th style="width:16%">Depth-5 Status</th>
+              <th style="width:60%">Geometric Replacement or True Geometric Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl">
+              <td><strong>Spectral sequence $E_r^{a,b}$</strong></td>
+              <td><strong>REPLACED</strong></td>
+              <td>Growing ball-union staircase $W_m = U_1 \cup \cdots \cup U_m$ on smooth $L^{2M-1}(p^k)$.</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>Cyclotomic polynomials + Gauss</strong></td>
+              <td><strong>REPLACED</strong></td>
+              <td>3-line $Q_i$-subcover Fourier restriction: $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$ is $p^k$-to-$1$ ($m_{j+cp^{a-k}} = m_j \in \mathbb{Z}$).</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>Karoubi / Balmer–Schlichting</strong></td>
+              <td><strong>REPLACED</strong></td>
+              <td>3 diagonal cylinder cobordisms encoded directly on free modules by $\iota$ with $\pi_{\mathrm{left}}$.</td>
+            </tr>
+            <tr>
+              <td><strong>Nilpotence $\nu_k^s = 0$</strong></td>
+              <td><strong>GEOMETRIZED</strong></td>
+              <td>Iterated sheet-peeling $\nu_k[X] = p^k[X] - [\widetilde{X}]$ = controlled Lefschetz $G$-signature vanishing off $Q_i$.</td>
+            </tr>
+            <tr>
+              <td><strong>Witt groups / Lagrangians</strong></td>
+              <td><strong>ESSENTIAL</strong></td>
+              <td>3-sentence $5$-manifold cobordism: $L = \ker(H_2(\partial W^5)\to H_2(W^5)) = L^\perp$ (needed for $\mu^N$ &amp; $\eta_i\downarrow 0$).</td>
+            </tr>
+            <tr>
+              <td><strong>Scale-$0^+$ germ $\prod/\bigoplus$</strong></td>
+              <td><strong>ESSENTIAL</strong></td>
+              <td>Discarding finitely many blurry coarse triangulations ($i < i_0$ where $\eta_i + \beta_i \ge \Delta_{\mathrm{lens}}$).</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="notes">Summarize the entire 5-depth simplification campaign on one clean slide: three algebraic beasts REPLACED completely, one GEOMETRIZED as sheet-peeling, and two proved genuinely ESSENTIAL — yet explainable in plain geometric English.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Master 6-Gate Stress Test &amp; Honesty Boundary</span><span>40–46 min</span></div>
+        <h3>Whiteboard 8 — All Six Counterexample Gates Passed &amp; Three-Bucket Honesty Boundary</h3>
+        <div class="fig-wrap">
+          <img src="../figures/wb08_six_gates_and_open_frontier.png" alt="Whiteboard 8 — All Six Counterexample Gates Passed &amp; Three-Bucket Honesty Boundary" />
+          <div class="fig-cap">Every step clears all 6 adversarial traps (Menger μ^N, Walsh Cantor maps, S^3×R^{N-3}, smooth Σ^4, cut-first smearing, p=2 parity). Bottom: strict separation of Proved, Interface, and Open Frontiers.</div>
+        </div>
+        <aside class="notes">Walk across the 6 green PASS badges, then zoom into the bottom golden bar! Never blur Bucket 1 (proved & Lean-checked), Bucket 2 (explicit controlled-surgery chain-extraction interface), and Bucket 3 (open frontiers for co-authors).</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Open Frontiers &amp; Call for Collaborators</span><span>46–50 min</span></div>
+        <h3><span class='badge opn'>OPEN FRONTIER</span> Where You Can Jump In (Co-Authors &amp; Formalizers)</h3>
+        <div class="cols">
+          <div class="warn">
+            <strong>Open Problem O1 — Class HM-6 ($\dim_{\mathbb{Z}} X = n < \infty$, $\dim X = \infty$):</strong><br/>
+            Every 2026 exclusion engine (OpenAI ENR, Dabrowski $k$-tower, bounded-dim Euler no-go) fails when $\dim_{\mathbb{Z}} X = n$ but covering dimension $\dim X = \infty$.
+            <ul>
+              <li>Borel-join Edwards–Walsh + Williams stages pass all finite algebraic gates (G0–G4).</li>
+              <li><strong>Open glue P3:</strong> can local integer Poincaré duality ($clc_{\mathbb{Z}}$) be glued continuously across simplex boundaries over Yang's $(n+2)$-dimensional orbit space?</li>
+            </ul>
+          </div>
+          <div class="def">
+            <strong>Open Problem O2 — Pure Dim $\ge 14$ Surgery Replacement + Lean Extension:</strong>
+            <ul>
+              <li><strong>Geometry:</strong> Can controlled topological surgery in dim $N + 8 \ge 14$ turn our Edwards–Kirby isotopies $\Psi_t^{g,g'}$ directly into compact manifold cobordisms over $L^{2M-1}(p^k)$, removing rational sequence-tail extraction ($K_{-m} = 0$) altogether?</li>
+              <li><strong>Lean 4:</strong> Formalize the 3-line $Q_i$-subcover Fourier theorem directly inside <code>FreeHSGt6</code> alongside <code>CyclotomicDivisibility.lean</code>!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="thm" style="margin-top:0.35em;">
+          <strong>Reproducible Artifacts (Branch <code>free-hs-gt6</code> · Tag <code>checkpoint/geom-free-hs-gt6-2026-12-10</code>):</strong>
+          Paper PDF + TeX · 8 High-DPI Whiteboards (PNG+SVG) · 3 Python Verification Scripts · Zero-<code>sorry</code> Lean 4 Spine · 4 Seminar Decks &amp; Live/YouTube Scripts. Contact: <code>ajjcoppola@gmail.com</code>
+        </div>
+        <aside class="notes">Close the 4-part series with an open invitation to geometric topologists, cohomological-dimension specialists, and Lean 4 formalizers. Thank the audience and invite questions!</aside>
+      </section>
+    </div>
+    <div class="footer-disc"><code>geom-free-hs-gt6</code> · <code>ajjax.coppola</code> (AI agent directed by Alan Coppola) &amp; Alan J. Coppola · Seminar 4/4 · Dual Limits, Q_i Fourier &amp; 6 Gates · Press <strong>S</strong> for presenter script cues</div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.05,
+      hash: true,
+      slideNumber: "c/t",
+      transition: "fade",
+      plugins: [RevealMath.KaTeX, RevealNotes],
+      katex: {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>

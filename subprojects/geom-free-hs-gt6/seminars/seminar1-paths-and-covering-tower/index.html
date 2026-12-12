@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<!-- Authorship: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, ajjcoppola@gmail.com). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seminar 1 — Five Paths to Hilbert–Smith & the Covering-Tower Wall</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --r-main-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --r-heading-font: "Iowan Old Style", Palatino, Georgia, serif;
+      --r-main-color: #1c2127;
+      --accent: #8b3222;
+      --blue: #1d4e89;
+      --green: #1f6f50;
+      --gold: #9c6b19;
+      --purple: #5b3e85;
+    }
+    .reveal { font-size: 24px; background: #fcfbf7; }
+    .reveal .slides { text-align: left; }
+    .reveal h1, .reveal h2, .reveal h3 { color: var(--accent); text-transform: none; line-height: 1.16; }
+    .reveal h2 { font-size: 1.50em; }
+    .reveal h3 { font-size: 1.18em; margin-bottom: 0.30em; }
+    .reveal .title-slide { text-align: center; }
+    .reveal .subtitle { color: #47413b; font-size: 0.84em; margin-top: 0.25em; }
+    .reveal .meta { color: #635c55; font-size: 0.64em; margin-top: 0.75em; line-height: 1.45; }
+    .reveal .act-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.52em; letter-spacing: 0.07em; text-transform: uppercase;
+      color: #6b635b; border-bottom: 1.5px solid #dfd8cc; padding-bottom: 0.20em; margin-bottom: 0.42em;
+    }
+    .reveal .badge {
+      display: inline-block; padding: 0.08em 0.48em; border-radius: 3px;
+      font-size: 0.58em; font-weight: bold; margin-right: 0.35em; vertical-align: middle;
+      letter-spacing: 0.03em;
+    }
+    .reveal .badge.unc { background: #e8f5ee; color: #1f6f50; border: 1px solid #1f6f50; }
+    .reveal .badge.cmp { background: #eaf2fb; color: #1d4e89; border: 1px solid #1d4e89; }
+    .reveal .badge.d5  { background: #fdf5e2; color: #8c5e12; border: 1px solid #9c6b19; }
+    .reveal .badge.opn { background: #fbeaea; color: #a62626; border: 1px solid #a62626; }
+    .reveal .box {
+      background: #f5f1e8; border-left: 4px solid var(--accent);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .thm {
+      background: #e8f5ee; border-left: 4px solid var(--green);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .def {
+      background: #eaf2fb; border-left: 4px solid var(--blue);
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .warn {
+      background: #fbeaea; border-left: 4px solid #a62626;
+      padding: 0.42em 0.70em; margin: 0.35em 0; font-size: 0.82em;
+    }
+    .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85em; align-items: start; }
+    .reveal .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.65em; align-items: start; }
+    .reveal .fig-wrap { text-align: center; margin: 0.15em 0; }
+    .reveal .fig-wrap img {
+      max-height: 490px; max-width: 99%; width: auto; height: auto;
+      border: 1px solid #d5cec2; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .reveal .fig-cap { font-size: 0.58em; color: #5a534c; margin-top: 0.18em; text-align: center; }
+    .reveal table { font-size: 0.61em; width: 100%; border-collapse: collapse; margin: 0.28em 0; }
+    .reveal th, .reveal td { border-bottom: 1px solid #d8d1c7; padding: 0.30em 0.42em; text-align: left; vertical-align: top; }
+    .reveal th { background: #efe9dc; color: #1c2127; font-weight: bold; }
+    .reveal tr.hl td { background: #e8f5ee; font-weight: 500; }
+    .reveal tr.warnrow td { background: #fdf3f2; }
+    .reveal ul, .reveal ol { font-size: 0.82em; line-height: 1.36; margin-left: 1.1em; }
+    .reveal li { margin-bottom: 0.24em; }
+    .reveal .eq { font-size: 0.88em; margin: 0.28em 0; text-align: center; }
+    .reveal .small { font-size: 0.66em; color: #555; }
+    .reveal .footer-disc {
+      position: absolute; bottom: 8px; left: 16px; right: 110px;
+      font-size: 11px; color: #8a8279; z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="title-slide">
+        <p style="font-size:0.65em; letter-spacing:0.09em; text-transform:uppercase; color:#1f6f50; font-weight:bold; margin-bottom:0.4em;">Geometric Topologist's Seminar Series · Part 1 of 4 (Live 50m / YouTube Ep. 1–2)</p>
+        <h2>Seminar 1: Five Paths to Hilbert–Smith &amp; the Covering-Tower Wall</h2>
+        <p class="subtitle">Why Free $p$-Adic Actions ($N \ge 6$) Cut Straight Through the Algebra — and Why Covering Lifts Alone Stop at the Menger Sponge</p>
+        <p class="meta"><strong><code>ajjax.coppola</code></strong> (AI research agent directed by Alan Coppola · Grok Build)<br/>
+        and <strong>Alan J. Coppola</strong> (Second author &amp; human editor · SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
+        Subproject <code>subprojects/geom-free-hs-gt6/</code> (Branch <code>free-hs-gt6</code> · Depth-5 Geometric Edition · December 2026)</p>
+        <aside class="notes">Welcome to Seminar 1 of 4. Hook the audience immediately: Hilbert's 5th problem for locally compact groups reduces to a single bizarre question — can the p-adic integers act faithfully on a manifold? In autumn 2026, two massive signature preprints appeared (OpenAI and Dabrowski). Today we compare all five historical and 2026 paths side-by-side, then prove Part I completely by hand: the orbit space is nowhere 1-LC, and see exactly why the Menger sponge forces Part II.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · The Problem &amp; Honesty Frame</span><span>00–05 min</span></div>
+        <h3>The Question: Can Cantor Dust Act Smoothly-Enough on $\mathbb{R}^N$?</h3>
+        <div class="thm">
+          <strong>Theorem (Scoped Free $N \ge 6$ Exclusion):</strong> Let $p$ be a prime and $N \ge 6$. No connected Hausdorff topological $N$-manifold without boundary admits a continuous <strong>free</strong> action of the $p$-adic integers $\mathbb{Z}_p = \varprojlim_k \mathbb{Z}/p^k\mathbb{Z}$.
+        </div>
+        <div class="cols">
+          <div class="box">
+            <strong>Why scope to FREE actions in $N \ge 6$?</strong>
+            <ul>
+              <li>Eliminates fixed-point singularities (Newman charts still handle the general case, but hide the core clash).</li>
+              <li>Eliminates 4-manifold surgery pathologies while keeping the <em>full geometric heart</em> of Hilbert–Smith.</li>
+              <li>Lets a geometric topologist follow every step with covering spaces, inverse limits, and 5-manifold cobordism.</li>
+            </ul>
+          </div>
+          <div class="warn">
+            <strong>Candor Rule (Up Front, Always):</strong>
+            <ul>
+              <li>We do <strong>not</strong> claim an unreviewed standalone proof of the full classical Hilbert–Smith conjecture.</li>
+              <li>Part I, pullback lens maps, sheet-peeling, 3-cylinder $\iota$, and 3-line $Q_i$ Fourier are proved &amp; verified.</li>
+              <li>The shrinking-mesh chain extraction interface (<code>SingleLensPoincareTailSpec</code>) is flagged explicitly.</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">Set the Pólya tone right away. State the theorem clearly, explain why free N >= 6 is the cleanest laboratory in geometric topology, and put the honesty boundary on slide 2 so no mathematician thinks we are overselling.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Comparing All Five Paths</span><span>05–12 min</span></div>
+        <h3>Whiteboard 1 — Five Paths to Hilbert–Smith (1960–2026)</h3>
+        <div class="fig-wrap">
+          <img src="../figures/wb01_roadmap_comparing_paths.png" alt="Whiteboard 1 — Five Paths to Hilbert–Smith (1960–2026)" />
+          <div class="fig-cap">Walk left-to-right: each layer of algebraic machinery in OpenAI &amp; Dabrowski was built to clear a specific geometric trap. Depth-5 geometry keeps only what survives all six traps.</div>
+        </div>
+        <aside class="notes">PAUSE on this whiteboard for 3 full minutes. In YouTube mode, zoom column by column from Pardon (2013) to Depth-5 Geometry. Emphasize: comparing paths is not gossip — it reveals WHY every algebraic widget exists!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · Path Comparison Table</span><span>12–18 min</span></div>
+        <h3><span class='badge cmp'>COMPARISON</span> Master Table: Five Paths Compared Head-to-Head</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Path / Paper</th>
+              <th>Scope</th>
+              <th>Core Geometric Engine</th>
+              <th>Algebraic / Formal Load</th>
+              <th>Signature / Divisibility Mechanism</th>
+              <th>Sharpest Gate / Limitation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Pardon (2013)</strong></td>
+              <td>$N = 3$ (faithful)</td>
+              <td>Minimal surface $F^2 \subset M^3$ + Nielsen realization</td>
+              <td>Pure 3D topology; zero $L$-theory</td>
+              <td>Mapping class group obstruction (no signature)</td>
+              <td><strong>Breaks at $N \ge 4$:</strong> smooth $\Sigma^4$ has 3 fixed pts</td>
+            </tr>
+            <tr>
+              <td><strong>2. OpenAI (Sep 2026)</strong></td>
+              <td>All finite $N$</td>
+              <td>Odd-sphere $S^d$ chart + Serre finiteness telescope</td>
+              <td>Heavy: sheaf Witt lattice, Balmer–Walter, dense doubling (no Lean)</td>
+              <td>Equal parts $4/p^k$ vs. fixed denominator lattice</td>
+              <td>Unrefereed; high categorical barrier to human read</td>
+            </tr>
+            <tr>
+              <td><strong>3. Dabrowski (Oct 2026)</strong></td>
+              <td>All finite $N$</td>
+              <td>Euclidean chart + PL dual cells on $S^N \times \mathbb{CP}^2$</td>
+              <td>238 Lean modules; Karoubi completion, NegK, $\Phi_{p^a}$</td>
+              <td>Single-$p$ divisibility $\Phi_{p^a}(1) = p \mid \sigma = 1$</td>
+              <td>Single-$p$ fails on ENR HM-5 whenever $p \mid I(X)$</td>
+            </tr>
+            <tr>
+              <td><strong>4. Scoped Spine Beta</strong> (Dec 7)</td>
+              <td>Free $\mathbb{Z}_p$, $N \ge 6$</td>
+              <td>Two-mode Fourier–Haar lens map $\mathcal{F}_k$ + $S^N\times\mathbb{CP}^2$</td>
+              <td>No Karoubi/B–S; Čech–MV SS + 750-LOC Lean (0 sorry)</td>
+              <td>Cyclotomic tower $\prod \Phi_{p^{a-r}}(1) = p^k \mid 2$</td>
+              <td>Still invokes spectral sequences &amp; Gauss's lemma</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>5. Depth-5 Geometry</strong> (<code>geom-free-hs-gt6</code>)</td>
+              <td>Free $\mathbb{Z}_p$, $N \ge 6$</td>
+              <td>Covering tower + pullback $L^{2M-1}(p^k)$ + shrinking $\eta_i\downarrow 0$</td>
+              <td><strong>NO SS, NO cyclotomics, NO Karoubi</strong> (3-sentence Witt)</td>
+              <td>Sheet-peeling $\nu_k^s=0$ + 3-cyl $\iota$ + <strong>3-line $Q_i$ Fourier</strong></td>
+              <td>Explicit classical $\eta_i\downarrow 0$ chain-extraction interface</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="notes">This table is the intellectual backbone of the whole 4-part seminar series. Point out how Row 2 and Row 3 are cousins in the same 'integrality vs p-divisibility' family, how Row 4 stripped out Karoubi completion and fixed p=2 and ENR Quinn index, and how Row 5 (our 5-depth simplification) eliminated spectral sequences AND cyclotomic polynomials!</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act I · What Five Sherlock Depths Fixed</span><span>18–22 min</span></div>
+        <h3><span class='badge d5'>AUDIT</span> Catching Our Own Bugs: Template <code>9d15</code> vs. Depth-5 Spine</h3>
+        <p class="small">Real math research (especially AI-assisted!) shows its own mistakes openly. Depth 1 caught four serious defects in our earlier <code>9d15</code> draft:</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%">Component</th>
+              <th style="width:36%">Defect in Earlier <code>9d15</code> Template</th>
+              <th style="width:42%">Depth-5 Geometric Correction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="warnrow">
+              <td><strong>Covering-tower diagram</strong></td>
+              <td>Reversed dimensions: drew chart $\mathbb{R}^{N+2}$ vs. $\dim(M)\le N$ and called $M$ smooth.</td>
+              <td>Closed slice $s_\infty : U \hookrightarrow \mathbb{R}^N \subset M^N$ forces $N+2 = \dim_{\mathbb{Z}}(U) \le N$ on topological $M^N$.</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>Lens-filtration diagram</strong></td>
+              <td>Had deck group $g$ acting on the <em>base</em> $L^{2M-1}(p^k)$ and called $\nu$ a degree $-1$ map.</td>
+              <td>$C_{p^k}$ acts freely <em>upstairs</em> on $S^{2M-1}$; $\bar{\rho}_k$ classifies the strict pullback cover $Z^+/(p^k H) \to Z^+/H$.</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>Lagrangian diagram</strong></td>
+              <td>Wrote a $2\times 4$ matrix and claimed $\operatorname{diag}(+1,-1)$ had signature $+1$!</td>
+              <td>Exact $4\times 2$ free-module map $\iota$ = three diagonal cylinder cobordisms canceling oscillation to $0$ and doubling average to $+2$.</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>Controlled $L$-theory claim</strong></td>
+              <td>Claimed "zero controlled $L$-theory required."</td>
+              <td>Honest boundary: shrinking meshes $\eta_i \downarrow 0$ form an inverse system of triangulations whose chain extraction is marked explicitly.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="box"><strong>Lesson for AI-assisted math:</strong> Never trust AI-generated image pixels for equations or arrows — generate diagrams programmatically from verified equations and audit every single pixel!</div>
+        <aside class="notes">Audiences LOVE intellectual honesty. Showing the exact bugs we caught in 9d15 immediately establishes credibility and sets up our AI-video recommendation later: never let image-gen AI hallucinate math diagrams.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Part I: Covering Towers</span><span>22–28 min</span></div>
+        <h3><span class='badge unc'>UNCONDITIONAL</span> The Inverse-Limit Covering Tower $M^N \cong \varprojlim E_k$</h3>
+        <p>Suppose $\mathbb{Z}_p$ acts <strong>freely and continuously</strong> on a connected Hausdorff $N$-manifold $M^N$. Every open subgroup $p^k\mathbb{Z}_p$ gives a Hausdorff quotient $E_k := M^N/(p^k\mathbb{Z}_p)$ and an unbranched regular $p^k$-sheeted covering map:</p>
+        <div class="eq">$$r_k : E_k = M^N/(p^k\mathbb{Z}_p) \longrightarrow Y = M^N/\mathbb{Z}_p, \qquad \pi_k : E_{k+1} \xrightarrow{\;p:1\;} E_k.$$</div>
+        <div class="thm">
+          <strong>Proposition (Coherent Sections $\Rightarrow$ Closed Cantor Slice):</strong> If a connected open set $U \subset Y$ admits compatible continuous sections $s_k : U \to E_k$ ($r_k\circ s_k = \mathrm{id}_U$, $\pi_k \circ s_{k+1} = s_k$), then
+          $$s_\infty := \varprojlim_k s_k : U \longrightarrow \varprojlim_k E_k \cong M^N$$
+          is a <strong>closed topological embedding</strong> into $q^{-1}(U) \subset M^N$, and $q^{-1}(U) \cong U \times \mathbb{Z}_p$.
+        </div>
+        <ul>
+          <li><strong>3-line proof:</strong> For each $u \in U$, the nested compact coset fibers $C_k(u) = q_k^{-1}(s_k(u))$ shrink to a unique point $s_\infty(u)$ by Cantor's intersection theorem ($\bigcap_k p^k\mathbb{Z}_p = \{0\}$).</li>
+          <li>Compactness of $p^k\mathbb{Z}_p$ makes $q_k$ closed, so $s_\infty$ is continuous; $q \circ s_\infty = \mathrm{id}_U$ makes it a closed embedding!</li>
+        </ul>
+        <aside class="notes">Walk through this slowly. A first-year graduate student can verify every word. Note the beauty of Cantor's intersection theorem turning coherent finite-cover lifts into an honest closed topological slice inside a Euclidean chart.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Whiteboard Walkthrough</span><span>28–35 min</span></div>
+        <h3>Whiteboard 2 — Covering Tower, Closed Cantor Slice &amp; the Menger Wall</h3>
+        <div class="fig-wrap">
+          <img src="../figures/wb02_covering_tower_cantor_slice.png" alt="Whiteboard 2 — Covering Tower, Closed Cantor Slice &amp; the Menger Wall" />
+          <div class="fig-cap">Left: stacked p^k-sheeted covers with lifted sections s_k. Middle: closed slice s_∞(U) inside R^N crashing Yang's N+2 against N. Right: why Menger μ^N survives Part I.</div>
+        </div>
+        <aside class="notes">Point directly to the red slice inside the Cantor stack in Panel B. Say aloud: 'If Y were 1-LC at even ONE point, every loop in U contracts in V, every finite cover trivializes coherently over U, and U embeds as a closed subset of R^N. Then dim_Z(U) <= N. But C. T. Yang proved in 1960 that dim_Z(U) = N + 2!'</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act II · Part I Theorem &amp; Proof</span><span>35–40 min</span></div>
+        <h3><span class='badge unc'>UNCONDITIONAL</span> Theorem: $Y = M^N/\mathbb{Z}_p$ Is Nowhere $1$-LC</h3>
+        <div class="thm">
+          <strong>Theorem (Nowhere $1$-LC — Lean 4 <code>U1Nowhere1LC.lean</code>, 0 sorry):</strong>
+          <ol>
+            <li>The orbit space $Y = M^N/\mathbb{Z}_p$ fails semilocal simple connectivity ($1$-LC) at <em>every</em> point $y_0 \in Y$.</li>
+            <li>Every nonempty connected open set $U \subset Y$ carries a nontrivial unbranched $p$-sheeted covering.</li>
+          </ol>
+        </div>
+        <div class="cols">
+          <div class="def">
+            <strong>4-Step Deduction:</strong>
+            <ol>
+              <li>Assume $1$-LC at $y_0$: find $y_0 \in U \subset V$ with $\pi_1(U) \to \pi_1(V)$ trivial.</li>
+              <li>Shrink $U$ so $q^{-1}(U)$ lies inside an open Euclidean chart $\mathbb{R}^N \subset M^N$ (possible since $\mathbb{Z}_p$-orbits are compact and we can pass to a small open subgroup $H = p^j\mathbb{Z}_p$).</li>
+              <li>Covering-space lifting gives compatible sections $s_k : U \to E_k$, hence $s_\infty : U \hookrightarrow \mathbb{R}^N$.</li>
+              <li>Monotonicity of $\dim_{\mathbb{Z}}$ on closed subsets: $N + 2 = \dim_{\mathbb{Z}}(U) \le \dim_{\mathbb{Z}}(\mathbb{R}^N) = N \Rightarrow \bot$.</li>
+            </ol>
+          </div>
+          <div class="box">
+            <strong>Binghamton Lineage Note:</strong><br/>
+            C. T. Yang (1960), Bredon–Raymond–Williams (1961), and Coppola (1980) showed that the $+2$ jump in $\dim_{\mathbb{Z}}(M/\mathbb{Z}_p) = N + 2$ sits <em>purely in $p$-torsion</em> (over $\mathbb{Q}$, transfer forces $\dim_{\mathbb{Q}}(Y) = N$!).<br/><br/>
+            Part I weaponizes that $+2$ jump directly via covering spaces — before touching a single quadratic form!
+          </div>
+        </div>
+        <aside class="notes">Highlight the Binghamton historical thread: over Q, p-adic transfer forces dim_Q(Y) = N. The Yang N+2 jump is pure p-torsion, and covering-space lifts catch it immediately.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Sharpness Comparison</span><span>40–46 min</span></div>
+        <h3><span class='badge cmp'>COMPARISON</span> Why Covering Towers Alone Cannot Finish: Five Test Spaces</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Test Space $X$</th>
+              <th>Free $\mathbb{Z}_p$ Action?</th>
+              <th>Orbit Space $Y = X/\mathbb{Z}_p$</th>
+              <th>What Part I Sees</th>
+              <th>Missing Ingredient Needed for Part II</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Walsh Cantor map</strong> $M^N \to \mathbb{R}^N$ (1976)</td>
+              <td>No (non-group light-open Cantor map)</td>
+              <td>$\mathbb{R}^N$ (locally contractible, $1$-LC!)</td>
+              <td><strong>Sharply separated!</strong> $\mathbb{Z}_p$-orbits are nowhere $1$-LC</td>
+              <td>Already ruled out by Part I alone</td>
+            </tr>
+            <tr class="warnrow">
+              <td><strong>Menger sponge $\mu^N$</strong> ($N \ge 6$)</td>
+              <td><strong>YES!</strong> (Bestvina / Dranishnikov)</td>
+              <td>Nowhere $1$-LC, $\dim_{\mathbb{Z}}(\mu^N/\mathbb{Z}_p) = N+2$</td>
+              <td><strong>Indistinguishable from $M^N$!</strong> ($\mu^N$ is $LC^{N-1}$, $\dim_{\mathbb{Z}}=N$)</td>
+              <td><strong>Local degree-$N$ Poincaré self-duality</strong> ($\mu^N$ has none!)</td>
+            </tr>
+            <tr>
+              <td><strong>Raymond $clc^1_{\mathbb{F}_p}$</strong> (1961)</td>
+              <td>Applies to $M^N/\mathbb{Z}_p$</td>
+              <td>Trivializes $r_k$ on <em>shrinking</em> $U_1 \supsetneq U_2 \supsetneq \cdots$</td>
+              <td>Intersection $\bigcap_k U_k = \{y_0\}$ has empty interior — no slice!</td>
+              <td>Needs uniform finite scale $\Delta_{\mathrm{lens}} > 0$ (Seminar 2)</td>
+            </tr>
+            <tr>
+              <td><strong>Cylinder $S^3 \times \mathbb{R}^{N-3}$</strong></td>
+              <td>Admits free $C_{p^k}$ for every $k$</td>
+              <td>$L^3(p^k) \times \mathbb{R}^{N-3}$ ($1$-LC!)</td>
+              <td>Shows finite $C_{p^k}$ alone cannot contradict $1$-LC at $\infty$</td>
+              <td>Chart reduction inside $\mathbb{R}^N$ + Brouwer deg $1$ of $F_0$</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>Manifold $M^N$</strong> ($N \ge 6$)</td>
+              <td><strong>Target: NO</strong></td>
+              <td>Nowhere $1$-LC; $\dim(Y)$ could even be $\infty$!</td>
+              <td>Part I forbids naive ball covers directly on $Y$</td>
+              <td><strong>Export mod-$p^k$ cover to smooth $L^{2M-1}(p^k)$ + Signature!</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="notes">Spend real time on row 2 (Menger mu^N). This is the single sharpest pedagogical insight in the whole field: ANY argument using only covering spaces, local connectivity LC^{N-1}, and cohomological dimension dim_Z = N MUST FAIL, because Menger mu^N satisfies ALL of them and DOES carry a free Z_p-action! That proves geometrically why Part II MUST use local Poincaré duality.</aside>
+      </section>
+
+      <section>
+        <div class="act-bar"><span>Act III · Bridge to Seminar 2</span><span>46–50 min</span></div>
+        <h3>Takeaway &amp; Cliffhanger for Seminar 2</h3>
+        <div class="cols">
+          <div class="thm">
+            <strong>What We Proved Today:</strong>
+            <ul>
+              <li>Five proof paths mapped; every algebraic tool tied to a concrete geometric trap.</li>
+              <li><strong>Part I complete:</strong> $Y = M^N/\mathbb{Z}_p$ is nowhere $1$-LC (inverse-limit Cantor slice $s_\infty : U \hookrightarrow \mathbb{R}^N$ vs. Yang $N+2$).</li>
+              <li><strong>Menger $\mu^N$ barrier:</strong> proves local Poincaré self-duality (signature) is unavoidable in Part II.</li>
+            </ul>
+          </div>
+          <div class="def">
+            <strong>The Cliffhanger for Seminar 2:</strong><br/>
+            We just proved $Y = M^N/\mathbb{Z}_p$ is wild everywhere — nowhere $1$-LC, possibly infinite covering dimension! So how on earth can we do finite ball-cover excision?<br/><br/>
+            <strong>Next time:</strong> Gaussian coset bumps + Haar character averaging build a <em>strict pullback square</em> exporting wild $Z^+/H$ onto a smooth compact lens space $L^{2M-1}(p^k)$ — and ball-by-ball <strong>sheet-peeling</strong> replaces spectral sequences!
+          </div>
+        </div>
+        <aside class="notes">End on a crisp cliffhanger. In live seminar mode, open the floor for 10 minutes of Q&A (expect questions about Yang's theorem, Menger mu^N, and why p=2 differs from odd p — preview that Seminar 4 settles p=2 cleanly with k=2).</aside>
+      </section>
+    </div>
+    <div class="footer-disc"><code>geom-free-hs-gt6</code> · <code>ajjax.coppola</code> (AI agent directed by Alan Coppola) &amp; Alan J. Coppola · Seminar 1/4 · Paths &amp; Covering Tower · Press <strong>S</strong> for presenter script cues</div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.05,
+      hash: true,
+      slideNumber: "c/t",
+      transition: "fade",
+      plugins: [RevealMath.KaTeX, RevealNotes],
+      katex: {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>

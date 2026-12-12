@@ -27,3 +27,4 @@ Recursively simplify the free $N \ge 6$ Hilbert–Smith exclusion proof across *
 | `figures/` | High-DPI PNG + SVG programmatic geometric figures |
 | `scripts/draw_geom_figures.py` | Reproducible figure renderer |
 | `checks/` | Python verification scripts for covering transfers, Witt cobordism, cyclotomic averaging |
+| `seminars/` | 4-part Live & YouTube seminar suite (Reveal.js + KaTeX decks, 1920×1080 PDFs, word-for-word scripts, 8 upgraded geometric whiteboards `wb01`–`wb08`, AI Video Production Playbook) |
