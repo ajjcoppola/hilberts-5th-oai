@@ -1,5 +1,7 @@
 # Geometric Simplification Subproject: `geom-free-hs-gt6`
 
+**Checkpoint (do not merge to `main` yet):** [`checkpoint/geom-free-hs-gt6-2026-12-10`](CHECKPOINT_2026-12-10.md) — five-depth Sherlock+`/loop` freeze from 2026-12-10 on branch `free-hs-gt6`.
+
 **Template base:** [`cursor/free-hs-gt6-figures-arxiv-9d15`](https://github.com/ajjcoppola/hilberts-5th-oai/tree/cursor/free-hs-gt6-figures-arxiv-9d15)  
 **Cross-pollinated with:**
 - `papers/free-padic-manifold-exclusion/` (Unified Part I + Part II Scoped Geometric Spine Beta)
