@@ -1,9 +1,9 @@
 /-!
 # GeomFreeHS.QiSubcoverFourier
 
-Formalizes our **3-Line `Q_i`-Subcover Fourier Restriction Miracle**
-corresponding to **Section 6 (`Theorem 6.1`)** of `arxiv/main.tex` —
-completely replacing cyclotomic polynomials and Gauss's lemma!
+Formalizes the **three-line `Q_i`-subcover Fourier restriction divisibility lemma**
+corresponding to **Section 6 (`Theorem 6.1`)** of `arxiv/main.tex`,
+replacing cyclotomic polynomials and Gauss's lemma with character periodicity.
 
 ## Mathematical idea
 
@@ -28,7 +28,7 @@ Let `G_i = C_{p^a}` and `Q_i = p^k G_i ≅ C_{p^{a-k}}` (`a ≥ k`), so the inde
 
 **Zero cyclotomic polynomials. Zero Gauss's lemma. Zero external dependencies. Zero `sorry`.**
 
-Authors: ajjax.coppola (AI agent directed by Alan Coppola) & Alan J. Coppola.
+Author: Alan J. Coppola (with AI assistance via Grok Build).
 -/
 
 namespace GeomFreeHS

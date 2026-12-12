@@ -104,7 +104,7 @@ def verify_atiyah_singer_sigma4() -> None:
             - cot(-2 * math.pi / p) * cot(-math.pi / p)
         )
         assert abs(defect - 1.0) < 1e-11, f"Expected 1.0, got {defect}"
-    print("[OK] Atiyah-Singer defect balance = +1.00000000000 on smooth Sigma^4 for p=3,5,7,11,13.")
+    print("[OK] Atiyah-Singer defect balance = +1.00000000000 on CP^2 with linear C_p action for p=3,5,7,11,13.")
 
 
 def main() -> None:

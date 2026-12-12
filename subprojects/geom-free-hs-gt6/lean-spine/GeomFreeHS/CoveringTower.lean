@@ -10,22 +10,25 @@ Formalizes the Part I covering-tower and inverse-limit spine corresponding to
 2. `limit_section_unique`: proves that any two points in the intersection
    `⋂_k C_k(u)` of lifted coset fibers over `u ∈ U` coincide, establishing
    uniqueness of the inverse-limit slice `s_∞ : U → E`.
-3. `YangPatchSpec` & `no_coherent_sections_of_yang`: combines the closed slice
-   embedding `s_∞ : U ↪ ℝ^N ⊂ M^N` (`dim_ℤ(U) ≤ N`) with C. T. Yang's theorem
-   (`dim_ℤ(U) = N + 2`) to derive `False`, proving `Y = M^N / ℤ_p` is nowhere `1`-LC.
+3. `YangPatchData` & `no_coherent_sections_of_yang`: non-vacuous modus-tollens
+   schema combining a fixed proposition `HasCoherentSections`, the slice
+   embedding bound `HasCoherentSections → dimZ_U ≤ N`, and Yang's equality
+   `dimZ_U = N + 2` to conclude `¬ HasCoherentSections`.
+   (`yangPatchData_nonempty` witnesses that `YangPatchData N False` is inhabited.)
 4. `exists_broken_covering_stage`: any candidate sequence of finite-stage
    sections must break bonding compatibility at some finite level `k`.
 5. `shrinking_cascade_consistent`: formal sharpness check explaining why
    Raymond's `clc¹_{𝔽_p}` shrinking neighborhoods (`⋂_k U_k = {y₀}`, `dim_ℤ = 0 ≤ N`)
    and Menger compacta `μ^N` (`N ≥ 6`) evade Part I alone.
 
-**Point-set topology companion:** For the full Mathlib proof of continuity and
-`IsClosedEmbedding s_∞` via `MulAction.isClosedMap_quotient` and Cantor nested
-compactness, see `lean/CoppolaHS/CoppolaHS/U1Nowhere1LC.lean`.
+**Scope note:** This zero-dependency module checks the abstract group-action
+and arithmetic deductions; for the Mathlib point-set topology proof of
+continuity and `IsClosedEmbedding s_∞` via `MulAction.isClosedMap_quotient`,
+see `lean/CoppolaHS/CoppolaHS/U1Nowhere1LC.lean`.
 
 **Zero external dependencies. Zero `sorry`.**
 
-Authors: ajjax.coppola (AI agent directed by Alan Coppola) & Alan J. Coppola.
+Author: Alan J. Coppola (with AI assistance via Grok Build).
 -/
 
 namespace GeomFreeHS
@@ -77,37 +80,48 @@ theorem limit_section_unique {G E : Type _} (T : AbstractProfiniteTower G E)
   have hg_one : g = T.one := T.subgroup_trivial_inter g hg_all
   rw [← hgx, hg_one, T.act_one]
 
-/-- Classical dimension-theory interface for a nonempty open patch `E = q⁻¹(U)`
-inside an `N`-manifold with orbit patch `U = E / ℤ_p`:
-* A closed slice embedding `s_∞ : U ↪ ℝ^N ⊂ M^N` bounds `dim_ℤ(U) ≤ N`.
-* C. T. Yang's theorem (1960) forces `dim_ℤ(U) = N + 2`. -/
-structure YangPatchSpec (N : Nat) where
+/-- Non-vacuous dimension-theory data for a fixed proposition `HasCoherentSections`
+associated to a nonempty open patch `U = E / ℤ_p` of an `N`-manifold:
+* Yang (1960): `dimZ_U = N + 2`;
+* Proposition 2.1: if `HasCoherentSections` held, the closed slice embedding
+  `U ↪ ℝ^N` would bound `dimZ_U ≤ N`.
+
+Note that `YangPatchData N False` is inhabited (`yangPatchData_nonempty`),
+so theorems over `YangPatchData` are not vacuous statements over an empty type. -/
+structure YangPatchData (N : Nat) (HasCoherentSections : Prop) where
   dimZ_U : Nat
-  /-- Existence of coherent sections yields a closed embedding `U ↪ ℝ^N`, hence `dim_ℤ(U) ≤ N`. -/
-  dimZ_le_N_of_coherent_sections : Prop → dimZ_U ≤ N
   /-- Yang (1960): free `ℤ_p`-orbit space of an `N`-manifold has `dim_ℤ(U) = N + 2`. -/
   yang_dimZ_eq : dimZ_U = N + 2
+  /-- Existence of coherent sections yields a closed embedding `U ↪ ℝ^N`, hence `dim_ℤ(U) ≤ N`. -/
+  dimZ_le_N_of_coherent : HasCoherentSections → dimZ_U ≤ N
 
-/-- **Theorem 2.2(1) (Nowhere `1`-LC exclusion of coherent sections).**
-No nonempty open manifold patch admits a coherent family of continuous covering
-sections `s_k : U → E_k`; in particular, `Y = M^N / ℤ_p` is nowhere `1`-LC. -/
-theorem no_coherent_sections_of_yang {N : Nat}
-    (Yspec : YangPatchSpec N) (hCoherent : Prop) (_h : hCoherent) : False := by
-  have hle : Yspec.dimZ_U ≤ N := Yspec.dimZ_le_N_of_coherent_sections hCoherent
-  rw [Yspec.yang_dimZ_eq] at hle
+/-- Non-vacuity witness: `YangPatchData N False` is inhabited for every `N`. -/
+def yangPatchData_nonempty (N : Nat) : YangPatchData N False where
+  dimZ_U := N + 2
+  yang_dimZ_eq := rfl
+  dimZ_le_N_of_coherent := False.elim
+
+/-- **Theorem 2.3(1) (Nowhere `1`-LC exclusion of coherent sections).**
+Given `YangPatchData N HasCoherentSections`, `HasCoherentSections` cannot hold. -/
+theorem no_coherent_sections_of_yang {N : Nat} {HasCoherentSections : Prop}
+    (Ydata : YangPatchData N HasCoherentSections) : ¬ HasCoherentSections := by
+  intro hCoherent
+  have hle : Ydata.dimZ_U ≤ N := Ydata.dimZ_le_N_of_coherent hCoherent
+  rw [Ydata.yang_dimZ_eq] at hle
   omega
 
-/-- **Theorem 2.2(2) (Broken covering stage).**
+/-- **Theorem 2.3(2) (Broken covering stage).**
 Given any sequence of candidate sections with bonding compatibility predicate
-`compat k`, compatibility cannot hold at every stage `k : Nat`. -/
-theorem exists_broken_covering_stage {N : Nat}
-    (Yspec : YangPatchSpec N)
+`compat k`, if global compatibility implied `dimZ_U ≤ N` while `dimZ_U = N + 2`,
+then compatibility must fail at some finite stage `k`. -/
+theorem exists_broken_covering_stage {N dimZ_U : Nat}
+    (hYang : dimZ_U = N + 2)
     (compat : Nat → Prop)
-    (h_all_compat_implies_dim : (∀ k, compat k) → Yspec.dimZ_U ≤ N) :
+    (h_all_compat_implies_dim : (∀ k, compat k) → dimZ_U ≤ N) :
     ¬ (∀ k, compat k) := by
   intro hall
-  have hle : Yspec.dimZ_U ≤ N := h_all_compat_implies_dim hall
-  rw [Yspec.yang_dimZ_eq] at hle
+  have hle : dimZ_U ≤ N := h_all_compat_implies_dim hall
+  rw [hYang] at hle
   omega
 
 /-- **Theorem 2.2(3) (Sharpness — Raymond shrinking cascade & Menger barrier).**

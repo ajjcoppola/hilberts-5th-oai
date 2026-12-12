@@ -20,7 +20,7 @@ Formalizes the iterated sheet-peeling nilpotence theorem corresponding to
 
 **Zero external dependencies. Zero `sorry`.**
 
-Authors: ajjax.coppola (AI agent directed by Alan Coppola) & Alan J. Coppola.
+Author: Alan J. Coppola (with AI assistance via Grok Build).
 -/
 
 namespace GeomFreeHS

@@ -7,30 +7,36 @@ import GeomFreeHS.ScaleZeroGerm
 /-!
 # GeomFreeHS.MasterExclusion
 
-Assembles the complete Depth-5 geometric spine corresponding to **Theorem 1.1**
-and **Section 7 (`Theorem 7.1`)** of `arxiv/main.tex`:
+Assembles the arithmetic and algebraic verification skeleton corresponding to
+**Theorem 1.1**, **Interface 7.1**, and **Theorem 7.2** of `arxiv/main.tex`.
+
+**Honest scope:** This module does **not** formalize topological manifolds,
+Edwards--Kirby isotopies, or controlled surgery. Instead, it isolates those
+classical geometric inputs cleanly into the interface record
+`GeomPoincareTailSpec p` and machine-checks the downstream arithmetic and
+Fourier-periodicity contradiction (`GeomPoincareTailSpec p → False`).
 
 1. `IsPrime`: elementary primality predicate (`p ≥ 2` and no nontrivial divisors).
 2. `lensExponent p`: chooses `k = 1` for odd primes `p ≥ 3` and `k = 2` for `p = 2`
-   (solving the `p = 2` parity gate by passing to `L^{2M-1}(4)` so `4 ∤ 2`).
+   (clearing the `p = 2` parity gate via `L^{2M-1}(4)` so `4 ∤ 2`).
 3. `two_lt_pow_lensExponent` & `not_pow_lensExponent_dvd_two`: proves
    `¬ ((p ^ lensExponent p : Int) ∣ 2)` for every prime `p`.
-4. `GeomPoincareTailSpec p`: **explicit, honest classical controlled-surgery
-   interface** packaging the shrinking-mesh stage forms `(V_i, b_i)` extracted
-   over `L^{2M-1}(p^k)` for `i ≥ i₀`:
-   * Macroscopic persistent signature germ `σ_i = +2` (from Brouwer degree-`1`
-     `F_0` + 3-cylinder reflection `ι` of `ThreeCylinderLagrangian.lean`);
+4. `GeomPoincareTailSpec p`: explicit classical controlled-surgery interface
+   packaging the shrinking-mesh stage forms `(V_i, b_i)` extracted over
+   `L^{2M-1}(p^k)` for `i ≥ i₀`:
+   * Macroscopic persistent signature germ `σ_i = +2` (degree-`1` `F_0` +
+     three-cylinder reflection `ι` of `ThreeCylinderLagrangian.lean`);
    * Microscopic character-eigenspace signatures `m_i : Nat → Int` factoring
-     through `Q_i` (`p^(a_i - k)`-periodic by `SheetPeeling.lean` + Fourier
-     inversion of `QiSubcoverFourier.lean`).
-5. `no_free_padic_manifold_action`: **Master Exclusion Theorem** — combines
+     through `Q_i` (`p^(a_i - k)`-periodic from `SheetPeeling.lean` +
+     additivity of `Sign_{G_i}` + Fourier inversion).
+5. `no_free_padic_manifold_action`: conditional exclusion — combines
    `QiSubcoverFourier.pow_prime_dvd_signature_of_Qi_restriction`,
    `ScaleZeroGerm.finite_stage_collision`, and `not_pow_lensExponent_dvd_two`
-   to prove `GeomPoincareTailSpec p → False` for every prime `p`!
+   to prove `GeomPoincareTailSpec p → False` for every prime `p`.
 
 **Zero external dependencies. Zero `sorry`. Verified with `#print axioms`.**
 
-Authors: ajjax.coppola (AI agent directed by Alan Coppola) & Alan J. Coppola.
+Author: Alan J. Coppola (with AI assistance via Grok Build).
 -/
 
 namespace GeomFreeHS
