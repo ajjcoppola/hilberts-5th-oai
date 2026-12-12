@@ -21,6 +21,10 @@ Gunnar Carlsson and Erik~Kj\ae{}r Pedersen, \emph{Controlled algebra and the
   {N}ovikov conjectures for {$K$}- and {$L$}-theory}, Topology \textbf{34}
   (1995), no.~3, 731--758.
 
+\bibitem{Coppola1980}
+Alan~J. Coppola, \emph{On {$p$}-adic transformation groups}, Ph.D. thesis,
+  State University of New York at Binghamton, 1980, Advisor: Louis F. McAuley.
+
 \bibitem{Dabrowski2026}
 Alex Dabrowski, \emph{{\texttt{HSFormal}}: Formalizing tail signatures and free
   $p$-adic exclusions in {L}ean~4}, GitHub repository \texttt{adbrw/HS\_proof}

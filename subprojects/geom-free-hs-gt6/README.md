@@ -21,7 +21,7 @@ Recursively simplify the free $N \ge 6$ Hilbert–Smith exclusion proof across *
 
 | Path | Role |
 |------|------|
-| `arxiv/main.tex`, `arxiv/main.pdf`, `arxiv/arxiv-submission.tar.gz` | **Paper 1 (Formal arXiv Preprint):** Direct, self-contained 14-page geometric proof using our Depth-5 simplifications, with inline `[Lean: ...]` tags, full references, verified arXiv upload tarball, and `DISTRIBUTION_GUIDE.md` |
+| `arxiv/main.tex`, `arxiv/main.pdf`, `arxiv/arxiv-submission.tar.gz` | **Paper 1 (Formal arXiv Preprint):** Direct, self-contained 17-page geometric proof with 10 high-readability whiteboard figures (`draw_arxiv_whiteboards.py`), inline `[Lean: ...]` tags, full references (including Coppola 1980), verified arXiv upload tarball, and `DISTRIBUTION_GUIDE.md` |
 | `lean-spine/` | **Standalone Zero-Dependency Lean 4.16.0 Formal Spine (`GeomFreeHS`):** Machine-checked covering-tower, sheet-peeling, three-cylinder Lagrangian, $Q_i$-subcover Fourier restriction, scale-$0^+$ germ, and master exclusion (`lake build` < 2s, 0 `sorry`, 0 custom axioms) |
 | `paper/main.tex` & `paper/main.pdf` | **Paper 2 (Companion Expository & Comparative Monograph):** Reference collateral with the 5-path comparative survey, counterexample gates, and full expository depth |
 | `DEPTH_LEDGER.md` | Live tracking table of Depth 1..5 simplifications & counterexample gates |
