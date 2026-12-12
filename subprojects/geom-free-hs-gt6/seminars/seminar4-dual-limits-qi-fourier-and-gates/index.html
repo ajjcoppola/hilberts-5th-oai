@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Authorship: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, ajjcoppola@gmail.com). -->
+<!-- Author: Alan J. Coppola (ajjcoppola@gmail.com), with AI drafting and tooling assistance via Grok Build. -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -85,11 +85,11 @@
     <div class="slides">
       <section class="title-slide">
         <p style="font-size:0.65em; letter-spacing:0.09em; text-transform:uppercase; color:#1f6f50; font-weight:bold; margin-bottom:0.4em;">Geometric Topologist's Seminar Series · Part 4 of 4 (Live 50m / YouTube Ep. 7–8)</p>
-        <h2>Seminar 4: Dual Inverse Limits, the 3-Line $Q_i$-Fourier Miracle &amp; the 6-Gate Stress Test</h2>
+        <h2>Seminar 4: Dual Inverse Limits, the 3-Line $Q_i$-Fourier Restriction &amp; the 6-Gate Stress Test</h2>
         <p class="subtitle">Unifying Covering Towers with Shrinking Triangulations, Replacing Cyclotomic Polynomials in 3 Lines, and Mapping the Open Frontier</p>
-        <p class="meta"><strong><code>ajjax.coppola</code></strong> (AI research agent directed by Alan Coppola · Grok Build)<br/>
-        and <strong>Alan J. Coppola</strong> (Second author &amp; human editor · SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
-        Subproject <code>subprojects/geom-free-hs-gt6/</code> (Branch <code>free-hs-gt6</code> · Depth-5 Geometric Edition · December 2026)</p>
+        <p class="meta"><strong>Alan J. Coppola</strong> (SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
+        with AI drafting, diagram-code, and verification assistance (<code>ajjax.coppola</code> · Grok Build)<br/>
+        Subproject <code>subprojects/geom-free-hs-gt6/</code> (Branch <code>free-hs-gt6</code> · Geometric Edition · December 2026)</p>
         <aside class="notes">Welcome to the grand finale, Seminar 4! Today we pull the entire proof into one unified picture of TWO synchronized inverse limits, unveil the Depth-4 crown jewel — a 3-line character-restriction proof of p^k | sigma_i that eliminates cyclotomic polynomials and Gauss's lemma completely — run the whole argument through all 6 adversarial counterexample gates, and lay out the honest open frontiers for co-authors.</aside>
       </section>
 
@@ -137,7 +137,7 @@
       </section>
 
       <section>
-        <div class="act-bar"><span>Act II · The 3-Line Q_i-Subcover Miracle</span><span>14–22 min</span></div>
+        <div class="act-bar"><span>Act II · The 3-Line Q_i-Subcover Fourier Restriction</span><span>14–22 min</span></div>
         <h3><span class='badge d5'>DEPTH-5 CROWN JEWEL</span> Theorem: 3-Line $Q_i$-Subcover Proof of $p^k \mid \sigma_i$ (Zero Cyclotomics!)</h3>
         <div class="thm">
           <strong>Theorem ($Q_i$-Subcover Fourier Divisibility — Verified in <code>checks/verify_subcover_avg.py</code>):</strong><br/>
@@ -277,29 +277,29 @@
         <h3><span class='badge opn'>OPEN FRONTIER</span> Where You Can Jump In (Co-Authors &amp; Formalizers)</h3>
         <div class="cols">
           <div class="warn">
-            <strong>Open Problem O1 — Class HM-6 ($\dim_{\mathbb{Z}} X = n < \infty$, $\dim X = \infty$):</strong><br/>
-            Every 2026 exclusion engine (OpenAI ENR, Dabrowski $k$-tower, bounded-dim Euler no-go) fails when $\dim_{\mathbb{Z}} X = n$ but covering dimension $\dim X = \infty$.
+            <strong>Open Problem O1 — Geometric Replacement of Controlled Surgery (Interface 7.1):</strong><br/>
+            Can high-dimensional controlled topological surgery or geometric cobordism replace the controlled chain-level symmetric-form interface <code>GeomPoincareTailSpec</code> directly over $L^{2M-1}(p^k)$?
             <ul>
-              <li>Borel-join Edwards–Walsh + Williams stages pass all finite algebraic gates (G0–G4).</li>
-              <li><strong>Open glue P3:</strong> can local integer Poincaré duality ($clc_{\mathbb{Z}}$) be glued continuously across simplex boundaries over Yang's $(n+2)$-dimensional orbit space?</li>
+              <li>Goal: turn Edwards–Kirby isotopies $\Psi_t^{g,g'}$ directly into compact manifold cobordisms over $L^{2M-1}(p^k)$ without chain-level tail extraction.</li>
+              <li>Secondary direction: identify what minimal additional ingredient bridges from our cleaner free $N \ge 6$ proof to non-free $\mathbb{Z}_p$-actions.</li>
             </ul>
           </div>
           <div class="def">
-            <strong>Open Problem O2 — Pure Dim $\ge 14$ Surgery Replacement + Lean Extension:</strong>
+            <strong>Open Problem O2 — Substantive Lean 4 / Mathlib Formalization:</strong>
             <ul>
-              <li><strong>Geometry:</strong> Can controlled topological surgery in dim $N + 8 \ge 14$ turn our Edwards–Kirby isotopies $\Psi_t^{g,g'}$ directly into compact manifold cobordisms over $L^{2M-1}(p^k)$, removing rational sequence-tail extraction ($K_{-m} = 0$) altogether?</li>
-              <li><strong>Lean 4:</strong> Formalize the 3-line $Q_i$-subcover Fourier theorem directly inside <code>FreeHSGt6</code> alongside <code>CyclotomicDivisibility.lean</code>!</li>
+              <li><strong>Current status:</strong> <code>lean-spine/</code> is a zero-dependency algebraic &amp; arithmetic verification skeleton (0 <code>sorry</code>, standard axioms only), NOT a formalization of manifold topology or controlled surgery.</li>
+              <li><strong>Open task:</strong> Connect the 3-line $Q_i$-subcover Fourier restriction and sheet-peeling engine directly to Mathlib's representation theory and controlled-$L$-theory libraries.</li>
             </ul>
           </div>
         </div>
         <div class="thm" style="margin-top:0.35em;">
-          <strong>Reproducible Artifacts (Branch <code>free-hs-gt6</code> · Tag <code>checkpoint/geom-free-hs-gt6-2026-12-10</code>):</strong>
-          Paper PDF + TeX · 8 High-DPI Whiteboards (PNG+SVG) · 3 Python Verification Scripts · Zero-<code>sorry</code> Lean 4 Spine · 4 Seminar Decks &amp; Live/YouTube Scripts. Contact: <code>ajjcoppola@gmail.com</code>
+          <strong>Reproducible Artifacts (Branch <code>free-hs-gt6</code>):</strong>
+          arXiv Preprint PDF + TeX · 10 Whiteboard Figures · 3 Python Verification Scripts · Lean 4 Algebraic Skeleton (<code>lean-spine/</code>) · 4 Seminar Decks &amp; Scripts. Contact: <code>ajjcoppola@gmail.com</code>
         </div>
         <aside class="notes">Close the 4-part series with an open invitation to geometric topologists, cohomological-dimension specialists, and Lean 4 formalizers. Thank the audience and invite questions!</aside>
       </section>
     </div>
-    <div class="footer-disc"><code>geom-free-hs-gt6</code> · <code>ajjax.coppola</code> (AI agent directed by Alan Coppola) &amp; Alan J. Coppola · Seminar 4/4 · Dual Limits, Q_i Fourier &amp; 6 Gates · Press <strong>S</strong> for presenter script cues</div>
+    <div class="footer-disc"><code>geom-free-hs-gt6</code> · Alan J. Coppola (with AI assistance via Grok Build) · Seminar 4/4 · Dual Limits, Q_i Fourier &amp; 6 Gates · Press <strong>S</strong> for presenter script cues</div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>

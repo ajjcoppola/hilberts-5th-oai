@@ -1,7 +1,7 @@
 # AI Video Production Playbook for `geom-free-hs-gt6`
 ## *Turning Our Four Geometric Seminars into High-Craft YouTube & Colloquium Videos (Without AI Math Hallucinations)*
 
-**Authors:** `ajjax.coppola` (AI research agent directed by Alan Coppola) & **Alan J. Coppola**  
+**Author:** **Alan J. Coppola** *(with AI drafting and animation-code assistance via Grok Build)*  
 **Applies to:** `subprojects/geom-free-hs-gt6/seminars/` (Seminars 1–4, Whiteboards `wb01`–`wb08`, Scripts `SCRIPT.md`)
 
 ---
@@ -46,7 +46,7 @@ These **6 Manim animations** (one per key geometric leap) will make the YouTube 
 | **Ep 4** | `SheetPeelingBalls` | Four overlapping translucent colored disks $U_1, U_2, U_3, U_4$ cover $L^{2M-1}(p^k)$. Each pulse of $\nu_k$ lights up the $p^k$ trivial caps over the outermost disk and dissolves that disk away: $W_4 \to W_3 \to W_2 \to W_1 \to \varnothing$ ($\nu_k^s = 0$). | `wb04`, Prop. 4.1 |
 | **Ep 6** | `ThreeCylinderIota` | A sheeted chain wave splits smoothly into a flat green bar (orbit average $Ez$) plus a blue sine wave (oscillation $(1-E)z$). Applying $J = 2E - 1$ flips the sine wave upside down (red dashed), and three translucent 3D cylinders glide across to pair (+osc vs -osc $\to 0$) and (+avg vs $-\mathbb{CP}^2$ twice), leaving $2[\mathbb{CP}^2]$ ($\sigma = +2$). | `wb05`, §5.3 |
 | **Ep 7** | `MicroscopeGateI0` | A triangulated square of $\mathbb{CP}^2$ subdivides $3\times3 \to 6\times6 \to 12\times12$ while the red/blue $\mathbb{CP}^1$ intersection stays $+1$; simultaneously 3 fuzzy overlapping red coset clouds snap apart into crisp separated blue/green/purple circles as the slider crosses the golden vertical line **Gate $i = i_0$**! | `wb06`, §6.1 |
-| **Ep 7** | `CharacterWheelCollapse` | **The viral clip!** Nine colored dots around $\widehat{C_9}$ (3 blue, 3 green, 3 red connected by rotating dashed triangles) glide along arrows $3$-to-$1$ onto $\widehat{C_3}$, lighting up $m_0 = m_3 = m_6$ and factoring $\sigma = 3(m_0 + m_1 + m_2)$. Then morph to $8$ dots ($p=2, k=2$): 4 blues + 4 reds collapse $4$-to-$1$ onto $\widehat{C_2}$, crashing $4 \mid 2 \Rightarrow \bot$! | `wb07`, Thm. 6.1 |
+| **Ep 7** | `CharacterWheelCollapse` | **Key visual centerpiece:** Nine colored dots around $\widehat{C_9}$ (3 blue, 3 green, 3 red connected by rotating dashed triangles) glide along arrows $3$-to-$1$ onto $\widehat{C_3}$, lighting up $m_0 = m_3 = m_6$ and factoring $\sigma = 3(m_0 + m_1 + m_2)$. Then morph to $8$ dots ($p=2, k=2$): 4 blues + 4 reds collapse $4$-to-$1$ onto $\widehat{C_2}$, exposing $4 \mid 2 \Rightarrow \bot$. | `wb07`, Thm. 6.1 |
 
 ### Copy-Paste Prompt to Generate Any of Those Manim Scenes in Cursor
 ```text
@@ -71,25 +71,25 @@ Live 50-minute graduate seminars work great for university Zooms and long-form p
 | **Ep 2** | Sem 1 (6–10) | *Why the Menger Sponge Breaks Covering-Space Proofs of Hilbert–Smith* | Drawn Menger sponge face vs. red Cantor slice inside $\mathbb{R}^N$ (`wb02`) |
 | **Ep 3** | Sem 2 (1–4) | *How Gaussian Bumps Turn Wild $p$-Adic Actions into Rigid Sphere Rotations* | Blue Gaussian bell over 4 coset clusters $\to$ glowing unitary phase wheel (`wb03`) |
 | **Ep 4** | Sem 2 (5–9) | *Replacing Spectral Sequences with Ball-by-Ball Sheet-Peeling* | Four overlapping colored balls peeling away one by one (`wb04`) |
-| **Ep 5** | Sem 3 (1–4) | *Why Dimension 4 Breaks Pardon's 3D Trick (3 Fixed Points on $\Sigma^4$)* | $\mathbb{CP}^2$ circle with 3 red fixed-point stars + "$+1 \notin p\mathbb{Z}$" (`wb05` Panel C) |
-| **Ep 6** | Sem 3 (5–9) | *Witt Theory in 3 Sentences — and 3 Cylinders That Kill Karoubi Completion* | 5D cobordism tube $W^5$ + 3 glowing horizontal cylinder tubes (`wb05` Panels A & D) |
-| **Ep 7** | Sem 4 (1–6) | *The 3-Line Fourier Trick That Replaces Cyclotomic Polynomials ($4 \nmid 2$!)* | 9-dot colored character wheel collapsing $3$-to-$1$ (`wb07` Panel A) |
-| **Ep 8** | Sem 4 (7–9) | *Six Adversarial Counterexamples & Two Open Problems in $p$-Adic Topology* | 6-gate gauntlet with green PASS stamps + HM-6 question mark (`wb08`) |
+| **Ep 5** | Sem 3 (1–4) | *Why Freeness Is Mandatory in Dimension 4 (Linear $C_p$ on $\mathbb{CP}^2$)* | $\mathbb{CP}^2$ circle with 3 red fixed-point stars + "$+1 \notin p\mathbb{Z}$" (`wb05` Panel C) |
+| **Ep 6** | Sem 3 (5–9) | *Witt Theory in 3 Sentences — and 3 Cylinders That Replace Karoubi Completion* | 5D cobordism tube $W^5$ + 3 glowing horizontal cylinder tubes (`wb05` Panels A & D) |
+| **Ep 7** | Sem 4 (1–6) | *The 3-Line Fourier Argument That Avoids Cyclotomic Polynomials ($4 \nmid 2$)* | 9-dot colored character wheel collapsing $3$-to-$1$ (`wb07` Panel A) |
+| **Ep 8** | Sem 4 (7–9) | *Six Adversarial Counterexamples & Two Open Problems in $p$-Adic Topology* | 6-gate gauntlet with green PASS stamps + open frontiers strip (`wb08`) |
 
 ### Smart YouTube Packaging Tips
-- **Put the Honesty Boundary in BOTH the video (at ~0:45 and end) AND the pinned comment:** link straight to `github.com/ajjcoppola/hilberts-5th-oai` (branch `free-hs-gt6`, tag `checkpoint/geom-free-hs-gt6-2026-12-10`), explicitly naming `SingleLensPoincareTailSpec` as the classical controlled-surgery interface. Mathematicians respect radical candor; it turns skeptics into commenters and collaborators!
+- **Put the Honesty Boundary in BOTH the video (at ~0:45 and end) AND the pinned comment:** link straight to `github.com/ajjcoppola/hilberts-5th-oai` (branch `free-hs-gt6`), explicitly naming `GeomPoincareTailSpec` (Classical Controlled-Surgery Interface 7.1) and noting that `lean-spine/` is an algebraic and arithmetic verification skeleton rather than a formalization of manifold topology or controlled surgery. Mathematicians respect radical candor; it turns skeptics into commenters and collaborators.
 - **Use Remotion or Keynote Magic Move for our Comparison Tables:** Never put a 5×6 comparison table on screen all at once for 3 minutes on YouTube. Reveal **one row at a time** while highlighting the rightmost "Sharpest Gate" column!
 - **Publish BOTH formats:**
   - The **8 modular 13-min episodes** as the main YouTube playlist (algorithm-friendly, sharable by topic).
-  - The **4 full 50-min live/unedited seminars** in a companion "Full Seminar Lectures" playlist (ideal for graduate students and collaborators like Alex Dabrowski or transformation-group researchers).
+  - The **4 full 50-min live/unedited seminars** in a companion "Full Seminar Lectures" playlist (ideal for graduate students and transformation-group researchers).
 
 ---
 
 ## 5. Pre-Publish Math-Integrity QA Checklist
 
 Before exporting any final video:
-- [ ] Every on-screen equation matches `subprojects/geom-free-hs-gt6/paper/main.tex` (zero diffusion-generated text pixels!).
+- [ ] Every on-screen equation matches `subprojects/geom-free-hs-gt6/arxiv/main.tex` (zero diffusion-generated text pixels!).
 - [ ] Chart dimension is $\mathbb{R}^N$ (never $\mathbb{R}^{N+2}$); deck group $C_{p^k}$ acts upstairs on $S^{2M-1}$ (never on $L^{2M-1}(p^k)$); $\iota$ is $4 \times 2$ (never $2 \times 4$).
 - [ ] Prime $p = 2$ uses $k = 2$ ($L^{2M-1}(4)$, $4 \nmid 2$) whenever $\sigma = +2$ appears.
-- [ ] Three-bucket honesty boundary (Proved & 0-`sorry` Lean vs. Classical `SingleLensPoincareTailSpec` interface vs. Open HM-6 / Dim $\ge 14$ surgery) is stated aloud and linked in the description.
-- [ ] AI authorship disclosure (`ajjax.coppola` directed by Alan J. Coppola in Grok Build) appears cleanly in the credits and video description.
+- [ ] Three-bucket honesty boundary (Proved geometric steps + algebraic Lean 4 verification skeleton vs. Classical `GeomPoincareTailSpec` controlled-surgery interface vs. Open Frontiers: geometric surgery replacement & full Mathlib formalization) is stated aloud and linked in the description.
+- [ ] Sole human authorship (Alan J. Coppola) and AI assistance disclosure (`ajjax.coppola` / Grok Build) appear cleanly in the credits and video description.

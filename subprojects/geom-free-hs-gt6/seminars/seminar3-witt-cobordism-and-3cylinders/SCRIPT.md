@@ -4,7 +4,7 @@
 **Deck:** [`index.html`](index.html) · [`seminar3-witt-cobordism-and-3cylinders.pdf`](seminar3-witt-cobordism-and-3cylinders.pdf)  
 **Whiteboards:** [`wb05_witt_cobordism_3cylinders.png`](../figures/wb05_witt_cobordism_3cylinders.png), [`wb_ref_subdivision_scale.png`](../figures/wb_ref_subdivision_scale.png)  
 **Format:** 50 min live seminar + 10 min Q&A **or** YouTube Episode 5 (~13 min: *Why Signature & Why Dim 4 Breaks*) + Episode 6 (~14 min: *3 Sentences of Witt & 3 Cylinders*)  
-**Voice:** Alan J. Coppola (first person) & `ajjax.coppola` — Pólya heuristic cadence.
+**Voice:** Alan J. Coppola (first person, Pólya heuristic cadence; drafted with AI assistance via Grok Build).
 
 ---
 
@@ -24,7 +24,7 @@
 > 1. **Euler characteristic $\chi$:** Fails immediately — $\chi(S^N \times \mathbb{CP}^2) = 0$ for every odd $N$, and $\chi$ isn't cobordism-invariant anyway.
 > 2. **Čech / singular cohomology $\check{H}^*$:** Killed by the Menger sponge $\mu^N$ ($N \ge 6$), which is $LC^{N-1}$ with $\dim_{\mathbb{Z}}(\mu^N) = N$ and *does* admit free $\mathbb{Z}_p$-actions!
 > 3. **Positive-stem cohomotopy $\pi_N(S^{N-q})$:** Killed by Yang's $p$-torsion wall — when you compose with a high-degree map $D_s$ ($p^k \mid s$) to clear Yang's $p$-torsion on $Y - V$, every $p$-primary torsion stem gets annihilated!
-> 4. **Intersection form WITH fixed points:** Killed by the smooth $4$-manifold $\Sigma^4 = \mathbb{CP}^2 \#_{C_p}(S^1 \times S^3)^{\# p}$, which carries a smooth $C_p$-action with signature $+1 \notin p\mathbb{Z}$!
+> 4. **Intersection form WITH fixed points:** Fails on the standard linear $C_p$-rotation $[z_0 : z_1 : z_2] \mapsto [z_0 : \zeta_p z_1 : \zeta_p^2 z_2]$ on $\mathbb{CP}^2$ (for odd $p \ge 3$), which has signature $+1 \notin p\mathbb{Z}$ balanced by three isolated fixed points.
 > 5. **Free Witt class / Signature $\sigma$:** **Clears every single gate!** It demands local degree-$N$ Poincaré self-duality (instant death for $\mu^N$), takes values in torsion-free $\mathbb{Z}$ (immune to Yang's torsion wall), and ignores barycentric subdivision as $\eta_i \downarrow 0$!
 
 ### Slide 3 — Dimension 3 vs. Dimension 4 vs. Dimension $N \ge 6$ (`08:00–14:00`)
@@ -33,9 +33,9 @@
 >
 > Pardon's two-scale Urysohn hull actually *does* generalize to every $N \ge 3$, giving a strictly $\mathbb{Z}_p$-invariant level set $\Sigma_t$ with nontrivial action on $\check{H}^1(\Sigma_t; \mathbb{Z})$. In dimension 3, $\Sigma_t$ is approximated by a minimal surface $F^2$, and surface mapping-class groups finish the job.
 >
-> Now try dimension 4: take $\mathbb{CP}^2$ with the smooth $C_p$-action $[z_0 : \zeta_p z_1 : \zeta_p^2 z_2]$. That action is isotopic to the identity in $U(3)$, so it fixes $H_2(\mathbb{CP}^2) = \langle +1 \rangle$. Now equivariantly connect-sum $p$ copies of $S^1 \times S^3$ along one free orbit! You get a closed smooth $4$-manifold $\Sigma^4$ where $C_p$ acts nontrivially on $H^1$, yet its signature is **$\sigma(\Sigma^4) = +1 \notin p\mathbb{Z}$**!
+> Now try dimension 4: take $\mathbb{CP}^2$ with the standard linear $C_p$-rotation $[z_0 : z_1 : z_2] \mapsto [z_0 : \zeta_p z_1 : \zeta_p^2 z_2]$ for odd $p \ge 3$. That action is isotopic to the identity inside $U(3)$, so it acts trivially on $H_2(\mathbb{CP}^2) = \langle +1 \rangle$ and has signature **$\sigma(\mathbb{CP}^2) = +1 \notin p\mathbb{Z}$**.
 >
-> How did $\Sigma^4$ escape $p \mid \sigma$? **Three isolated fixed points on $\mathbb{CP}^2$!** In the Atiyah–Singer $G$-signature formula, their cotangent defect sum $-\sum_{m=1}^3 \cot(a_m\pi/p)\cot(b_m\pi/p)$ equals **literally $+1.0000000000$** (verified numerically in `checks/verify_witt_geometry.py`), canceling the divisibility obstruction completely! That proves geometrically why **excising fixed points is mandatory in dimension $\ge 4$**.
+> How did $\mathbb{CP}^2$ escape $p \mid \sigma$? **Three isolated fixed points $[1:0:0]$, $[0:1:0]$, $[0:0:1]$!** By the Atiyah–Singer $G$-signature theorem (1968), their cotangent defect sum $-\sum_{m=1}^3 \cot(a_m\pi/p)\cot(b_m\pi/p)$ equals **literally $+1$** (verified numerically in `checks/verify_witt_geometry.py`), matching the equivariant signature $\operatorname{Sign}(g, \mathbb{CP}^2) = +1$ and canceling the divisibility obstruction completely. That shows geometrically why **freeness is essential in dimension $\ge 4$**.
 
 ### Slide 4 — Witt Theory in Three Geometric Sentences (`14:00–21:00`)
 > **[SHOW SLIDE 4 · READ THE THREE NUMBERED SENTENCES SLOWLY]**  
@@ -83,7 +83,7 @@
 > Look at Whiteboard 5 — this single board replaces 40 pages of categorical idempotent splitting!
 > - **Panel A:** The 5-manifold cobordism tube $W^5$ connecting $X_1^4$ and $-X_2^4$.
 > - **Panel B:** The flat green bar (orbit-average: $+b_0$ twice $\to +2$) beside the flipped sine waves (oscillation: $+B$ vs $-B \to 0$).
-> - **Panel C:** Smooth $\Sigma^4$ with its three red fixed-point stars reminding us why freeness is non-negotiable.
+> - **Panel C:** Linear $C_p$ on $\mathbb{CP}^2$ with its three red fixed-point stars reminding us why freeness is non-negotiable.
 > - **Panel D:** The three literal horizontal cylinder tubes encoding $\iota$!
 
 ### Slide 8 — Comparing Three Extraction Paths (`42:00–47:00`)
@@ -101,7 +101,7 @@
 > - Seminar 2 proved $\mathrm{Sign}_{G_i}(g) = 0$ for every sheet-moving element $g \in G_i \setminus Q_i$.
 > - Seminar 3 built our persistent degree-$1$ class with $\sigma_i = +2$ via three diagonal cylinder cobordisms.
 >
-> In Seminar 4, we synchronize our two inverse limits (covering tower + shrinking meshes), unveil the **3-line $Q_i$-subcover Fourier proof** that eliminates cyclotomic polynomials and Gauss's lemma completely, run our proof through all six adversarial gates, and hand out the open HM-6 and surgery problems for collaborators!
+> In Seminar 4, we synchronize our two inverse limits (covering tower + shrinking meshes), present the **3-line $Q_i$-subcover Fourier restriction** that avoids cyclotomic polynomials and Gauss's lemma, run our proof through all six adversarial gates, and lay out the two open frontiers for collaborators.
 
 ---
 

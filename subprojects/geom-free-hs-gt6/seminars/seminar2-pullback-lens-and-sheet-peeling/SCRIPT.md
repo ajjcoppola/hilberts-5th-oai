@@ -4,7 +4,7 @@
 **Deck:** [`index.html`](index.html) · [`seminar2-pullback-lens-and-sheet-peeling.pdf`](seminar2-pullback-lens-and-sheet-peeling.pdf)  
 **Whiteboards:** [`wb03_fourier_haar_pullback_lens.png`](../figures/wb03_fourier_haar_pullback_lens.png), [`wb04_sheet_peeling_vs_hirzebruch.png`](../figures/wb04_sheet_peeling_vs_hirzebruch.png), [`wb_ref_cech_mv_staircase.png`](../figures/wb_ref_cech_mv_staircase.png)  
 **Format:** 50 min live seminar + 10 min Q&A **or** YouTube Episode 3 (~13 min: *The Lens Space Escape*) + Episode 4 (~14 min: *Sheet-Peeling vs. Spectral Sequences*)  
-**Voice:** Alan J. Coppola (first person) & `ajjax.coppola` — Pólya heuristic cadence.
+**Voice:** Alan J. Coppola (first person, Pólya heuristic cadence; drafted with AI assistance via Grok Build).
 
 ---
 
@@ -95,7 +95,7 @@
 > **[SHOW SLIDE 9]**  
 > We just killed $\mathrm{Sign}_{G_i}(g) = 0$ for every sheet-moving element $g \notin Q_i$. Now we need the other side of the collision: a **persistent nonzero signature class** $\sigma_i = +2$ that refuses to vanish as the mesh shrinks!
 >
-> In Seminar 3, we demystify Witt theory in **three geometric sentences**, show why fixed points destroy dimension $4$ via smooth $\Sigma^4$, and reveal that the intimidating $4 \times 2$ free-module Lagrangian $\iota$ is literally **three diagonal cylinder cobordisms** — completely eliminating Karoubi idempotent completion!
+> In Seminar 3, we demystify Witt theory in **three geometric sentences**, show why freeness is essential in dimension $4$ via the linear $C_p$-rotation on $\mathbb{CP}^2$, and reveal that the $4 \times 2$ free-module Lagrangian $\iota$ is literally **three diagonal cylinder cobordisms** — avoiding Karoubi idempotent completion.
 
 ---
 
@@ -103,6 +103,6 @@
 
 | Likely Audience Question | Crisp Answer |
 |---|---|
-| *"How big is $M$ in $L^{2M-1}(p^k)$, and does $s$ depend on the mesh $i$?"* | **No! That's the miracle!** $M$ depends ONLY on the compactness of $Z^+$ and the fixed coset separation $\Delta_0$ at exponent $k$ — completely independent of $i$! Hence $L^{2M-1}(p^k)$, its ball count $s$, and its cap gap $\Delta_{\mathrm{lens}} > 0$ are **fixed constants** as $i \to \infty$! |
+| *"How big is $M$ in $L^{2M-1}(p^k)$, and does $s$ depend on the mesh $i$?"* | **No — that is the key uniformity.** $M$ depends ONLY on the compactness of $Z^+$ and the fixed coset separation $\Delta_0$ at exponent $k$ — completely independent of $i$! Hence $L^{2M-1}(p^k)$, its ball count $s$, and its cap gap $\Delta_{\mathrm{lens}} > 0$ are **fixed constants** as $i \to \infty$! |
 | *"Wait — why does $k = 2$ work at $p = 2$ while $k = 1$ fails?"* | Because our Karoubi-free reflection in Seminar 3 produces signature $\sigma = +2$. At $p = 2, k = 1$, $2 \mid 2$ is NOT a contradiction! Taking $k = 2$ gives $L^{2M-1}(4)$ with $4$ disjoint sheets, forcing $4 \mid 2 \Rightarrow \bot$! |
-| *"Doesn't Mayer–Vietoris excision on $W_m$ still require controlled chain-level $L$-theory?"* | Yes! That's why we state `SingleLensPoincareTailSpec` explicitly in our honesty boundary. Ball-by-ball peeling removes the *spectral sequence bookkeeping*, while keeping the honest controlled-excision engine visible. |
+| *"Doesn't Mayer–Vietoris excision on $W_m$ still require controlled chain-level $L$-theory?"* | Yes! That's why we state `GeomPoincareTailSpec` (Interface 7.1) explicitly in our honesty boundary. Ball-by-ball peeling removes the *spectral sequence bookkeeping*, while keeping the honest controlled-excision engine visible. |

@@ -4,7 +4,7 @@
 **Deck:** [`index.html`](index.html) · [`seminar1-paths-and-covering-tower.pdf`](seminar1-paths-and-covering-tower.pdf)  
 **Whiteboards:** [`wb01_roadmap_comparing_paths.png`](../figures/wb01_roadmap_comparing_paths.png), [`wb02_covering_tower_cantor_slice.png`](../figures/wb02_covering_tower_cantor_slice.png)  
 **Format:** 50 min live seminar + 10 min Q&A **or** YouTube Episode 1 (~14 min: *The Five Paths*) + Episode 2 (~14 min: *Cantor Slices & the Menger Wall*)  
-**Voice:** Alan J. Coppola (first person) & `ajjax.coppola` — Pólya heuristic cadence, Binghamton lineage, explicit honesty boundary.
+**Voice:** Alan J. Coppola (first person, Pólya heuristic cadence, Binghamton lineage, explicit honesty boundary; drafted with AI assistance via Grok Build).
 
 ---
 
@@ -29,13 +29,13 @@
 > Why scope to free actions in $N \ge 6$? Two reasons. First, freeness clears away fixed-point singularities so you can actually see the geometric collision without tripping over Newman charts at every line. Second, $N \ge 6$ clears away four-dimensional surgery pathologies while keeping the full topological heart of the problem intact.
 >
 > **[PAUSE · POINT TO CANDOR BOX]**  
-> And here is our strict candor rule — I want this visible in every live talk and every YouTube video. We are **not** claiming an unreviewed standalone proof of the full classical Hilbert–Smith conjecture. Everything we prove across covering towers, Fourier–Haar pullback lens spaces, iterated sheet-peeling, our three-cylinder Lagrangian $\iota$, and our three-line $Q_i$-Fourier divisibility theorem is verified from scratch in Python and zero-`sorry` Lean 4. Where we cross into shrinking-mesh controlled chain extraction (`SingleLensPoincareTailSpec`), we mark that boundary in bright ink as an explicit classical interface to Ranicki / Carlsson–Pedersen / `HSFormal`.
+> And here is our strict candor rule — I want this visible in every live talk and every YouTube video. We are **not** claiming an unreviewed standalone proof of the full classical Hilbert–Smith conjecture. Rather, this is a geometric topologist's expository and conditional reading of the cleaner free $N \ge 6$ subproblem: covering towers, Fourier–Haar pullback lens spaces, iterated sheet-peeling, our three-cylinder Lagrangian $\iota$, and our three-line $Q_i$-Fourier divisibility theorem, paired with a zero-dependency Lean 4 algebraic verification skeleton (`lean-spine/`). Where we cross into shrinking-mesh controlled chain extraction (`GeomPoincareTailSpec`, Interface 7.1), we mark that boundary in bright ink as an explicit classical controlled-surgery interface (Ranicki / Carlsson–Pedersen).
 
 ### Slide 3 — Whiteboard 1: Five Paths to Hilbert–Smith (`05:00–12:00`)
 > **[SHOW WHITEBOARD 1 · ZOOM COLUMN BY COLUMN LEFT-TO-RIGHT]**  
 > Before proving a single lemma, let's look at the landscape. Why bother comparing five different paths when we only need one proof? Because in mathematics, **comparing paths is how you discover what each piece of machinery is actually doing for you.**
 >
-> Look at Column 1: **John Pardon (2013)** solved dimension $3$ completely with pure 3D geometry — minimal surfaces $F^2 \subset M^3$ and the mapping class group. Zero $L$-theory, zero signatures. It is breathtaking. Why didn't that settle dimension $4$ or $6$? Because in Seminar 3 we will construct a smooth closed $4$-manifold $\Sigma^4 = \mathbb{CP}^2 \#_{C_p}(S^1 \times S^3)^{\# p}$ with three isolated fixed points that breaks every naive four-dimensional generalization.
+> Look at Column 1: **John Pardon (2013)** solved dimension $3$ completely with pure 3D geometry — minimal surfaces $F^2 \subset M^3$ and the mapping class group. Zero $L$-theory, zero signatures. It is breathtaking. Why didn't that settle dimension $4$ or $6$? Because in Seminar 3 we will look at the standard linear $C_p$-rotation on $\mathbb{CP}^2$ with three isolated fixed points, whose Atiyah–Singer defect shows why fixed points break naive signature divisibility in dimension $4$.
 >
 > Now jump to autumn 2026 — Columns 2 and 3. **OpenAI (September 2026)** and **Alex Dabrowski (October 2026)** sit in the *exact same mathematical family*: integrality versus $p$-divisibility of a signature or Witt invariant after Haar averaging in a Euclidean chart. OpenAI packages it through an odd-sphere $S^d$ sheaf Witt lattice — equal parts $4/p^k$ crashing into a fixed denominator lattice. Dabrowski packages it through controlled $L_4(\mathcal{A}_G(T))$ over 238 Lean modules, evaluating a single cyclotomic polynomial $\Phi_{p^a}(1) = p$ against signature $1$.
 >
@@ -46,7 +46,7 @@
 ### Slide 4 — Master Comparison Table (`12:00–18:00`)
 > **[SHOW SLIDE 4 · WALK DOWN THE "SHARPEST GATE" COLUMN]**  
 > Pause the video here if you want to read every cell of this table — it is the Rosetta Stone for the entire series. Look at the rightmost column:
-> - Pardon breaks at $N \ge 4$ because of fixed points on $\Sigma^4$.
+> - Naive signature divisibility breaks for non-free actions at $N \ge 4$ because of isolated fixed points on $\mathbb{CP}^2$.
 > - Dabrowski's single-$p$ divisibility $\Phi_{p^a}(1) = p$ works on topological manifolds (where local signature is $1$), *but misses non-resolvable ENR homology manifolds* whenever an odd prime $p$ divides the Quinn index $I(X)$ — for instance $I(X) = 9, p = 3$!
 > - Scoped Spine Beta fixes both $p = 2$ and the ENR Quinn index, but still asks you to swallow a Čech–Mayer–Vietoris spectral sequence and Gauss's lemma.
 > - Depth-5 Geometry eliminates *both* spectral sequences and cyclotomic polynomials — leaving only what genuinely survives all six adversarial counterexample gates!

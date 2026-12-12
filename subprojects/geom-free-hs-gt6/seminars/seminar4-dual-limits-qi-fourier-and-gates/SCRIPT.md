@@ -1,10 +1,10 @@
 # Live & YouTube Presenter Script — Seminar 4 of 4
-## *Dual Inverse Limits, the 3-Line $Q_i$-Fourier Miracle, the 6-Gate Stress Test & Open Frontiers*
+## *Dual Inverse Limits, the 3-Line $Q_i$-Fourier Restriction, the 6-Gate Stress Test & Open Frontiers*
 
 **Deck:** [`index.html`](index.html) · [`seminar4-dual-limits-qi-fourier-and-gates.pdf`](seminar4-dual-limits-qi-fourier-and-gates.pdf)  
 **Whiteboards:** [`wb06_dual_inverse_limits_germ.png`](../figures/wb06_dual_inverse_limits_germ.png), [`wb07_three_line_qi_fourier_collision.png`](../figures/wb07_three_line_qi_fourier_collision.png), [`wb08_six_gates_and_open_frontier.png`](../figures/wb08_six_gates_and_open_frontier.png)  
-**Format:** 50 min live seminar + 10 min Q&A **or** YouTube Episode 7 (~14 min: *The 3-Line Fourier Miracle*) + Episode 8 (~13 min: *The 6-Gate Gauntlet & Open Frontiers*)  
-**Voice:** Alan J. Coppola (first person) & `ajjax.coppola` — Pólya heuristic cadence.
+**Format:** 50 min live seminar + 10 min Q&A **or** YouTube Episode 7 (~14 min: *The 3-Line $Q_i$-Fourier Restriction*) + Episode 8 (~13 min: *The 6-Gate Gauntlet & Open Frontiers*)  
+**Voice:** Alan J. Coppola (first person, Pólya heuristic cadence; drafted with AI assistance via Grok Build).
 
 ---
 
@@ -34,7 +34,7 @@
 > - Along the top, watch the $p^{a_i}$ micro-sheets of $E_{a_i}$ bundle into $p^k$ macro-sheets of $E_k$ with subcover deck group $Q_i = p^k G_i$ of index $p^k$.
 > - Along the bottom, follow the optical magnification from left to right: coarse $3\times 3$ mesh with blurry overlapping red coset circles crossing the **golden vertical Gate $i = i_0$** into the crisp $9\times 9$ mesh where all three colored caps stay strictly disjoint and $\sigma_i = +2$ locks in forever!
 
-### Slide 4 — The 3-Line $Q_i$-Subcover Fourier Miracle (`14:00–22:00`)
+### Slide 4 — The 3-Line $Q_i$-Subcover Fourier Restriction (`14:00–22:00`)
 > **[SHOW SLIDE 4 · READ EACH OF THE 3 LINES SLOWLY, LETTING IT LAND]**  
 > Now, here is the crown jewel of Depth 4 — a **three-line proof** of $p^k \mid \sigma_i$ with **zero cyclotomic polynomials and zero Gauss's lemma**:
 >
@@ -91,23 +91,23 @@
 > 1. **Menger $\mu^N$ ($N \ge 6$):** Cleared by local degree-$N$ Poincaré duality on $S^N \times \mathbb{CP}^2$.
 > 2. **Walsh Cantor maps:** Cleared by nowhere-$1$-LC (Part I).
 > 3. **$S^3 \times \mathbb{R}^{N-3}$ cylinder:** Cleared by Euclidean chart reduction + Brouwer degree $1$ of $F_0$.
-> 4. **Smooth $\Sigma^4$ (3 fixed points):** Cleared by free action (no Atiyah–Singer defects).
+> 4. **Linear $C_p$ on $\mathbb{CP}^2$ (3 fixed points):** Cleared by free action (no Atiyah–Singer defects).
 > 5. **Cut-first transversality smearing:** Cleared by keeping $S^N \times \mathbb{CP}^2$ intact under Edwards–Kirby isotopies $\beta_i \downarrow 0$.
 > 6. **Prime $p = 2$ parity:** Cleared by $k = 2$ ($L^{2M-1}(4)$) so the $4$-to-$1$ wheel yields $4 \mid 2 \implies \bot$.
 >
 > **[POINT TO THE BOTTOM GOLDEN BAR]**  
 > And right underneath, our three strict honesty buckets:
-> - **Bucket 1 (Proved & Verified, 0 `sorry`):** Covering tower + nowhere-$1$-LC, pullback lens square, sheet-peeling $\nu_k^s = 0$, 3-cylinder $\iota$, 3-line $Q_i$ Fourier restriction.
-> - **Bucket 2 (Explicit Classical Interface):** Controlled chain-level symmetric forms along shrinking triangulations $\eta_i \downarrow 0$ and tail extraction (`SingleLensPoincareTailSpec` — Ranicki / Carlsson–Pedersen / `HSFormal`).
-> - **Bucket 3 (Open Frontiers):** Two concrete problems waiting for co-authors!
+> - **Bucket 1 (Proved & Algebraic Lean Verification Skeleton):** Covering tower + nowhere-$1$-LC, pullback lens square, sheet-peeling $\nu_k^s = 0$, 3-cylinder $\iota$, 3-line $Q_i$ Fourier restriction (`lean-spine/` verifies the algebraic and arithmetic skeleton with 0 `sorry`).
+> - **Bucket 2 (Classical Interface 7.1):** Controlled chain-level symmetric forms along shrinking triangulations $\eta_i \downarrow 0$ and tail extraction (`GeomPoincareTailSpec` — Ranicki / Carlsson–Pedersen).
+> - **Bucket 3 (Open Frontiers):** Two concrete problems waiting for collaborators.
 
 ### Slide 9 — Open Frontiers & Call for Collaborators (`46:00–50:00`)
 > **[SHOW SLIDE 9 · CLOSING INVITATION]**  
 > Let me end the series by pointing at the two open doors we left wide open:
-> - **Open Problem O1 (Class HM-6 — Infinite Covering Dimension):** Every 2026 exclusion engine stops at finite covering dimension (ENRs). What if $\dim_{\mathbb{Z}} X = n < \infty$ while $\dim X = \infty$? Our Borel-join Edwards–Walsh + Williams architecture clears every finite-stage algebraic gate; the single remaining open question is **P3**: gluing local integer Poincaré duality ($clc_{\mathbb{Z}}$) continuously across simplex boundaries over Yang's $(n+2)$-dimensional orbit space!
-> - **Open Problem O2 (Pure Dim $\ge 14$ Surgery + Lean):** Can controlled high-dimensional topological surgery turn our Edwards–Kirby isotopies directly into compact manifold cobordisms over $L^{2M-1}(p^k)$, removing rational sequence-tail extraction altogether? And on the formalization side, anyone who enjoys Lean 4 can drop our 3-line $Q_i$-subcover Fourier theorem straight into `FreeHSGt6` in an afternoon!
+> - **Open Problem O1 (Geometric Replacement of Controlled Surgery, Interface 7.1):** Can high-dimensional controlled topological surgery or geometric cobordism turn our Edwards–Kirby isotopies directly into compact manifold cobordisms over $L^{2M-1}(p^k)$, removing chain-level symmetric-form tail extraction altogether? And what is the minimal geometric bridge from our cleaner free $N \ge 6$ subproblem to non-free $\mathbb{Z}_p$-actions?
+> - **Open Problem O2 (Substantive Lean 4 / Mathlib Formalization):** Our `lean-spine/` library is strictly a zero-dependency algebraic and arithmetic verification skeleton — manifold topology and controlled surgery are not formalized there. Connecting the 3-line $Q_i$-subcover Fourier restriction and sheet-peeling engine directly to Mathlib's representation theory and controlled-$L$-theory libraries is a natural next formalization project.
 >
-> Everything — the Depth-5 paper, all eight high-resolution whiteboards (PNG & SVG), all three Python verification scripts, the zero-`sorry` Lean spine, and all four slide decks — is open for review on branch `free-hs-gt6`. Thanks for sticking with us across all four seminars — let's open it up for questions!
+> Everything — the arXiv preprint, all whiteboard figures, all three Python verification scripts, the Lean 4 algebraic skeleton, and all four slide decks — is open for review on branch `free-hs-gt6`. Thanks for sticking with us across all four seminars — let's open it up for questions!
 
 ---
 

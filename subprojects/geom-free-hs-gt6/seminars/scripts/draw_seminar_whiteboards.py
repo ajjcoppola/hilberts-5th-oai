@@ -23,7 +23,7 @@ upgraded with explicit geometric drawings inside every card:
   8. wb08_six_gates_and_open_frontier.{png,svg}
      Master 6-Gate Adversarial Stress Test & Honest Frontier (HM-6 / Surgery).
 
-Authorship: ajjax.coppola (AI agent directed by Alan Coppola) & Alan J. Coppola.
+Author: Alan J. Coppola (with AI assistance via Grok Build).
 """
 
 from __future__ import annotations
@@ -191,7 +191,7 @@ def draw_wb01():
             "scope": "Dim $N = 3$ (faithful)",
             "engine": "Minimal surface $F^2$\n+ mapping class group",
             "algebra": "Zero $L$-theory\n(pure 3D geometry)",
-            "gate": "BREAKS at $N \\geq 4$:\nsmooth $\\Sigma^4$ has 3 fixed pts",
+            "gate": "BREAKS at $N \\geq 4$:\nlinear $C_p$ on $\\mathbb{CP}^2$ has 3 fixed pts",
             "icon": "surface",
         },
         {
@@ -323,7 +323,7 @@ def draw_wb01():
             ha="center", va="center", fontsize=10.8, color=GOLD, fontweight="bold", zorder=4)
     ax.text(8.0, 0.90,
             "Every layer of machinery in OpenAI & Dabrowski exists to defeat a SPECIFIC geometric trap: "
-            "Menger $\\mu^N$ (needs Poincaré duality), smooth $\\Sigma^4$ (needs free action),\n"
+            "Menger $\\mu^N$ (needs Poincaré duality), linear $C_p$ on $\\mathbb{CP}^2$ (needs free action),\n"
             "cut-first smearing (needs shrinking meshes $\\eta_i \\downarrow 0$), and $p=2$ parity (needs $k=2$). "
             "Once you see the traps, Depth-5 geometry trims the algebra to the bone.",
             ha="center", va="center", fontsize=9.0, color=INK, linespacing=1.42, zorder=4)
@@ -597,7 +597,7 @@ def draw_wb03():
     ax.text(12.78, 4.74, "Geodesic ball $U_\\alpha \\subset L^{2M-1}(p^k)$", ha="center", va="center",
             fontsize=8.2, color=GREEN, fontweight="bold", zorder=6)
 
-    ax.text(13.05, 3.88, "Three Geometric Miracles:", ha="center", va="center",
+    ax.text(13.05, 3.88, "Three Geometric Simplifications:", ha="center", va="center",
             fontsize=9.2, color=GREEN, fontweight="bold", zorder=4)
     ax.text(10.80, 3.00,
             "• Finite cover $L^{2M-1}(p^k) = U_1 \\cup \\dots \\cup U_s$ ($s < \\infty$!)\n"
@@ -754,7 +754,7 @@ def draw_wb05():
     fig, ax = _canvas()
     _header(
         ax,
-        "Whiteboard 5 — Witt Theory in 3 Sentences, the 3-Cylinder Lagrangian $\\iota$, and the Smooth $\\Sigma^4$ Gate",
+        "Whiteboard 5 — Witt Theory in 3 Sentences, the 3-Cylinder Lagrangian $\\iota$, and the Non-Free $\\mathbb{CP}^2$ Gate",
         "No Karoubi completion, no Balmer–Schlichting: reflection $J=2E-1$ kills sheet-oscillation via a cylinder and doubles the average to $2[\\mathbb{CP}^2]$",
     )
 
@@ -813,27 +813,23 @@ def draw_wb05():
     ax.text(8.61, 5.06, "$J = 2E - 1$ satisfies $J^2 = 1 + 4(E^2-E) \\simeq 1$ on free $M$ directly!",
             ha="center", va="center", fontsize=8.1, color=INK, fontweight="bold", zorder=5)
 
-    # Top-Right: Smooth Sigma^4 Fixed-Point Gate (why free action is mandatory!)
+    # Top-Right: Non-Free Linear C_p on CP^2 Gate (why free action is mandatory!)
     _card(ax, 11.42, 4.72, 4.23, 3.08, fc=TINT_RED, ec=RED, lw=1.8)
-    ax.text(13.53, 7.50, "C. Smooth $\\Sigma^4$ Fixed-Point Trap", ha="center", va="center",
+    ax.text(13.53, 7.50, "C. Non-Free Linear $C_p$ on $\\mathbb{CP}^2$", ha="center", va="center",
             fontsize=10.1, color=RED, fontweight="bold", zorder=4)
 
-    # Draw CP^2 circle with 3 red fixed-point stars + p attached handles
+    # Draw CP^2 circle with 3 red fixed-point stars
     ax.add_patch(Circle((13.53, 6.22), 0.62, facecolor=CARD_BG, edgecolor=BLUE, lw=1.9, zorder=4))
     for ang_f in [90, 210, 330]:
         rf = np.deg2rad(ang_f)
         ax.scatter([13.53 + 0.36 * np.cos(rf)], [6.22 + 0.36 * np.sin(rf)],
                    s=52, marker="*", color=RED, zorder=6)
-        # Small attached S^1 x S^3 loop outside
-        hx = 13.53 + 0.80 * np.cos(rf)
-        hy = 6.22 + 0.80 * np.sin(rf)
-        ax.add_patch(Circle((hx, hy), 0.18, facecolor=TINT_GOLD, edgecolor=GOLD, lw=1.3, zorder=3))
     ax.text(13.53, 6.22, "$\\mathbb{CP}^2$\n3 fixed pts", ha="center", va="center", fontsize=7.2, color=BLUE, fontweight="bold", zorder=5)
     ax.text(13.53, 5.06,
-            "$\\Sigma^4 = \\mathbb{CP}^2 \\#_{C_p} (S^1\\!\\times\\! S^3)^{\\# p}$:\n"
-            "$\\sigma=+1 \\notin p\\mathbb{Z}$, balanced by 3 fixed pts!\n"
-            "$\\Rightarrow$ Free action is MANDATORY in dim $\\geq 4$.",
-            ha="center", va="center", fontsize=7.6, color=INK, linespacing=1.26, zorder=5)
+            "$[z_0:z_1:z_2] \\mapsto [z_0:\\zeta_p z_1:\\zeta_p^2 z_2]$ ($p\\geq 3$):\n"
+            "$\\sigma=+1 \\notin p\\mathbb{Z}$, balanced by 3 fixed pts (AS 1968).\n"
+            "$\\Rightarrow$ Free action is essential in dim $\\geq 4$.",
+            ha="center", va="center", fontsize=7.5, color=INK, linespacing=1.26, zorder=5)
 
     # Bottom Panel: The 3 Drawn Diagonal Cylinder Cobordisms Encoding iota
     _card(ax, 0.35, 0.35, 15.30, 4.12, fc=TINT_BLUE, ec=BLUE, lw=1.9)
@@ -1000,7 +996,7 @@ def draw_wb07():
     fig, ax = _canvas()
     _header(
         ax,
-        "Whiteboard 7 — The 3-Line $Q_i$-Subcover Fourier Miracle (Zero Cyclotomics!) & Head-On Collision",
+        "Whiteboard 7 — The 3-Line $Q_i$-Subcover Fourier Restriction (No Cyclotomics) & Finite-Stage Collision",
         "Restriction $\\widehat{G_i} \\to \\widehat{Q_i}$ is $p^k$-to-$1$, grouping integer eigenspace signatures into equal $p^k$-tuples so $p^k \\mid \\sigma_i$",
     )
 
@@ -1135,7 +1131,7 @@ def draw_wb08():
     _header(
         ax,
         "Whiteboard 8 — The 6-Gate Adversarial Stress Test & Honest Frontier (What Is Proved vs. Open)",
-        "Every theorem in our seminar series must clear all 6 classical traps — and we mark the controlled-surgery interface and HM-6 frontier openly",
+        "Every theorem in our seminar series must clear all 6 classical traps — with Interface 7.1 and the two open frontiers marked explicitly",
     )
 
     gates = [
@@ -1148,7 +1144,7 @@ def draw_wb08():
         (10.69, 5.12, "Gate 3: $S^3 \\times \\mathbb{R}^{N-3}$ Cylinder", BLUE, TINT_BLUE,
          "Kills: Unlocalized $C_{p^k}$ exclusion",
          "Cleared by: Euclidean chart $B^N$\n+ Brouwer deg $1$ of $F_0$ on $S^N$", "cyl"),
-        (0.35, 2.38, "Gate 4: Smooth $\\Sigma^4$ (3 Fixed Pts)", PURPLE, TINT_PURPLE,
+        (0.35, 2.38, "Gate 4: Linear $C_p$ on $\\mathbb{CP}^2$", PURPLE, TINT_PURPLE,
          "Kills: Non-free 4D signature",
          "Cleared by: Free action excises\nfixed points (no AS defects)", "sigma4"),
         (5.52, 2.38, "Gate 5: Cut-First Smearing Trap", TEAL, TINT_TEAL,
@@ -1207,12 +1203,12 @@ def draw_wb08():
             ha="center", va="center", fontsize=10.2, color=GOLD, fontweight="bold", zorder=4)
 
     buckets = [
-        (0.60, 4.78, GREEN, TINT_GREEN, "1. PROVED & VERIFIED (0 sorry)",
+        (0.60, 4.78, GREEN, TINT_GREEN, "1. PROVED & ALGEBRAIC LEAN SKELETON",
          "Covering tower + nowhere-$1$-LC; Fourier–Haar pullback;\nsheet-peeling $\\nu_k^s=0$; 3-cyl $\\iota$ ($\\sigma=+2$); 3-line $Q_i$ ($p^k\\mid\\sigma$)."),
-        (5.60, 4.82, BLUE, TINT_BLUE, "2. EXPLICIT CLASSICAL INTERFACE",
-         "Controlled chain forms along shrinking meshes $\\eta_i\\downarrow 0$\n& tail extraction (SingleLensPoincareTailSpec / Ranicki / HSFormal)."),
-        (10.64, 4.76, RED, TINT_RED, "3. OPEN FRONTIERS (CO-AUTHORS!)",
-         "O1: HM-6 ($\\dim_\\mathbb{Z}=n$, $\\dim=\\infty$) $clc_\\mathbb{Z}$ glue.\nO2: Pure dim$\\geq 14$ surgery replacing sequence-tail extraction."),
+        (5.60, 4.82, BLUE, TINT_BLUE, "2. CLASSICAL INTERFACE 7.1",
+         "Controlled chain forms along shrinking meshes $\\eta_i\\downarrow 0$\n& tail extraction (GeomPoincareTailSpec / Ranicki / Carlsson–Pedersen)."),
+        (10.64, 4.76, RED, TINT_RED, "3. OPEN FRONTIERS",
+         "O1: Geometric cobordism replacing controlled surgery Interface 7.1.\nO2: Full Lean 4 / Mathlib formalization & non-free actions."),
     ]
     for bx, bw, bcol, btint, btitle, btxt in buckets:
         _card(ax, bx, 0.48, bw, 1.14, fc=btint, ec=bcol, lw=1.3, z=4)

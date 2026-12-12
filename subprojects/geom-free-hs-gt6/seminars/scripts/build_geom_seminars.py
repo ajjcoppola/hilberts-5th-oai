@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 HTML_SHELL = """<!DOCTYPE html>
-<!-- Authorship: ajjax.coppola (AI agent directed by Alan Coppola, using Google, Anthropic, Grok, and OpenAI tools inside a Grok Build harness) and Alan J. Coppola (Second author & editor, ajjcoppola@gmail.com). -->
+<!-- Author: Alan J. Coppola (ajjcoppola@gmail.com), with AI drafting and tooling assistance via Grok Build. -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -109,7 +109,7 @@ HTML_SHELL = """<!DOCTYPE html>
     <div class="slides">
 {slides_html}
     </div>
-    <div class="footer-disc"><code>geom-free-hs-gt6</code> · <code>ajjax.coppola</code> (AI agent directed by Alan Coppola) &amp; Alan J. Coppola · {short_label} · Press <strong>S</strong> for presenter script cues</div>
+    <div class="footer-disc"><code>geom-free-hs-gt6</code> · Alan J. Coppola (with AI assistance via Grok Build) · {short_label} · Press <strong>S</strong> for presenter script cues</div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
@@ -143,9 +143,9 @@ def s_title(title: str, subtitle: str, series_tag: str, notes: str) -> str:
         <p style="font-size:0.65em; letter-spacing:0.09em; text-transform:uppercase; color:#1f6f50; font-weight:bold; margin-bottom:0.4em;">{series_tag}</p>
         <h2>{title}</h2>
         <p class="subtitle">{subtitle}</p>
-        <p class="meta"><strong><code>ajjax.coppola</code></strong> (AI research agent directed by Alan Coppola · Grok Build)<br/>
-        and <strong>Alan J. Coppola</strong> (Second author &amp; human editor · SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
-        Subproject <code>subprojects/geom-free-hs-gt6/</code> (Branch <code>free-hs-gt6</code> · Depth-5 Geometric Edition · December 2026)</p>
+        <p class="meta"><strong>Alan J. Coppola</strong> (SUNY Binghamton Ph.D. 1980 · <code>ajjcoppola@gmail.com</code>)<br/>
+        with AI drafting, diagram-code, and verification assistance (<code>ajjax.coppola</code> · Grok Build)<br/>
+        Subproject <code>subprojects/geom-free-hs-gt6/</code> (Branch <code>free-hs-gt6</code> · Geometric Edition · December 2026)</p>
         <aside class="notes">{notes}</aside>
       </section>"""
 
@@ -199,7 +199,7 @@ def build_seminar1():
             <ul>
               <li>We do <strong>not</strong> claim an unreviewed standalone proof of the full classical Hilbert–Smith conjecture.</li>
               <li>Part I, pullback lens maps, sheet-peeling, 3-cylinder $\\iota$, and 3-line $Q_i$ Fourier are proved &amp; verified.</li>
-              <li>The shrinking-mesh chain extraction interface (<code>SingleLensPoincareTailSpec</code>) is flagged explicitly.</li>
+              <li>The shrinking-mesh chain extraction interface (<code>GeomPoincareTailSpec</code>, Interface 7.1) is flagged explicitly.</li>
             </ul>
           </div>
         </div>""",
@@ -233,7 +233,7 @@ def build_seminar1():
               <td>Minimal surface $F^2 \\subset M^3$ + Nielsen realization</td>
               <td>Pure 3D topology; zero $L$-theory</td>
               <td>Mapping class group obstruction (no signature)</td>
-              <td><strong>Breaks at $N \\ge 4$:</strong> smooth $\\Sigma^4$ has 3 fixed pts</td>
+              <td><strong>Breaks at $N \\ge 4$:</strong> linear $C_p$ on $\\mathbb{CP}^2$ has 3 fixed pts</td>
             </tr>
             <tr>
               <td><strong>2. OpenAI (Sep 2026)</strong></td>
@@ -666,7 +666,7 @@ def build_seminar2():
           <div class="def">
             <strong>The Cliffhanger for Seminar 3:</strong><br/>
             We now know every sheet-moving element $g \\notin Q_i$ has equivariant signature $0$. To get a contradiction, we need a <em>nonzero</em> persistent signature class ($\\sigma = +2$) — without using Karoubi completion or Balmer–Schlichting!<br/><br/>
-            <strong>Next time:</strong> Witt theory in <strong>3 geometric sentences</strong>, why fixed points destroy dimension 4 (smooth $\\Sigma^4$), and the <strong>3 diagonal cylinder cobordisms</strong> hiding inside the $4\\times 2$ Lagrangian $\\iota$!
+            <strong>Next time:</strong> Witt theory in <strong>3 geometric sentences</strong>, why freeness is essential in dimension 4 (linear $C_p$ on $\\mathbb{CP}^2$), and the <strong>3 diagonal cylinder cobordisms</strong> hiding inside the $4\\times 2$ Lagrangian $\\iota$!
           </div>
         </div>""",
             "Wrap Seminar 2 cleanly. Preview the three literal cylinder tubes of Seminar 3."
@@ -726,8 +726,8 @@ def build_seminar3():
             </tr>
             <tr class="warnrow">
               <td><strong>4. Intersection form WITH fixed points</strong></td>
-              <td>Smooth $\\Sigma^4$ gate</td>
-              <td>$\\Sigma^4 = \\mathbb{CP}^2 \\#_{C_p}(S^1\\times S^3)^{\\# p}$ has smooth $C_p$-action with $\\sigma = +1 \\notin p\\mathbb{Z}$, balanced by <strong>3 isolated fixed points</strong>!</td>
+              <td>Non-free $\\mathbb{CP}^2$ gate</td>
+              <td>Linear $C_p$-rotation $[z_0:\\zeta_p z_1:\\zeta_p^2 z_2]$ on $\\mathbb{CP}^2$ ($p\\ge 3$) has $\\sigma = +1 \\notin p\\mathbb{Z}$, balanced by <strong>3 isolated fixed points</strong> (Atiyah–Singer 1968).</td>
             </tr>
             <tr class="hl">
               <td><strong>5. Free Witt class / Signature $\\sigma$</strong></td>
@@ -740,7 +740,7 @@ def build_seminar3():
         ),
         s_slide(
             "Act I · Dimension 3 vs. Dimension 4 vs. Dimension N ≥ 6", "08–14 min",
-            "<span class='badge cmp'>COMPARISON</span> Why Pardon's 3D Trick Breaks in Dimension 4 — the Smooth $\\Sigma^4$ Trap",
+            "<span class='badge cmp'>COMPARISON</span> Why Freeness Is Essential in Dimension 4 — Linear $C_p$ on $\\mathbb{CP}^2$",
             """        <table>
           <thead>
             <tr>
@@ -760,7 +760,7 @@ def build_seminar3():
             <tr class="warnrow">
               <td><strong>$N = 4$ (Fixed-point trap!)</strong></td>
               <td>Urysohn shell $\\Sigma_t$ still exists in every $N \\ge 3$ with nontrivial $\\check{H}^1$ (Theorem U2)...</td>
-              <td>...but $\\Sigma^4 = \\mathbb{CP}^2 \\#_{C_p}(S^1\\times S^3)^{\\# p}$ acts nontrivially on $H^1$ while fixing $H_2 = \\langle+1\\rangle$ ($\\sigma = +1 \\notin p\\mathbb{Z}$)!</td>
+              <td>...but linear $C_p$-rotation $[z_0:\\zeta_p z_1:\\zeta_p^2 z_2]$ on $\\mathbb{CP}^2$ fixes $H_2 = \\langle+1\\rangle$ ($\\sigma = +1 \\notin p\\mathbb{Z}$) via 3 isolated fixed points!</td>
               <td>Atiyah–Singer $G$-signature defect at 3 fixed points $= -\\sum \\cot(a_m\\pi/p)\\cot(b_m\\pi/p) = +1$! <strong>Free action is mandatory!</strong></td>
             </tr>
             <tr class="hl">
@@ -822,7 +822,7 @@ def build_seminar3():
         ),
         s_wb(
             "Act II · Whiteboard Walkthrough", "35–42 min",
-            "Whiteboard 5 — Witt Cobordism, Average vs. Oscillation, Three Cylinders of $\\iota$ &amp; $\\Sigma^4$",
+            "Whiteboard 5 — Witt Cobordism, Average vs. Oscillation, Three Cylinders of $\\iota$ &amp; $\\mathbb{CP}^2$",
             "wb05_witt_cobordism_3cylinders.png",
             "Top-left: 5-manifold cobordism tube W^5. Top-middle: flat average (+2) vs. flipped oscillation (0). Top-right: smooth Σ^4 with 3 fixed points. Bottom: the 3 literal cylinder cobordisms of ι.",
             "Walk through all four panels of Whiteboard 5. Pause on Panel B (the flat green average bar vs. the blue/red flipped sine waves) and Panel D (the three horizontal cylinder tubes). Every geometric topologist in the room will nod immediately."
@@ -880,7 +880,7 @@ def build_seminar3():
           <div class="def">
             <strong>The Finale in Seminar 4:</strong><br/>
             We have $\\mathrm{Sign}_{G_i}(g) = 0$ off $Q_i$ (Seminar 2) and persistent $\\sigma_i = +2$ (Seminar 3). How do we deduce $p^k \\mid \\sigma_i$ — <em>without a single cyclotomic polynomial or Gauss's lemma</em>?<br/><br/>
-            <strong>Next time:</strong> Dual inverse limits, the <strong>3-line $Q_i$-subcover Fourier miracle</strong>, the master 6-gate stress test, and the open HM-6 &amp; surgery frontiers!
+            <strong>Next time:</strong> Dual inverse limits, the <strong>3-line $Q_i$-subcover Fourier restriction</strong>, the 6-gate stress test, and the two open frontiers!
           </div>
         </div>""",
             "Close Seminar 3 with momentum leading straight into the 3-line Fourier climax of Seminar 4."
@@ -905,7 +905,7 @@ def build_seminar3():
 def build_seminar4():
     slides = [
         s_title(
-            "Seminar 4: Dual Inverse Limits, the 3-Line $Q_i$-Fourier Miracle &amp; the 6-Gate Stress Test",
+            "Seminar 4: Dual Inverse Limits, the 3-Line $Q_i$-Fourier Restriction &amp; the 6-Gate Stress Test",
             "Unifying Covering Towers with Shrinking Triangulations, Replacing Cyclotomic Polynomials in 3 Lines, and Mapping the Open Frontier",
             "Geometric Topologist's Seminar Series · Part 4 of 4 (Live 50m / YouTube Ep. 7–8)",
             "Welcome to the grand finale, Seminar 4! Today we pull the entire proof into one unified picture of TWO synchronized inverse limits, unveil the Depth-4 crown jewel — a 3-line character-restriction proof of p^k | sigma_i that eliminates cyclotomic polynomials and Gauss's lemma completely — run the whole argument through all 6 adversarial counterexample gates, and lay out the honest open frontiers for co-authors."
@@ -950,7 +950,7 @@ def build_seminar4():
             "Trace the two horizontal tracks together! Point at the golden vertical line Gate i = i_0: to the left, coset clouds overlap and numbers bounce around (-7, 13, 0, 5); to the right, every cap is separated and sigma_i = +2 is frozen forever."
         ),
         s_slide(
-            "Act II · The 3-Line Q_i-Subcover Miracle", "14–22 min",
+            "Act II · The 3-Line Q_i-Subcover Fourier Restriction", "14–22 min",
             "<span class='badge d5'>DEPTH-5 CROWN JEWEL</span> Theorem: 3-Line $Q_i$-Subcover Proof of $p^k \\mid \\sigma_i$ (Zero Cyclotomics!)",
             """        <div class="thm">
           <strong>Theorem ($Q_i$-Subcover Fourier Divisibility — Verified in <code>checks/verify_subcover_avg.py</code>):</strong><br/>
@@ -1081,24 +1081,24 @@ def build_seminar4():
             "<span class='badge opn'>OPEN FRONTIER</span> Where You Can Jump In (Co-Authors &amp; Formalizers)",
             """        <div class="cols">
           <div class="warn">
-            <strong>Open Problem O1 — Class HM-6 ($\\dim_{\\mathbb{Z}} X = n < \\infty$, $\\dim X = \\infty$):</strong><br/>
-            Every 2026 exclusion engine (OpenAI ENR, Dabrowski $k$-tower, bounded-dim Euler no-go) fails when $\\dim_{\\mathbb{Z}} X = n$ but covering dimension $\\dim X = \\infty$.
+            <strong>Open Problem O1 — Geometric Replacement of Controlled Surgery (Interface 7.1):</strong><br/>
+            Can high-dimensional controlled topological surgery or geometric cobordism replace the controlled chain-level symmetric-form interface <code>GeomPoincareTailSpec</code> directly over $L^{2M-1}(p^k)$?
             <ul>
-              <li>Borel-join Edwards–Walsh + Williams stages pass all finite algebraic gates (G0–G4).</li>
-              <li><strong>Open glue P3:</strong> can local integer Poincaré duality ($clc_{\\mathbb{Z}}$) be glued continuously across simplex boundaries over Yang's $(n+2)$-dimensional orbit space?</li>
+              <li>Goal: turn Edwards–Kirby isotopies $\\Psi_t^{g,g'}$ directly into compact manifold cobordisms over $L^{2M-1}(p^k)$ without chain-level tail extraction.</li>
+              <li>Secondary direction: identify what minimal additional ingredient bridges from our cleaner free $N \\ge 6$ proof to non-free $\\mathbb{Z}_p$-actions.</li>
             </ul>
           </div>
           <div class="def">
-            <strong>Open Problem O2 — Pure Dim $\\ge 14$ Surgery Replacement + Lean Extension:</strong>
+            <strong>Open Problem O2 — Substantive Lean 4 / Mathlib Formalization:</strong>
             <ul>
-              <li><strong>Geometry:</strong> Can controlled topological surgery in dim $N + 8 \\ge 14$ turn our Edwards–Kirby isotopies $\\Psi_t^{g,g'}$ directly into compact manifold cobordisms over $L^{2M-1}(p^k)$, removing rational sequence-tail extraction ($K_{-m} = 0$) altogether?</li>
-              <li><strong>Lean 4:</strong> Formalize the 3-line $Q_i$-subcover Fourier theorem directly inside <code>FreeHSGt6</code> alongside <code>CyclotomicDivisibility.lean</code>!</li>
+              <li><strong>Current status:</strong> <code>lean-spine/</code> is a zero-dependency algebraic &amp; arithmetic verification skeleton (0 <code>sorry</code>, standard axioms only), NOT a formalization of manifold topology or controlled surgery.</li>
+              <li><strong>Open task:</strong> Connect the 3-line $Q_i$-subcover Fourier restriction and sheet-peeling engine directly to Mathlib's representation theory and controlled-$L$-theory libraries.</li>
             </ul>
           </div>
         </div>
         <div class="thm" style="margin-top:0.35em;">
-          <strong>Reproducible Artifacts (Branch <code>free-hs-gt6</code> · Tag <code>checkpoint/geom-free-hs-gt6-2026-12-10</code>):</strong>
-          Paper PDF + TeX · 8 High-DPI Whiteboards (PNG+SVG) · 3 Python Verification Scripts · Zero-<code>sorry</code> Lean 4 Spine · 4 Seminar Decks &amp; Live/YouTube Scripts. Contact: <code>ajjcoppola@gmail.com</code>
+          <strong>Reproducible Artifacts (Branch <code>free-hs-gt6</code>):</strong>
+          arXiv Preprint PDF + TeX · 10 Whiteboard Figures · 3 Python Verification Scripts · Lean 4 Algebraic Skeleton (<code>lean-spine/</code>) · 4 Seminar Decks &amp; Scripts. Contact: <code>ajjcoppola@gmail.com</code>
         </div>""",
             "Close the 4-part series with an open invitation to geometric topologists, cohomological-dimension specialists, and Lean 4 formalizers. Thank the audience and invite questions!"
         ),
