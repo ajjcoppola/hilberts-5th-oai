@@ -26,9 +26,13 @@ See [`AI_VIDEO_PRODUCTION_GUIDE.md`](AI_VIDEO_PRODUCTION_GUIDE.md) for:
 - Six ready-to-paste **Manim scene blueprints** (`CantorSliceLift`, `CosetBumpToWheel`, `SheetPeelingBalls`, `ThreeCylinderIota`, `MicroscopeGateI0`, `CharacterWheelCollapse`).
 - Complete 8-episode YouTube arc, thumbnail concepts, and math-integrity QA checklist.
 
-**First two 1080p60 Manim clips are already rendered and visually audited in [`animations/rendered/`](animations/README.md):**
-- [`CharacterWheelCollapse.mp4`](animations/rendered/CharacterWheelCollapse.mp4) *(23.7 s, 1080p60, 2.8 MB)* — 3-Line $Q_i$-Subcover Fourier Miracle ($C_9 \to C_3$, $C_8 \to C_2$ parity fix, head-on collision $+2$ vs. $p^k \mid \sigma_i$).
-- [`SheetPeelingBalls.mp4`](animations/rendered/SheetPeelingBalls.mp4) *(20.8 s, 1080p60, 2.8 MB)* — Pullback lens space $L^{2M-1}(p^k)$ geodesic balls peeling off $S^{2M-1}$ across $\Delta_{\mathrm{lens}} > 0$ into zero-diagonal block permutation matrices.
+**All 6 broadcast 1080p60 Manim clips are rendered and visually audited in [`animations/rendered/`](animations/README.md):**
+- [`CantorSliceLift.mp4`](animations/rendered/CantorSliceLift.mp4) *(16.7 s, 1080p60, 1.9 MB)* — Ep 2: Covering tower, Cantor slice $U\times\mathbb{Z}_p \subset \mathbb{R}^N$, Yang contradiction & Menger $\mu^N$ gate.
+- [`CosetBumpToWheel.mp4`](animations/rendered/CosetBumpToWheel.mp4) *(15.7 s, 1080p60, 1.8 MB)* — Ep 3: Gaussian coset bumps $\to$ rigid $90^\circ$ rotation on $S^{2M-1}$ $\to$ pullback square over $L^{2M-1}(4)$.
+- [`SheetPeelingBalls.mp4`](animations/rendered/SheetPeelingBalls.mp4) *(20.8 s, 1080p60, 2.8 MB)* — Ep 4: Pullback lens space $L^{2M-1}(p^k)$ geodesic balls peeling off $S^{2M-1}$ across $\Delta_{\mathrm{lens}} > 0$ into zero-diagonal block permutation matrices.
+- [`ThreeCylinderIota.mp4`](animations/rendered/ThreeCylinderIota.mp4) *(16.7 s, 1080p60, 2.1 MB)* — Ep 6: Reflection $J = 2E - 1$ wave flip, 3 literal cylinder cobordisms ($4\times 2$ Lagrangian $\iota$), smooth $\Sigma^4$ gate.
+- [`MicroscopeGateI0.mp4`](animations/rendered/MicroscopeGateI0.mp4) *(15.4 s, 1080p60, 2.3 MB)* — Ep 7: 2-tier cover, $3\times 3\to 12\times 12$ mesh refinement, coset clouds snapping crisp across Gate $i=i_0$, scale-$0^+$ germ.
+- [`CharacterWheelCollapse.mp4`](animations/rendered/CharacterWheelCollapse.mp4) *(23.7 s, 1080p60, 2.8 MB)* — Ep 7: 3-Line $Q_i$-Subcover Fourier Miracle ($C_9 \to C_3$, $C_8 \to C_2$ parity fix, head-on collision $+2$ vs. $p^k \mid \sigma_i$).
 
 ---
 
