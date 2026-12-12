@@ -19,12 +19,16 @@ Every seminar includes an interactive **Reveal.js + KaTeX** deck (press `S` for 
 
 ---
 
-## AI Video Production Playbook
+## AI Video Production Playbook & Rendered Manim Clips
 
 See [`AI_VIDEO_PRODUCTION_GUIDE.md`](AI_VIDEO_PRODUCTION_GUIDE.md) for:
 - Why diffusion image/video AI fails on math diagrams (and our exact 80/20 hybrid stack: Alan's real voice + Descript + zoomed SVG whiteboards + targeted **Manim Community** animations).
 - Six ready-to-paste **Manim scene blueprints** (`CantorSliceLift`, `CosetBumpToWheel`, `SheetPeelingBalls`, `ThreeCylinderIota`, `MicroscopeGateI0`, `CharacterWheelCollapse`).
 - Complete 8-episode YouTube arc, thumbnail concepts, and math-integrity QA checklist.
+
+**First two 1080p60 Manim clips are already rendered and visually audited in [`animations/rendered/`](animations/README.md):**
+- [`CharacterWheelCollapse.mp4`](animations/rendered/CharacterWheelCollapse.mp4) *(23.7 s, 1080p60, 2.8 MB)* — 3-Line $Q_i$-Subcover Fourier Miracle ($C_9 \to C_3$, $C_8 \to C_2$ parity fix, head-on collision $+2$ vs. $p^k \mid \sigma_i$).
+- [`SheetPeelingBalls.mp4`](animations/rendered/SheetPeelingBalls.mp4) *(20.8 s, 1080p60, 2.8 MB)* — Pullback lens space $L^{2M-1}(p^k)$ geodesic balls peeling off $S^{2M-1}$ across $\Delta_{\mathrm{lens}} > 0$ into zero-diagonal block permutation matrices.
 
 ---
 
