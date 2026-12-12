@@ -1,0 +1,6 @@
+name = "GeomFreeHS"
+version = "0.1.0"
+defaultTargets = ["GeomFreeHS"]
+
+[[lean_lib]]
+name = "GeomFreeHS"
