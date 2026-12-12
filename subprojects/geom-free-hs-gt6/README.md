@@ -21,10 +21,12 @@ Recursively simplify the free $N \ge 6$ Hilbert–Smith exclusion proof across *
 
 | Path | Role |
 |------|------|
+| `arxiv/main.tex`, `arxiv/main.pdf`, `arxiv/arxiv-submission.tar.gz` | **Paper 1 (Formal arXiv Preprint):** Direct, self-contained 14-page geometric proof using our Depth-5 simplifications, with inline `[Lean: ...]` tags, full references, verified arXiv upload tarball, and `DISTRIBUTION_GUIDE.md` |
+| `lean-spine/` | **Standalone Zero-Dependency Lean 4.16.0 Formal Spine (`GeomFreeHS`):** Machine-checked covering-tower, sheet-peeling, three-cylinder Lagrangian, $Q_i$-subcover Fourier restriction, scale-$0^+$ germ, and master exclusion (`lake build` < 2s, 0 `sorry`, 0 custom axioms) |
+| `paper/main.tex` & `paper/main.pdf` | **Paper 2 (Companion Expository & Comparative Monograph):** Reference collateral with the 5-path comparative survey, counterexample gates, and full expository depth |
 | `DEPTH_LEDGER.md` | Live tracking table of Depth 1..5 simplifications & counterexample gates |
 | `sherlock/depth{1..5}_sherlock.md` | Six-step Sherlock Mode audits at each depth |
-| `paper/main.tex` & `paper/main.pdf` | Evolving geometric arXiv-style manuscript (template derived from `9d15`) |
 | `figures/` | High-DPI PNG + SVG programmatic geometric figures |
 | `scripts/draw_geom_figures.py` | Reproducible figure renderer |
-| `checks/` | Python verification scripts for covering transfers, Witt cobordism, cyclotomic averaging |
-| `seminars/` | 4-part Live & YouTube seminar suite (Reveal.js + KaTeX decks, 1920×1080 PDFs, word-for-word scripts, 8 upgraded geometric whiteboards `wb01`–`wb08`, AI Video Production Playbook) |
+| `checks/` | Python verification scripts for covering transfers, Witt cobordism, and $Q_i$-subcover Fourier averaging |
+| `seminars/` | 4-part Live & YouTube seminar suite (Reveal.js + KaTeX decks, 1920×1080 PDFs, word-for-word scripts, 8 upgraded geometric whiteboards `wb01`–`wb08`, AI Video Production Playbook, and 6 broadcast 1080p60 Manim animations in `seminars/animations/`) |
