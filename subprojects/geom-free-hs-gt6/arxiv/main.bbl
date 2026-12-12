@@ -7,6 +7,10 @@
 \providecommand{\href}[2]{#2}
 \begin{thebibliography}{10}
 
+\bibitem{AtiyahSinger1968}
+M.~F. Atiyah and I.~M. Singer, \emph{The index of elliptic operators: {III}},
+  Annals of Mathematics \textbf{87} (1968), no.~3, 546--604.
+
 \bibitem{Bestvina1988}
 Mladen Bestvina, \emph{Characterizing $k$-dimensional universal {M}enger
   compacta}, Memoirs of the American Mathematical Society \textbf{71} (1988),
@@ -25,15 +29,28 @@ Gunnar Carlsson and Erik~Kj\ae{}r Pedersen, \emph{Controlled algebra and the
 Alan~J. Coppola, \emph{On {$p$}-adic transformation groups}, Ph.D. thesis,
   State University of New York at Binghamton, 1980, Advisor: Louis F. McAuley.
 
+\bibitem{CoppolaCompanion2026}
+\bysame, \emph{A geometric topologist's reading of free $p$-adic actions on
+  manifolds ({$N \ge 6$}): Comparative exposition, counterexample gates, and
+  seminar suite}, Companion expository monograph (with AI research assistance)
+  in repository \texttt{ajjcoppola/hilberts-5th-oai}, branch
+  \texttt{free-hs-gt6}, \texttt{subprojects/geom-free-hs-gt6/paper/main.pdf},
+  2026.
+
 \bibitem{Dabrowski2026}
-Alex Dabrowski, \emph{{\texttt{HSFormal}}: Formalizing tail signatures and free
-  $p$-adic exclusions in {L}ean~4}, GitHub repository \texttt{adbrw/HS\_proof}
-  and companion notes, 2026.
+Alex Dabrowski, \emph{Integral tail signatures and the {H}ilbert--{S}mith
+  conjecture}, Preprint (with AI agents) and {L}ean~4 formalization
+  \texttt{HSFormal} at \texttt{github.com/adbrw/HS\_proof}, October 8, 2026.
 
 \bibitem{Dranishnikov1988}
 A.~N. Dranishnikov, \emph{On free actions of zero-dimensional compact groups},
   Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya \textbf{52} (1988),
   no.~1, 212--228.
+
+\bibitem{Dranishnikov1995}
+\bysame, \emph{A characterization of the free actions of zero-dimensional
+  compact groups on $k$-dimensional {M}enger compacta}, Izvestiya: Mathematics
+  \textbf{59} (1995), no.~1, 27--40.
 
 \bibitem{EdwardsKirby1971}
 Robert~D. Edwards and Robion~C. Kirby, \emph{Deformations of spaces of
@@ -48,8 +65,8 @@ M.~H.~A. Newman, \emph{A theorem on periodic transformations of spaces},
   Quarterly Journal of Mathematics \textbf{2} (1931), 1--8.
 
 \bibitem{OpenAI2026}
-{OpenAI}, \emph{Controlled {$L$}-theory and free $p$-adic actions on
-  topological manifolds}, Preprint, 2026.
+{OpenAI}, \emph{The {H}ilbert--{S}mith conjecture in every finite dimension},
+  Preprint, September 23, 2026.
 
 \bibitem{Pardon2013}
 John Pardon, \emph{The {H}ilbert--{S}mith conjecture for three-manifolds},
@@ -70,22 +87,18 @@ Andrew Ranicki, \emph{The algebraic theory of surgery {I}: {F}oundations},
   Tracts in Mathematics, vol. 102, Cambridge University Press, Cambridge, 1992.
 
 \bibitem{Raymond1961}
-Frank Raymond, \emph{Cohomological and dimension theoretical properties of
-  orbit spaces of $p$-adic actions}, Proceedings of the Conference on
-  Transformation Groups (New Orleans, 1967) (1968), 354--365.
+Frank Raymond, \emph{The orbit spaces of totally disconnected groups of
+  transformations on manifolds}, Proceedings of the American Mathematical
+  Society \textbf{12} (1961), 1--7.
 
-\bibitem{CoppolaCompanion2026}
-\texttt{ajjax.coppola} and Alan~J. Coppola, \emph{A geometric topologist's
-  proof excluding free $p$-adic actions on manifolds ({$N \ge 6$}): Comparative
-  exposition, counterexample gates, and seminar suite}, Companion expository
-  monograph in repository \texttt{ajjcoppola/hilberts-5th-oai}, branch
-  \texttt{free-hs-gt6}, \texttt{subprojects/geom-free-hs-gt6/paper/main.pdf},
-  2026.
+\bibitem{RaymondWilliams1963}
+Frank Raymond and R.~F. Williams, \emph{Examples of $p$-adic transformation
+  groups}, Annals of Mathematics \textbf{78} (1963), no.~1, 92--106.
 
 \bibitem{Walsh1976}
 John~J. Walsh, \emph{Light open and open mappings on manifolds, {II}},
   Transactions of the American Mathematical Society \textbf{217} (1976),
-  271--288.
+  271--284.
 
 \bibitem{Yang1960}
 Chung-Tao Yang, \emph{$p$-adic transformation groups}, Michigan Mathematical

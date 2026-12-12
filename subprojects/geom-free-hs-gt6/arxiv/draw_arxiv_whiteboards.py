@@ -766,7 +766,7 @@ def draw_fig09():
     fig, ax = _canvas(W, H)
     _title_bar(
         ax, W, H,
-        r"Three-Line $Q_i$-Subcover Fourier Restriction: Zero Cyclotomic Polynomials!",
+        r"Three-Line $Q_i$-Subcover Fourier Restriction (Without Cyclotomic Polynomials)",
         r"$\mathrm{Sign}_{G_i}(g) = 0$ off $Q_i \;\Rightarrow\; m_j$ depends only on $\chi_j|_{Q_i} \;\Rightarrow\; \widehat{G_i} \to \widehat{Q_i}$ is $p^k$-to-$1 \;\Rightarrow\; p^k \mid \sigma_i$.",
     )
 
@@ -848,20 +848,20 @@ def draw_fig09():
 
 
 # ==============================================================================
-# FIG 10: Finite-Stage Collision (p^k | 2 => False) & Smooth Sigma^4 Counterexample
+# FIG 10: Finite-Stage Collision (p^k | 2 => False) & Non-Free Linear CP^2 Action
 # ==============================================================================
 def draw_fig10():
     W, H = 10.6, 4.8
     fig, ax = _canvas(W, H)
     _title_bar(
         ax, W, H,
-        r"Finite-Stage Contradiction in $\mathbb{Z}$ and Why Freeness Is Mandatory ($\Sigma^4$)",
-        r"At a single resolved stage $i^* = \max(i_0, i_1)$, the two tracks collide in $\mathbb{Z}$; non-free actions evade via fixed points.",
+        r"Finite-Stage Contradiction in $\mathbb{Z}$ and Why Freeness Is Essential ($\mathbb{CP}^2$)",
+        r"At a single resolved stage $i^* = \max(i_0, i_1)$, the two tracks collide in $\mathbb{Z}$; fixed points break off-$Q_i$ vanishing.",
     )
 
     # Panel A: Head-on collision at finite stage i*
     _card(ax, 0.25, 0.25, 5.60, 3.65, fc=TINT_BLUE, ec=BLUE, lw=1.8)
-    ax.text(3.05, 3.66, r"A. Head-On Collision at Stage $i^* = \max(i_0, i_1)$",
+    ax.text(3.05, 3.66, r"A. Finite-Stage Collision at $i^* = \max(i_0, i_1)$",
             ha="center", va="center", fontsize=11.3, fontweight="bold", color=BLUE)
 
     # Two tracks entering collision box
@@ -881,42 +881,42 @@ def draw_fig10():
 
     # Red contradiction card
     _card(ax, 3.48, 1.36, 2.15, 2.02, fc=TINT_RED, ec=RED, lw=2.2, z=4)
-    ax.text(4.56, 3.12, r"$p^{k(p)} \mid 2$ in $\mathbb{Z}$!", ha="center", va="center",
+    ax.text(4.56, 3.12, r"$p^{k(p)} \mid 2$ in $\mathbb{Z}$", ha="center", va="center",
             fontsize=11.5, fontweight="bold", color=RED, zorder=5)
     ax.text(4.56, 2.52, r"Odd $p \geq 3$ ($k=1$):" + "\n" + r"$p \mid 2 \;\Rightarrow\; \bot$",
             ha="center", va="center", fontsize=9.8, color=INK, zorder=5)
     ax.text(4.56, 1.78, r"Even $p = 2$ ($k=2$):" + "\n" + r"$4 \mid 2 \;\Rightarrow\; \bot$",
             ha="center", va="center", fontsize=9.8, fontweight="bold", color=RED, zorder=5)
 
-    ax.text(3.05, 0.72, "Lean 4: GeomFreeHS.no_free_padic_manifold_action (0 sorry)",
-            ha="center", va="center", fontsize=8.8, fontweight="bold", color=BLUE, family="DejaVu Sans Mono")
+    ax.text(3.05, 0.72, "Lean 4 skeleton: no_free_padic_manifold_action (conditional on Interface 7.1)",
+            ha="center", va="center", fontsize=8.0, fontweight="bold", color=BLUE, family="DejaVu Sans Mono")
 
-    # Panel B: Smooth Sigma^4 non-free fixed-point counterexample
+    # Panel B: Standard linear C_p-action on CP^2 with 3 isolated fixed points
     _card(ax, 6.08, 0.25, 4.27, 3.65, fc=TINT_RED, ec=RED, lw=1.8)
-    ax.text(8.22, 3.66, r"B. Why Freeness Matters: Smooth $\Sigma^4$",
-            ha="center", va="center", fontsize=11.2, fontweight="bold", color=RED)
+    ax.text(8.22, 3.66, r"B. Non-Free Example: Linear $C_p$ on $\mathbb{CP}^2$",
+            ha="center", va="center", fontsize=11.0, fontweight="bold", color=RED)
 
-    # Central CP^2 disk with 3 fixed stars and 3 permuted handles (S^1 x S^3)
-    sx, sy = 8.22, 2.24
-    ax.add_patch(Circle((sx, sy), 0.72, facecolor=CARD_BG, edgecolor=BLUE, lw=2.2, zorder=4))
-    ax.text(sx, sy + 0.10, r"$\mathbb{CP}^2$", ha="center", va="center", fontsize=11.0, fontweight="bold", color=BLUE, zorder=5)
-    ax.text(sx, sy - 0.14, r"3 fixed pts", ha="center", va="center", fontsize=8.2, fontweight="bold", color=RED, zorder=5)
+    sx, sy = 8.22, 2.38
+    ax.add_patch(Circle((sx, sy), 0.86, facecolor=CARD_BG, edgecolor=BLUE, lw=2.2, zorder=4))
+    ax.text(sx, sy + 0.14, r"$\mathbb{CP}^2$", ha="center", va="center", fontsize=11.5, fontweight="bold", color=BLUE, zorder=5)
+    ax.text(sx, sy - 0.12, r"$\sigma(\mathbb{CP}^2) = +1$", ha="center", va="center", fontsize=9.0, fontweight="bold", color=INK, zorder=5)
 
-    # 3 fixed-point stars well clear of center label
-    for ang in [np.pi / 2, np.pi / 2 + 2 * np.pi / 3, np.pi / 2 + 4 * np.pi / 3]:
-        ax.plot(sx + 0.52 * np.cos(ang), sy + 0.50 * np.sin(ang), "*", ms=9.5, color=RED, zorder=6)
+    # 3 isolated fixed points [1:0:0], [0:1:0], [0:0:1] with clean coordinate labels
+    fp_specs = [
+        (np.pi / 2, r"$[1:0:0]$", 0.0, 0.42),
+        (np.pi / 2 + 2 * np.pi / 3, r"$[0:1:0]$", -0.62, -0.10),
+        (np.pi / 2 + 4 * np.pi / 3, r"$[0:0:1]$", 0.62, -0.10),
+    ]
+    for ang, lbl, dx, dy in fp_specs:
+        fx, fy = sx + 0.62 * np.cos(ang), sy + 0.58 * np.sin(ang)
+        ax.plot(fx, fy, "*", ms=10.5, color=RED, zorder=6)
+        ax.text(fx + dx, fy + dy, lbl, ha="center", va="center", fontsize=8.4, fontweight="bold", color=RED, zorder=6)
 
-    # 3 cyclically permuted handles (S^1 x S^3) around boundary
-    for ang in [np.pi / 2, np.pi / 2 + 2 * np.pi / 3, np.pi / 2 + 4 * np.pi / 3]:
-        hx, hy = sx + 0.98 * np.cos(ang), sy + 0.94 * np.sin(ang)
-        ax.add_patch(Circle((hx, hy), 0.24, facecolor=TINT_GOLD, edgecolor=GOLD, lw=1.8, zorder=3))
-        ax.text(hx, hy, r"$S^1\!\times\!S^3$", ha="center", va="center", fontsize=7.2, fontweight="bold", color=GOLD, zorder=5)
-
-    _card(ax, 6.30, 0.40, 3.82, 0.84, fc=CARD_BG, ec=RED, lw=1.4, z=4)
-    ax.text(8.21, 0.98, r"$\Sigma^4 = \mathbb{CP}^2 \#_{C_p} (S^1\!\times\!S^3)^{\# p}$ has $\sigma = +1 \notin p\mathbb{Z}$",
+    _card(ax, 6.28, 0.38, 3.86, 0.96, fc=CARD_BG, ec=RED, lw=1.4, z=4)
+    ax.text(8.21, 1.08, r"$[z_0:z_1:z_2] \mapsto [z_0:\zeta_p z_1:\zeta_p^2 z_2]$ ($p \geq 3$)",
             ha="center", va="center", fontsize=9.2, fontweight="bold", color=INK, zorder=5)
-    ax.text(8.21, 0.62, r"Atiyah–Singer fixed-point defects evade $\nu_k^s = 0$!",
-            ha="center", va="center", fontsize=9.2, fontweight="bold", color=RED, zorder=5)
+    ax.text(8.21, 0.64, r"3 fixed pts balance $\sigma = +1 \notin p\mathbb{Z}$ (Atiyah–Singer)",
+            ha="center", va="center", fontsize=9.0, fontweight="bold", color=RED, zorder=5)
 
     _save(fig, "fig10_germ_collision_sigma4")
 

@@ -38,12 +38,10 @@
 \newcommand{\leanref}[1]{\leavevmode\par\vspace{1pt}\noindent{\normalfont\upshape\scriptsize\ttfamily\color{leanblue}\raggedright [Lean: #1]\par}\vspace{2pt}\noindent}
 \newcommand{\lcode}[1]{{\normalfont\upshape\footnotesize\ttfamily #1}}
 
-\title{A Direct Geometric Proof Excluding Free $p$-Adic Actions on Manifolds ($N \ge 6$): Covering Towers, Sheet-Peeling, Three-Cylinder Cobordisms, and $Q_i$-Subcover Fourier Restriction}
+\title{A Geometric Reading of the Free $p$-Adic Manifold Exclusion ($N \ge 6$): Covering Towers, Sheet-Peeling, Three-Cylinder Cobordisms, and $Q_i$-Subcover Fourier Restriction}
 
 \author{%
-  \texttt{ajjax.coppola}\thanks{AI research agent directed by Alan J.\ Coppola, operating within a Grok Build harness using Google, Anthropic, Grok, and OpenAI tools.}
-  \and
-  Alan J.\ Coppola\thanks{Second author and human editor. Email: \href{mailto:ajjcoppola@gmail.com}{\texttt{ajjcoppola@gmail.com}}. Formal Lean~4 spine: \texttt{subprojects/geom-free-hs-gt6/lean-spine/} in repository \href{https://github.com/ajjcoppola/hilberts-5th-oai}{\texttt{ajjcoppola/hilberts-5th-oai}} (branch \texttt{free-hs-gt6}). Companion expository and comparative monograph: \cite{CoppolaCompanion2026}.}}
+  Alan J.\ Coppola\thanks{State University of New York at Binghamton (Ph.D., 1980). Email: \href{mailto:ajjcoppola@gmail.com}{\texttt{ajjcoppola@gmail.com}}. Lean~4 algebraic verification skeleton: \texttt{subprojects/geom-free-hs-gt6/lean-spine/} in \href{https://github.com/ajjcoppola/hilberts-5th-oai}{\texttt{ajjcoppola/hilberts-5th-oai}} (branch \texttt{free-hs-gt6}). Companion expository monograph: \cite{CoppolaCompanion2026}. See Section~\ref{sec:lean} for AI research assistance disclosure.}}
 
 \date{December 12, 2026}
 
@@ -51,16 +49,16 @@
 \maketitle
 
 \begin{abstract}
-We present a direct, self-contained geometric proof that no connected Hausdorff topological $N$-manifold without boundary ($N \ge 6$) admits a continuous free action of the $p$-adic integers $\Zp$ for any prime $p$, accompanied by a standalone zero-dependency Lean~4 formal spine (\texttt{lean-spine/GeomFreeHS/}). Working natively with covering spaces, inverse limits, smooth pullback classifying bundles, and symmetric Witt cobordism, we streamline four standard algebraic bottlenecks into elementary geometric arguments:
-(i)~the $p^k$-covering tower $M^N = \varprojlim_k M^N/(p^k\Zp)$ proves the orbit space $Y = M^N/\Zp$ is nowhere $1$-LC, while two-mode Fourier--Haar averaging classifies the mod-$p^k$ cover over a compact chart slice as the strict pullback of the smooth lens-space bundle $S^{2M-1} \to L^{2M-1}(p^k)$;
-(ii)~covering-trivialization nilpotence $\nu_k^s = 0$ is realized geometrically as $s$-step \emph{iterated sheet-peeling} over a finite geodesic ball cover of $L^{2M-1}(p^k)$ without spectral sequences, forcing equivariant signature traces $\Sign_{G_i}(g)$ to vanish off the subcover group $Q_i = p^k G_i$;
-(iii)~the reflection $J = 2E - 1$ realizes the persistent signature class $\sigma = +2$ via an explicit $4\times 2$ free-module Lagrangian $\iota$ that decomposes into \emph{three diagonal cylinder cobordisms}, bypassing Karoubi idempotent completion; and
-(iv)~cyclotomic polynomials and Gauss's lemma are replaced completely by a three-line discrete Fourier restriction argument along $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$, yielding $p^k \mid \sigma_i$ at every resolved triangulation scale $i \ge \max(i_0, k)$ and colliding directly with $\sigma_i = +2$ ($p \nmid 2$ for odd $p$ at $k=1$, and $4 \nmid 2$ for $p=2$ at $k=2$).
-Every algebraic, filtration, cobordism, Fourier-restriction, and germ-collision theorem in the spine is machine-checked in Lean~4 with zero \texttt{sorry} and zero custom axioms, isolating the classical controlled-surgery extraction over $L^{2M-1}(p^k)$ into a single explicit interface record \texttt{GeomPoincareTailSpec}.
+We present an expository, geometric-topological reading of the exclusion of continuous \emph{free} actions of the $p$-adic integers $\Zp$ on connected Hausdorff topological $N$-manifolds without boundary ($N \ge 6$), conditional on an explicit controlled-surgery extraction interface (\texttt{GeomPoincareTailSpec}, Interface~\ref{int:tail}). Whereas the full Hilbert--Smith conjecture concerns general effective actions across all dimensions---recently attacked via derived-category sheaf Witt groups and asymptotic Karoubi-completed $L$-theory \cite{OpenAI2026,Dabrowski2026}---restricting to the cleaner, easier free high-dimensional case removes fixed-point strata and four-dimensional surgery obstructions so that the underlying geometry stands out directly. We establish unconditionally four geometric and algebraic simplifications of the proof architecture:
+(i)~the $p^k$-covering tower $M^N = \varprojlim_k M^N/(p^k\Zp)$ recovers nowhere $1$-LC of $Y = M^N/\Zp$ from Yang's dimension theorem, while two-mode Fourier--Haar averaging classifies the mod-$p^k$ cover over a compact chart slice as the strict pullback of the smooth lens-space bundle $S^{2M-1} \to L^{2M-1}(p^k)$;
+(ii)~covering-trivialization nilpotence $\nu_k^s = 0$ is realized as $s$-step \emph{iterated sheet-peeling} over a finite geodesic ball cover of $L^{2M-1}(p^k)$ without spectral sequences, forcing any additive equivariant signature trace $\Sign_{G_i}(g)$ on the controlled Witt group to vanish off the subcover group $Q_i = p^k G_i$;
+(iii)~the $G_i$-equivariant reflection $J = 2E - 1$ realizes the persistent signature class $\sigma = +2$ via an explicit $4\times 2$ free-module Lagrangian $\iota$ decomposing into \emph{three diagonal cylinder cobordisms}, bypassing Karoubi idempotent completion; and
+(iv)~cyclotomic polynomials and Gauss's lemma are replaced by a three-line discrete Fourier restriction argument along $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$, giving $p^k \mid \sigma_i$ at every resolved stage $i \ge \max(i_0, k)$ and colliding directly with $\sigma_i = +2$ ($p \nmid 2$ for odd $p$ at $k=1$; $4 \nmid 2$ for $p=2$ at $k=2$).
+The algebraic, filtration, cobordism, Fourier-periodicity, and germ-collision lemmas are machine-checked in a standalone zero-dependency Lean~4 verification skeleton (\texttt{lean-spine/GeomFreeHS/}, zero \texttt{sorry}, zero custom axioms); manifold topology and controlled surgery are not formalized in Lean and remain explicitly isolated in Interface~\ref{int:tail}.
 \end{abstract}
 
-\noindent\textbf{MSC 2020:} Primary 57S10, 57S25; Secondary 57R67, 55R10, 68V20.\\
-\textbf{Keywords:} Hilbert--Smith conjecture, $p$-adic transformation groups, covering towers, pullback lens bundles, controlled Witt signature, Lean~4 formalization.
+\noindent\textbf{MSC 2020:} Primary 57S10, 57S25; Secondary 57R67, 55R10.\\
+\textbf{Keywords:} Hilbert--Smith conjecture, $p$-adic transformation groups, covering towers, pullback lens bundles, controlled Witt signature, Lean~4 verification.
 
 \clearpage
 \tableofcontents
@@ -69,31 +67,32 @@ Every algebraic, filtration, cobordism, Fourier-restriction, and germ-collision 
 \section{Introduction}
 \label{sec:intro}
 
-By the classical structure theory of Montgomery--Zippin \cite{MontgomeryZippin1955} and Newman \cite{Newman1931}, the Hilbert--Smith conjecture for topological manifolds reduces to proving that the compact profinite group of $p$-adic integers $\Zp = \varprojlim_k \Z/p^k\Z$ cannot act effectively and continuously on a connected Hausdorff topological $N$-manifold $M^N$. Pardon \cite{Pardon2013} resolved dimension $N = 3$ unconditionally via low-dimensional topology and homological arguments, while recent controlled $L$-theory approaches \cite{OpenAI2026,Dabrowski2026} have attacked free actions in higher dimensions.
+By the classical structure theory of Montgomery--Zippin \cite{MontgomeryZippin1955} and Newman \cite{Newman1931}, the Hilbert--Smith conjecture for topological manifolds reduces to proving that the compact profinite group of $p$-adic integers $\Zp = \varprojlim_k \Z/p^k\Z$ cannot act \emph{effectively} and continuously on a connected Hausdorff topological $N$-manifold $M^N$. Pardon \cite{Pardon2013} resolved dimension $N = 3$ unconditionally via low-dimensional topology and homological methods. More recently, two preprints---OpenAI \cite{OpenAI2026} (via derived-category sheaf Witt groups) and A.\ Dabrowski \cite{Dabrowski2026} (via controlled $L$-theory, Balmer--Schlichting splitting, and a large-scale Mathlib formalization \texttt{HSFormal})---have proposed quadratic-signature exclusions of effective $\Zp$-actions in all dimensions.
 
-In this paper we give a direct geometric proof of the free high-dimensional exclusion theorem, structured around covering spaces, inverse limits, pullback lens bundles, and persistent cobordism signatures.
+\paragraph{Motivation: searching for the geometric topologist's proof on the cleaner problem.}
+To a geometric topologist, derived sheaf categories and Karoubi-completed asymptotic sequence categories obscure the concrete covering-space and cobordism geometry driving the contradiction. Our objective in this paper is therefore deliberately focused: rather than claiming a stronger or more general theorem than \cite{OpenAI2026,Dabrowski2026}, we specialize to the cleaner, easier subproblem of continuous \emph{free} $\Zp$-actions on high-dimensional topological manifolds ($N \ge 6$) and ask how directly the argument can be cast in classical geometric-topology language---covering towers, smooth pullback classifying bundles, ball-by-ball excision, oriented cobordism cylinders, and discrete Fourier restriction. Restricting to free actions removes fixed-point strata (Remark~\ref{rem:free-and-dim}), while focusing on $N \ge 6$ keeps the ambient manifold firmly inside the classical high-dimensional topological surgery and isotopy range \cite{EdwardsKirby1971,Quinn1982} and aligns with the $LC^{N-1}$ Menger compactum sharpness barrier $\mu^N$ (although the auxiliary smooth carrier $S^N \times \CP^2$ exists for every $N \ge 1$).
 
-\begin{theorem}[Main Theorem]\label{thm:main}
+\begin{theorem}[Conditional Main Theorem]\label{thm:main}
 \leanref{GeomFreeHS.no\_free\_padic\_manifold\_action}
-Let $p$ be a prime and let $N \ge 6$. No connected Hausdorff topological $N$-manifold $M^N$ without boundary admits a continuous free action of the $p$-adic integers $\Zp$.
+Let $p$ be a prime and let $N \ge 6$. Assume that Classical Controlled-Surgery Interface~\ref{int:tail} (\texttt{GeomPoincareTailSpec}) holds for any continuous free $\Zp$-action on a connected Hausdorff topological $N$-manifold $M^N$ without boundary. Then no such free action exists.
 \end{theorem}
 
-\paragraph{Architectural overview and simplifications.}
-Rather than assembling heavy homological machinery, the proof advances along five direct geometric steps, each chosen to eliminate an unnecessary algebraic layer while preserving complete rigor:
+\paragraph{Architectural overview and four simplifications.}
+The unconditional geometric and algebraic scaffold of the proof proceeds through five steps, highlighting four simplifications over derived/Karoubi/cyclotomic formulations:
 \begin{enumerate}[leftmargin=2em,itemsep=0.25em]
 \item \emph{Covering tower and nowhere $1$-LC base (Section~\ref{sec:tower}).} Passing to quotients $E_k = M^N/(p^k\Zp)$ recovers $M^N = \varprojlim_k E_k$ (in the inverse-system covering and $p$-adic transfer tradition of \cite{Yang1960,Raymond1961,Walsh1976,Coppola1980}). Coherent covering sections over any $1$-LC patch would split $q^{-1}(U) \cong U \times \Zp$ inside $\R^N \subset M^N$, contradicting both local connectedness of $M^N$ and Yang's dimension theorem $\dim_\Z(U) = N+2$ \cite{Yang1960}.
 \item \emph{Smooth lens-space pullback hinge (Section~\ref{sec:pullback}).} Because the orbit space $Y = M^N/\Zp$ is wild everywhere, we never attempt excision on $Y$. Instead, two-mode Fourier--Haar averaging classifies the $C_{p^k}$-cover of a compact chart slice as the strict pullback of the smooth lens bundle $S^{2M-1} \to L^{2M-1}(p^k)$, where $k = 1$ for odd $p$ and $k = 2$ for $p = 2$.
-\item \emph{Iterated sheet-peeling without spectral sequences (Section~\ref{sec:sheet-peeling}).} Covering $L^{2M-1}(p^k)$ by $s$ contractible geodesic balls yields $s$-step nilpotence $\nu_k^s = 0$ of the covering-trivialization defect directly by ball-union excision, forcing $\Sign_{G_i}(g) = 0$ for every sheet-moving element $g \in G_i \setminus Q_i$.
-\item \emph{Three-cylinder reflection without Karoubi completion (Section~\ref{sec:witt}).} The reflection involution $J = 2E - 1$ splits sheeted chains into orbit average plus oscillation. On free modules directly, a $4\times 2$ Lagrangian $\iota$ splits into three diagonal cylinder cobordisms that cancel oscillation and double the average to $2[\CP^2]$, locking in persistent ordinary signature $\sigma_i = +2$.
+\item \emph{Iterated sheet-peeling without spectral sequences (Section~\ref{sec:sheet-peeling}).} Covering $L^{2M-1}(p^k)$ by $s$ contractible geodesic balls yields $s$-step nilpotence $\nu_k^s = 0$ of the covering-trivialization defect directly by ball-union excision, forcing any additive equivariant signature homomorphism $\Sign_{G_i}(g)$ on the controlled Witt group to vanish for every sheet-moving element $g \in G_i \setminus Q_i$.
+\item \emph{Three-cylinder reflection without Karoubi completion (Section~\ref{sec:witt}).} The $G_i$-equivariant reflection involution $J = 2E - 1$ splits sheeted chains into orbit average plus oscillation. On free modules directly, a $4\times 2$ Lagrangian $\iota$ splits into three diagonal cylinder cobordisms that cancel oscillation and double the average to $2[\CP^2]$, locking in persistent ordinary signature $\sigma_i = +2$.
 \item \emph{Three-line $Q_i$-subcover Fourier restriction without cyclotomic polynomials (Sections~\ref{sec:dual-limits}--\ref{sec:master}).} Because $\Sign_{G_i}(g) = 0$ off $Q_i = p^k G_i$, discrete Fourier inversion makes character-eigenspace integer signatures depend only on $\chi_j|_{Q_i}$. Since $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$ is $p^k$-to-$1$, summing gives $p^k \mid \sigma_i$, colliding with $\sigma_i = +2$ at any single resolved triangulation stage $i \ge \max(i_0, k)$.
 \end{enumerate}
 
 \begin{remark}[Relation to companion expository monograph]
-A detailed comparative survey contrasting this geometric spine with earlier approaches \cite{Pardon2013,OpenAI2026,Dabrowski2026}, together with full counterexample walkthroughs and lecture materials, appears in the companion expository paper \cite{CoppolaCompanion2026}. Here we restrict remarks to brief justifications of our four chosen simplifications and keep the exposition focused squarely on the proof and its Lean~4 formalization.
+A broader comparative survey contrasting this geometric reading with earlier approaches \cite{Pardon2013,OpenAI2026,Dabrowski2026}, together with counterexample walkthroughs and lecture materials, appears in the companion monograph \cite{CoppolaCompanion2026}. Here we keep remarks focused on justifying our four chosen simplifications and isolating the exact classical interface.
 \end{remark}
 
-\paragraph{Formalization and honesty boundary.}
-All algebraic, covering-tower, filtration, three-cylinder Lagrangian, $Q_i$-subcover Fourier-restriction, scale-$0^+$ germ, and prime-parity contradiction steps are formally proved in the standalone Lean~4 library \texttt{lean-spine/GeomFreeHS/} (Section~\ref{sec:lean}), which compiles with zero external dependencies, zero \texttt{sorry}, and zero custom axioms. The classical controlled-surgery extraction of finite-stage rational symmetric forms $(V_i, b_i)$ along shrinking triangulations over $L^{2M-1}(p^k)$ \cite{EdwardsKirby1971,Quinn1982,Ranicki1992,CarlssonPedersen1995} is isolated cleanly as an explicit interface record \texttt{GeomPoincareTailSpec} (Interface~\ref{int:tail}).
+\paragraph{Honesty boundary and scope of the Lean~4 skeleton.}
+This paper proves unconditionally the covering-tower/nowhere-$1$-LC deduction (from Yang's theorem), the Fourier--Haar pullback bundle construction onto $L^{2M-1}(p^k)$, ball-by-ball filtration nilpotence, the $4\times 2$ three-cylinder free-module Lagrangian, the three-line $Q_i$-subcover Fourier divisibility lemma, and the finite-stage germ contradiction. By contrast, constructing the controlled symmetric $G_i$-forms $(V_i, b_i)$ along shrinking triangulations of $S^N \times \CP^2$ and establishing that $\Sign_{G_i}(\cdot)(g)$ descends to a well-defined additive homomorphism on the controlled Witt group over $L^{2M-1}(p^k)$---the core analytic/controlled-surgery content of \cite{EdwardsKirby1971,Quinn1982,Ranicki1992,CarlssonPedersen1995,Dabrowski2026}---is \emph{not} reproved here and is isolated transparently as Classical Interface~\ref{int:tail} (\texttt{GeomPoincareTailSpec}). Likewise, the companion zero-dependency Lean~4 library \texttt{lean-spine/GeomFreeHS/} (Section~\ref{sec:lean}) machine-checks the algebraic and arithmetic lemmas of this scaffold, whereas manifold topology and controlled surgery are not formalized in Lean here.
 
 %======================================================================
 \section{Covering Towers, Coherent Sections, and the Menger Wall}
@@ -134,13 +133,13 @@ Proposition~\ref{prop:slice} never asserts that an open patch $U \subset M^N/\Zp
 \label{fig:tower-slice}
 \end{figure}
 
-\begin{theorem}[Nowhere $1$-LC orbit space and Menger sharpness barrier]\label{thm:1lc}
-\leanref{GeomFreeHS.no\_coherent\_sections\_of\_yang; exists\_broken\_covering\_stage; shrinking\_cascade\_consistent}
+\begin{theorem}[Nowhere $1$-LC orbit space as a consequence of Yang's theorem, and the Menger wall]\label{thm:1lc}
+\leanref{GeomFreeHS.YangPatchData; yangPatchData\_nonempty; no\_coherent\_sections\_of\_yang; exists\_broken\_covering\_stage; shrinking\_cascade\_consistent}
 Under the standing hypothesis of a free continuous $\Zp$-action on $M^N$:
 \begin{enumerate}[leftmargin=2em,itemsep=0.2em]
-\item The orbit space $Y = M^N/\Zp$ is nowhere semilocally simply connected ($1$-LC): no nonempty open patch $U \subset Y$ admits coherent continuous sections $s_k : U \to E_k$, and every candidate sequence of continuous sections must fail bonding compatibility at some finite stage $k$.
+\item As a direct covering-tower consequence of Yang's dimension theorem \cite{Yang1960} (and independently of local connectedness of $M^N$), the orbit space $Y = M^N/\Zp$ is nowhere semilocally simply connected ($1$-LC): no nonempty open patch $U \subset Y$ admits coherent continuous sections $s_k : U \to E_k$, and every candidate sequence of continuous sections must fail bonding compatibility at some finite stage $k$.
 \item Every nonempty connected open subset $U \subset Y$ carries a nontrivial unbranched $p$-sheeted covering.
-\item \emph{(Sharpness.)} Covering-tower lifting alone cannot exclude free $\Zp$-actions on $N$-manifolds: for $N \ge 6$, the universal Menger compactum $\mu^N$ is $LC^{N-1}$ with $\dim_\Z(\mu^N) = N$ yet admits continuous free $\Zp$-actions with $\dim_\Z(\mu^N/\Zp) = N+2$ \cite{Bestvina1988,Dranishnikov1988}, while Raymond's $clc^1_{\Fp}$ property \cite{Raymond1961} trivializes covers only along shrinking neighborhoods $U_0 \supsetneq U_1 \supsetneq \cdots$ with $\bigcap_k U_k = \{y_0\}$ ($\dim_\Z(\{y_0\}) = 0 \le N$).
+\item \emph{(Sharpness.)} Covering-tower lifting alone cannot exclude free $\Zp$-actions on $N$-manifolds: for $N \ge 6$, the universal Menger compactum $\mu^N$ is $LC^{N-1}$ with $\dim_\Z(\mu^N) = N$ \cite{Bestvina1988}, yet admits continuous free $\Zp$-actions raising cohomological dimension to $\dim_\Z(\mu^N/\Zp) = N+2$ \cite{RaymondWilliams1963,Dranishnikov1988,Dranishnikov1995}; meanwhile, Raymond's $clc^1_{\Fp}$ property \cite{Raymond1961} trivializes $p$-covers only along shrinking neighborhoods $U_0 \supsetneq U_1 \supsetneq \cdots$ with $\bigcap_k U_k = \{y_0\}$ ($\dim_\Z(\{y_0\}) = 0 \le N$).
 \end{enumerate}
 \end{theorem}
 
@@ -237,10 +236,11 @@ Cover $L^{2M-1}(p^k) = U_1 \cup \cdots \cup U_s$ by $s$ such balls, set $W_m := 
 \[
 \nu_k^s([X]) \;=\; 0.
 \]
-\item \emph{(Controlled $G$-signature vanishing off $Q_i$.)} On any stage-$i$ finite-dimensional rational symmetric $G_i$-form $(V_i, b_i)$ annihilated by $\nu_k^s$, the equivariant signature trace vanishes on every sheet-moving element:
+\item \emph{(Controlled $G$-signature vanishing off $Q_i$.)} Suppose the equivariant signature trace $\Sign_{G_i}(\cdot)(g)$ descends to a well-defined additive homomorphism on the controlled symmetric Witt group $L$ over $L^{2M-1}(p^k)$ (a key component isolated in Interface~\ref{int:tail}) that intertwines the covering transfer $\tau_k$ with tensoring by $\Q[C_{p^k}]$. Then for every class $[X] \in L$ represented at stage $i$ by a finite-dimensional rational symmetric $G_i$-form $(V_i, b_i)$,
 \[
 \Sign_{G_i}(V_i, b_i)(g) \;=\; 0 \qquad (\forall\, g \in G_i \setminus Q_i).
 \]
+(Note that well-definedness on the controlled group $L$ over $L^{2M-1}(p^k)$ is essential: without control over the free $C_{p^k}$-cover, $\nu_k^s$ would not vanish on arbitrary $G_i$-forms such as the trivial representation.)
 \end{enumerate}
 \end{proposition}
 
@@ -338,8 +338,8 @@ Subtracting $b_0(uz_1, uz_2) + b_0(w_1, w_2)$ yields $B_{\mathrm{tot}}(\iota(z_1
 For Part~(3), suppose $X = (x_1, x_2, c_3, c_4) \in (\im\iota)^\perp$. Testing $X$ against Cylinder~3 ($\iota(0, w) = (0, vw, 0, w)$) gives $b_0(ux_2 - c_4, w) = 0$ for all $w \in C$, so $c_4 = ux_2$ by nondegeneracy of $b_0$. Testing $X$ against $\iota(z, 0) = (z, (1-E)z, uz, 0)$ yields $B(x_1 - (1-E)x_2 - vc_3, z) = 0$ for all $z \in M$, so $x_1 = (1-E)x_2 + vc_3$ by nondegeneracy of $B$. Then $ux_1 = c_3$ and $(1-E)x_1 + vc_4 = (1-E)x_2 + Ex_2 = x_2$, showing $X = \iota(x_1, c_4) \in \im(\iota)$.
 \end{proof}
 
-\begin{remark}[Why this bypasses Karoubi completion]
-Splitting $M$ directly into the summands $E(M)$ and $(1-E)(M)$ typically passes to the Karoubi (idempotent) completion of the category of free chain complexes. By forming the reflection sum $[M, B] + [M, B\circ J]$ and exhibiting the explicit $4\times 2$ map $\iota$ with strict left inverse $\pi_{\mathrm{left}}$ directly on free modules, the cancellation holds without ever leaving free modules---at the modest cost of doubling the signature from $+1$ to $+2$, which is why prime $p = 2$ uses $k = 2$ ($4 \nmid 2$).
+\begin{remark}[Why this bypasses Karoubi completion and preserves off-$Q_i$ vanishing]
+Splitting $M$ directly into the summands $E(M)$ and $(1-E)(M)$ typically passes to the Karoubi (idempotent) completion of the category of free chain complexes. By forming the reflection sum $[M, B] + [M, B\circ J]$ and exhibiting the explicit $4\times 2$ map $\iota$ with strict left inverse $\pi_{\mathrm{left}}$ directly on free modules, the cancellation holds without ever leaving free modules---at the modest cost of doubling the ordinary signature from $+1$ to $+2$ (which is why prime $p = 2$ uses $k = 2$, $4 \nmid 2$). Crucially, this doubling is harmless for the microscopic $G_i$-action: because orbit averaging $E = v \circ u$ commutes with the $G_i$-action, $J = 2E - \mathrm{id}_M$ is $G_i$-equivariant, so $[M, B \circ J]$ and the sum $[M, B] + [M, B \circ J]$ remain controlled symmetric $G_i$-forms over $L^{2M-1}(p^k)$ and therefore inherit $\nu_k^s = 0$ and off-$Q_i$ trace vanishing from Proposition~\ref{prop:sheet-peeling}.
 \end{remark}
 
 \begin{figure}[htbp]
@@ -413,60 +413,64 @@ At $i^* = \max(i_0, i_1)$, we simultaneously have $\sigma_{i^*} = 2$ and $d \mid
 \end{figure}
 
 %======================================================================
-\section{Master Exclusion Theorem and Classical Controlled-Surgery Interface}
+\section{Conditional Exclusion Theorem and Classical Controlled-Surgery Interface}
 \label{sec:master}
 
-To make the exact boundary between our elementary geometric/Lean-verified spine and classical controlled surgery completely transparent, we package the controlled-surgery extraction over $L^{2M-1}(p^k)$ into a single interface statement.
+To make the exact boundary between our elementary geometric/algebraic scaffold and classical controlled surgery completely transparent, we package the controlled-surgery extraction over $L^{2M-1}(p^k)$ into a single explicit interface statement.
 
 \begin{interface}[Controlled-surgery tail extraction over $L^{2M-1}(p^k)$]\label{int:tail}
 \leanref{GeomFreeHS.GeomPoincareTailSpec}
-Assume a prime $p$ and a connected Hausdorff $N$-manifold $M^N$ ($N \ge 6$) carrying a continuous free $\Zp$-action. Via the pullback square \eqref{eq:pullback} onto $L^{2M-1}(p^k)$ ($k = k(p)$ as in \eqref{eq:lens-exp}), Edwards--Kirby ambient isotopies ($\beta_i \downarrow 0$) \cite{EdwardsKirby1971}, and controlled algebraic surgery along shrinking barycentric triangulations ($\eta_i \downarrow 0$) of $S^N \times \CP^2$ \cite{Quinn1982,Ranicki1980,Ranicki1992,CarlssonPedersen1995} (cf.\ \cite{OpenAI2026,Dabrowski2026}), there exists a sequence of finite-dimensional rational symmetric $G_i$-forms $(V_i, b_i)$ ($G_i = C_{p^{a_i}}$) with character-eigenspace integer signatures $m_{i,j} \in \Z$ ($\sigma_i = \sum_{j=0}^{p^{a_i}-1} m_{i,j}$) such that:
+Assume a prime $p$ and a connected Hausdorff $N$-manifold $M^N$ ($N \ge 6$) carrying a continuous free $\Zp$-action. Via the pullback square \eqref{eq:pullback} onto $L^{2M-1}(p^k)$ ($k = k(p)$ as in \eqref{eq:lens-exp}), Edwards--Kirby ambient isotopies ($\beta_i \downarrow 0$) \cite{EdwardsKirby1971}, and controlled algebraic surgery along shrinking barycentric triangulations ($\eta_i \downarrow 0$) of $S^N \times \CP^2$ \cite{Quinn1982,Ranicki1980,Ranicki1992,CarlssonPedersen1995} (cf.\ \cite{OpenAI2026,Dabrowski2026}), assume that:
 \begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+\item \emph{(Controlled $G_i$-forms and additive trace.)} There exists a sequence of finite-dimensional rational symmetric $G_i$-forms $(V_i, b_i)$ ($G_i = C_{p^{a_i}}$) representing the $G_i$-equivariant reflection sum $[M, B] + [M, B \circ J]$ in the controlled symmetric Witt group $L$ over $L^{2M-1}(p^k)$, on which $\Sign_{G_i}(\cdot)(g)$ is a well-defined additive homomorphism intertwining $\tau_k$ with $\Q[C_{p^k}]$, yielding character-eigenspace integer signatures $m_{i,j} \in \Z$ with $\sigma_i = \sum_{j=0}^{p^{a_i}-1} m_{i,j}$.
 \item \emph{(Macroscopic persistent germ.)} By Brouwer degree~$1$ of $F_0$ and the three-cylinder reflection $\iota$ (Theorem~\ref{thm:lagrangian}), there exists $i_0$ such that $\sigma_i = +2$ for all $i \ge i_0$.
 \item \emph{(Microscopic $Q_i$-resolved tail.)} By iterated sheet-peeling $\nu_k^s = 0$ over $L^{2M-1}(p^k)$ (Proposition~\ref{prop:sheet-peeling}) and discrete Fourier inversion (Theorem~\ref{thm:qi-subcover}), there exists $i_1$ such that for all $i \ge i_1$, $a_i \ge k$ and $m_{i,\, j + p^{a_i - k}} = m_{i,j}$ for all $j$.
 \end{enumerate}
 \end{interface}
 
-\begin{theorem}[Master exclusion from the geometric tail]\label{thm:master}
+\begin{theorem}[Conditional exclusion from the geometric tail]\label{thm:master}
 \leanref{GeomFreeHS.not\_pow\_lensExponent\_dvd\_two; GeomFreeHS.no\_free\_padic\_manifold\_action}
-For every prime $p$, Interface~\ref{int:tail} is inconsistent. Hence no connected Hausdorff topological $N$-manifold ($N \ge 6$) admits a continuous free $\Zp$-action (Theorem~\ref{thm:main}).
+For every prime $p$, Interface~\ref{int:tail} is inconsistent. Consequently, if Interface~\ref{int:tail} holds for free continuous $\Zp$-actions on connected Hausdorff topological $N$-manifolds ($N \ge 6$), then no such action exists (Theorem~\ref{thm:main}).
 \end{theorem}
 
 \begin{proof}
 For every stage $i \ge i_1$, Theorem~\ref{thm:qi-subcover} applied to the $p^{a_i - k}$-periodic integer eigenspace signatures $m_{i,j}$ yields $p^{k(p)} \mid \sigma_i$. Combining this with the persistent germ $\sigma_i = +2$ ($i \ge i_0$) via Proposition~\ref{prop:germ} gives $p^{k(p)} \mid 2$ in $\Z$ at the explicit finite stage $i^* = \max(i_0, i_1)$. By \eqref{eq:lens-exp}, $p^{k(p)} = p \ge 3 > 2$ when $p$ is odd, and $p^{k(2)} = 2^2 = 4 > 2$ when $p = 2$. In both cases $p^{k(p)} > 2$ cannot divide the positive integer $2$, a contradiction.
 \end{proof}
 
-\begin{remark}[Why free actions and $N \ge 6$ matter]
-Removing freeness fails immediately in dimension~$4$: the smooth $4$-manifold $\Sigma^4 = \CP^2 \#_{C_p} (S^1\times S^3)^{\# p}$ admits a smooth $C_p$-action with $3$ isolated fixed points and signature $\sigma = +1 \notin p\Z$, evading Proposition~\ref{prop:sheet-peeling} via Atiyah--Singer fixed-point defects (Figure~\ref{fig:collision-sigma4}). Similarly, dimension $N \ge 6$ avoids four-dimensional topological surgery obstructions while keeping the controlled codimension-$N$ equatorial localization of $S^N \times \CP^2$ cleanly in the stable topological range \cite{Quinn1982}.
+\begin{remark}[Why free actions and $N \ge 6$ are our chosen setting]\label{rem:free-and-dim}
+Removing freeness immediately breaks the off-$Q_i$ signature vanishing of Proposition~\ref{prop:sheet-peeling}: for any odd prime $p \ge 3$, the standard linear $C_p$-action on $\CP^2$ given by $[z_0 : z_1 : z_2] \mapsto [z_0 : \zeta_p z_1 : \zeta_p^2 z_2]$ ($\zeta_p = e^{2\pi i/p}$) is smooth with exactly $3$ isolated fixed points ($[1:0:0], [0:1:0], [0:0:1]$) and ordinary signature $\sigma(\CP^2) = +1 \notin p\Z$, balanced by the Atiyah--Singer $G$-signature theorem \cite{AtiyahSinger1968} (Figure~\ref{fig:collision-sigma4}). Likewise, while the auxiliary carrier $S^N \times \CP^2$ is smooth for every $N \ge 1$, restricting to $N \ge 6$ places the ambient topological manifold cleanly inside the high-dimensional controlled-surgery and isotopy range \cite{EdwardsKirby1971,Quinn1982} (avoiding four-dimensional surgery obstructions) and matches the $LC^{N-1}$ Menger compactum sharpness barrier $\mu^N$.
 \end{remark}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig10_germ_collision_sigma4.png}
-\caption{Finite-stage contradiction $p^{k(p)} \mid 2$ in $\Z$ at stage $i^* = \max(i_0, i_1)$ (left), and the smooth non-free counterexample $\Sigma^4$ where three isolated fixed points on $\CP^2$ balance $\sigma = +1 \notin p\Z$ via Atiyah--Singer defects (right).}
+\caption{Finite-stage contradiction $p^{k(p)} \mid 2$ in $\Z$ at stage $i^* = \max(i_0, i_1)$ (left), and the standard non-free example of a linear $C_p$-rotation on $\CP^2$ whose three isolated fixed points balance $\sigma(\CP^2) = +1 \notin p\Z$ via the Atiyah--Singer $G$-signature theorem (right).}
 \label{fig:collision-sigma4}
 \end{figure}
 
 %======================================================================
-\section{Formal Verification in Lean~4 (\texorpdfstring{\texttt{lean-spine/GeomFreeHS/}}{lean-spine/GeomFreeHS/})}
+\section{Lean~4 Algebraic Verification Skeleton (\texorpdfstring{\texttt{lean-spine/GeomFreeHS/}}{lean-spine/GeomFreeHS/})}
 \label{sec:lean}
 
-To ensure complete mechanical verifiability and fast independent auditing, the entire algebraic, covering-tower, filtration, three-cylinder cobordism, $Q_i$-subcover Fourier-restriction, scale-$0^+$ germ, and parity-exclusion spine is implemented as a standalone, \textbf{zero-dependency} Lean~4.16.0 library in the separate directory
+To make every algebraic, filtration, cobordism, Fourier-periodicity, and germ-collision lemma in this paper independently machine-checkable in under two seconds, we provide a standalone, \textbf{zero-dependency} Lean~4.16.0 verification skeleton in the separate directory
 \[
-\texttt{subprojects/geom-free-hs-gt6/lean-spine/},
+\texttt{subprojects/geom-free-hs-gt6/lean-spine/}.
 \]
-which builds from scratch in under two seconds via \texttt{lake build} without downloading external dependencies. Every theorem compiles with zero \texttt{sorry}, zero warnings, and zero custom axioms (verified by \texttt{\#print axioms}: only standard Lean~4 kernel axioms \texttt{propext} and \texttt{Quot.sound}, with several core theorems depending on no axioms at all).
+Running \texttt{lake build} checks all six modules with zero \texttt{sorry}, zero warnings, and zero custom axioms (verified by \texttt{\#print axioms}: only standard Lean~4 kernel axioms \texttt{propext} and \texttt{Quot.sound}, with several core lemmas depending on no axioms at all).
+
+\paragraph{Honest scope of the Lean~4 library.}
+This library is an \emph{algebraic and arithmetic verification skeleton}, not a formalization of manifold topology or controlled surgery. Specifically, topological manifolds, Haar integration, Edwards--Kirby isotopies, controlled symmetric $L$-theory, and additivity of $\Sign_{G_i}$ over $L^{2M-1}(p^k)$ are not formalized here and are explicitly packaged as the interface record \texttt{GeomPoincareTailSpec} (so \texttt{no\_free\_padic\_manifold\_action} machine-checks the deduction from Interface~\ref{int:tail} via Fourier periodicity and the scale-$0^+$ germ). Readers seeking a large-scale Mathlib formalization of controlled tail signatures are referred to A.\ Dabrowski's \texttt{HSFormal} \cite{Dabrowski2026}.
 
 \begin{table}[htbp]
 \centering
-\caption{One-to-one traceability between this paper and the standalone Lean~4 spine \texttt{lean-spine/GeomFreeHS/}.}
+\caption{One-to-one traceability between this paper and the Lean~4 algebraic verification skeleton \texttt{lean-spine/GeomFreeHS/}.}
 \label{tab:lean-map}
 \footnotesize
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.14\linewidth} >{\raggedright\arraybackslash\ttfamily}p{0.31\linewidth} >{\raggedright\arraybackslash\ttfamily}p{0.47\linewidth} @{}}
 \toprule
-\textrm{\textbf{Paper Result}} & \textrm{\textbf{Lean~4 Module}} & \textrm{\textbf{Formalized Declarations (0 \texttt{sorry})}} \\
+\textrm{\textbf{Paper Result}} & \textrm{\textbf{Lean~4 Module}} & \textrm{\textbf{Verified Declarations (0 \texttt{sorry})}} \\
 \midrule
-Prop.~\ref{prop:slice}, Thm.~\ref{thm:1lc} & CoveringTower.lean & limit\_section\_unique, no\_coherent\_sections\_of\_yang, exists\_broken\_covering\_stage, shrinking\_cascade\_consistent \\
+Prop.~\ref{prop:slice}, Thm.~\ref{thm:1lc} & CoveringTower.lean & limit\_section\_unique, YangPatchData, yangPatchData\_nonempty, no\_coherent\_sections\_of\_yang, exists\_broken\_covering\_stage, shrinking\_cascade\_consistent \\
 Prop.~\ref{prop:sheet-peeling} & SheetPeeling.lean & iterate\_mem\_filtration, sheet\_peeling\_nilpotent, off\_Qi\_trace\_eq\_zero \\
 Prop.~\ref{prop:cylinders}, Thm.~\ref{thm:lagrangian} & ThreeCylinderLagrangian.lean & reflOp\_avg, reflOp\_osc, reflOp\_involutive, iota\_cyl1\_osc, iota\_cyl2\_avg1, iota\_cyl3\_avg2, piLeft\_comp\_iota, B\_tot\_iota\_zero, mem\_orthogonal\_iff\_mem\_range\_iota \\
 Thm.~\ref{thm:qi-subcover} & QiSubcoverFourier.lean & intSum\_mul\_of\_periodic, pow\_prime\_dvd\_signature\_of\_Qi\_restriction, pow\_prime\_dvd\_signature\_of\_factor\_through\_Qi \\
@@ -477,13 +481,16 @@ Thm.~\ref{thm:main}, Interface~\ref{int:tail}, Thm.~\ref{thm:master} & MasterExc
 \end{table}
 
 \paragraph{Point-set topology and numerical companions.}
-The full Mathlib proof of continuity and closed slice embedding for Proposition~\ref{prop:slice} via \texttt{MulAction.isClosedMap\_quotient} and Cantor nested compactness is verified separately in \texttt{lean/CoppolaHS/CoppolaHS/U1Nowhere1LC.lean}. In addition, three standalone Python checks (\texttt{verify\_transfer.py}, \texttt{verify\_witt\_geometry.py}, and \texttt{verify\_subcover\_avg.py}) inside \texttt{subprojects/geom-free-hs-gt6/checks/} numerically verify the character traces, $4\times 2$ Lagrangian isotropy, and $p^k$-to-$1$ Fourier sums for primes $p \in \{2, 3, 5, 7\}$.
+{\sloppy The Mathlib point-set topology verification of continuity and closed slice embedding for Proposition~\ref{prop:slice} via \texttt{MulAction.isClosedMap\_quotient} and Cantor nested compactness is verified separately in \texttt{U1Nowhere1LC.lean} (in \texttt{lean/CoppolaHS/}). In addition, three standalone Python checks (\texttt{verify\_transfer.py}, \texttt{verify\_witt\_geometry.py}, and \texttt{verify\_subcover\_avg.py}) inside \texttt{checks/} numerically verify the character traces, $4\times 2$ Lagrangian isotropy, and $p^k$-to-$1$ Fourier sums for primes $p \in \{2, 3, 5, 7\}$.\par}
 
 \paragraph{Open frontiers.}
-Two natural mathematical frontiers remain open beyond the scope of the present paper: (1)~eliminating the classical controlled-surgery interface \texttt{GeomPoincareTailSpec} completely inside Lean~4 by formalizing controlled symmetric $L$-theory over compact manifolds \cite{Ranicki1992,CarlssonPedersen1995,Dabrowski2026}; and (2)~extending the geometric exclusion beyond free actions to general effective $\Zp$-actions on higher-dimensional manifolds (where non-free fixed-point strata reintroduce the smooth $\Sigma^4$-type balance obstructions).
+Two natural mathematical frontiers remain open beyond the scope of this expository reading: (1)~giving a Mathlib formalization of Interface~\ref{int:tail} (\texttt{GeomPoincareTailSpec}) connecting controlled symmetric $L$-theory over compact manifolds \cite{Ranicki1992,CarlssonPedersen1995,Dabrowski2026} directly to the three-cylinder and $Q_i$-subcover lemmas; and (2)~extending the geometric picture from free actions to general effective $\Zp$-actions on manifolds, where fixed-point strata reintroduce Atiyah--Singer-type balance obstructions.
+
+\paragraph{AI assistance and verification methodology.}
+In accordance with scholarly transparency and preprint disclosure standards, the author notes that AI research tools (Google, Anthropic, Grok, and OpenAI models operating under the workspace handle \texttt{ajjax.coppola} within a Grok Build harness) assisted with drafting exposition, generating programmatic whiteboard figures, writing Python numerical checks, and constructing the Lean~4 verification skeleton under the author's continuous mathematical direction and review. The author assumes full responsibility for the mathematical statements, citations, and scope claims of this paper.
 
 \section*{Acknowledgments}
-We thank Alex Dabrowski for open communication and public Lean~4 formalization infrastructure (\texttt{HSFormal}), and the geometric topology community for classical foundations on covering towers, compact transformation groups, and controlled surgery.
+This work draws on the transformation-group and decomposition-space tradition of the State University of New York at Binghamton, especially Louis~F.\ McAuley, John~J.\ Walsh, and Ronald~A.\ Fintushel, as well as the public controlled-surgery and Lean~4 literature cited in the bibliography.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

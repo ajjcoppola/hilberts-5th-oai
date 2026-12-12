@@ -1,94 +1,55 @@
-# Modern Publication & Distribution Playbook (`arxiv/main.pdf`)
+# Publication, Archiving, and Distribution Playbook (`arxiv/main.pdf`)
 
-This guide covers every major venue where mathematicians and formal-verification researchers publish, archive, cite, and distribute preprints and Lean 4 artifacts today, plus exact submission steps for our **two-paper architecture**:
+This playbook organizes the recommended release order for our **two-paper architecture**, updated for **December 2026 arXiv gatekeeping policies**:
 
-- **Paper 1 — Formal Publication Preprint (`arxiv/main.pdf`):** Concise, direct 17-page geometric proof with 10 high-readability whiteboard diagrams and inline `[Lean: ...]` cross-references pointing to the standalone zero-dependency Lean 4 spine (`../lean-spine/`).
-- **Paper 2 — Companion Expository / Review Monograph (`../paper/main.pdf`):** Comprehensive reference collateral containing the 5-path historical comparison, counterexample gates ($\Sigma^4$, Menger $\mu^N$, Walsh, cut-first smearing), and seminar/animation guide (`../seminars/`).
-
----
-
-## 1. arXiv (Primary Preprint Server — Do This First)
-
-arXiv remains the gold-standard timestamped preprint server in geometric topology and formal mathematics.
-
-- **Upload file:** `arxiv-submission.tar.gz` (already built and verified in this directory; contains flat `main.tex`, pre-compiled `main.bbl`, `refs.bib`, and 10 high-readability whiteboard diagrams `figures/fig01..fig10.png` with zero `../` parent paths and zero LaTeX warnings).
-- **Primary Category:** `math.GT` (Geometric Topology)
-- **Cross-list Categories:**
-  - `math.AT` (Algebraic Topology)
-  - `cs.LO` (Logic in Computer Science — covers Lean 4 formalization)
-- **MSC 2020 Classes:** `57S10, 57S25 (Primary); 57R67, 55R10, 68V20 (Secondary)`
-- **Recommended License:** `arXiv.org perpetual, non-exclusive license` (safest if you plan to submit later to a traditional journal that asks for copyright/exclusive license) OR `CC BY 4.0` (best for open-access journals like *Geometry & Topology* / *Algebraic & Geometric Topology* and maximum reuse).
-- **Recommended Comments Field:**
-  > 17 pages, 10 figures. Standalone zero-dependency Lean 4.16.0 formal spine (0 sorry, 0 custom axioms) available at https://github.com/ajjcoppola/hilberts-5th-oai (branch free-hs-gt6, directory subprojects/geom-free-hs-gt6/lean-spine/). Companion expository monograph and 1080p60 Manim animations in the same repository.
-- **Note on First-Time Endorsement:** If submitting to `math.GT` for the first time without an institutional `.edu` address, arXiv asks for a one-time endorsement from an existing `math.GT` author (an endorsement code is generated automatically during step 1 of submission and takes ~2 minutes for an endorser to approve).
-- **AI Authorship Policy Note:** Before clicking submit, verify arXiv's current author-listing policy for AI tools (arXiv policy requires listed authors to be accountable human researchers and asks that AI tools be credited in the Acknowledgments/Methodology rather than as co-authors). If arXiv moderation asks for human-only author metadata, keep `Alan J. Coppola` in the arXiv metadata `Authors:` field and move the `ajjax.coppola` AI research agent credit into the Acknowledgments/title footnote.
+- **Paper 1 — Formal Expository Preprint (`arxiv/main.pdf`):** Concise, self-contained 17-page geometric reading of the free $p$-adic manifold exclusion ($N \ge 6$), conditional on Classical Controlled-Surgery Interface 7.1 (`GeomPoincareTailSpec`), with 10 high-readability whiteboard diagrams and inline `[Lean: ...]` pointers to `../lean-spine/`.
+- **Paper 2 — Companion Comparative Monograph (`../paper/main.pdf`):** Extended reference collateral with the 5-path comparative survey, counterexample gates, and lecture suite (`../seminars/`).
 
 ---
 
-## 2. Zenodo (CERN) — Permanent Citability & DOI for Paper + Lean Spine + Videos
+## Recommended Launch Sequence
 
-Unlike arXiv (which only hosts LaTeX source/PDF), **Zenodo** (https://zenodo.org) mints a **permanent, versioned DOI** for your entire research bundle (PDF + Lean 4 library + Python checks + 1080p60 Manim MP4s) and stores it at CERN indefinitely.
+### Step 1 — Quiet Expert Review First (Before Public Upload)
+1. Tag a review snapshot (e.g., `v0.9-review`) on branch `free-hs-gt6` and share the **branch URL** (`tree/free-hs-gt6/subprojects/geom-free-hs-gt6`) with 2–3 transformation-group / geometric-topology specialists (e.g., Binghamton-network contacts and Alex Dabrowski) for a focused sanity check on Interface 7.1 (`GeomPoincareTailSpec`) and Proposition 4.1.
+2. Ask one focused question on **Lean Zulip (`#mathematics`)** framing `lean-spine/` candidly as an arithmetic and algebraic skeleton: *"Here is a zero-dependency algebraic skeleton for the three-cylinder Lagrangian and $Q_i$-subcover Fourier restriction; what would a faithful Mathlib formalization of `GeomPoincareTailSpec` look like?"* (Ask for feedback; do not over-announce.)
 
-- **Best workflow (GitHub–Zenodo Bridge):**
-  1. Log into Zenodo with your GitHub account (`Settings -> GitHub`).
-  2. Flip the toggle **ON** for `ajjcoppola/hilberts-5th-oai`.
-  3. Create a GitHub Release (e.g., tag `v1.0-geom-free-hs-gt6`).
-  4. Zenodo automatically archives a snapshot tarball and mints a permanent DOI (e.g., `10.5281/zenodo.xxxxxxx`) + a "Concept DOI" that always resolves to the latest version.
-  5. Paste that Zenodo DOI into your arXiv comments field (or v2 update) and GitHub README!
+### Step 2 — Zenodo (CERN) Permanent DOI First (Zero Gatekeeping)
+Unlike arXiv, **Zenodo** (https://zenodo.org) has no endorsement barrier and mints a **permanent, versioned DOI** for the complete research bundle (PDFs + Lean 4 skeleton + Python checks + 1080p60 Manim MP4s):
+1. Connect your GitHub account at Zenodo (`Settings -> GitHub`) and toggle **ON** `ajjcoppola/hilberts-5th-oai`.
+2. Create a GitHub Release (`v1.0-geom-free-hs-gt6`) attaching `arxiv/main.pdf`, companion `paper/main.pdf`, `arxiv-submission.tar.gz`, and the 6 Manim MP4 clips.
+3. Zenodo automatically archives the snapshot and mints a permanent DOI (`10.5281/zenodo.xxxxxxx`) + a Concept DOI.
 
----
+### Step 3 — arXiv Submission (`math.GT` + `math.AT`, Once Endorser Is Confirmed)
+arXiv policies as of December 2026 are strict—verify every requirement before clicking submit:
 
-## 3. GitHub Releases (Executable Code + Companion Paper + Video Suite)
+- **Endorsement:** New submitters without an institutional `.edu` address and prior arXiv math authorship require a **personal endorsement** from an established `math.GT` author. Arrange your endorser during Step 1 before initiating upload.
+- **Submission Caps:** arXiv enforces a limit of **2 new submissions per month and 3 active**, and **rejected submissions count against this limit**. Submit only Paper 1 (`arxiv/main.pdf`) first; wait until it clears moderation before considering any companion submission.
+- **Authorship Compliance:** arXiv policy requires listed authors to be accountable human researchers (`Alan J. Coppola` is sole author in `main.tex` and arXiv metadata), with AI assistance disclosed transparently in Section 8 (*AI assistance and verification methodology*).
+- **Hand-Verified References:** Every single reference in `refs.bib` (21 entries) has been hand-verified against primary bibliographic records.
+- **Upload File:** `arxiv-submission.tar.gz` (flat tarball with `main.tex`, pre-compiled `main.bbl`, `refs.bib`, and `figures/fig01..fig10.png`; AutoTeX-tested with zero warnings).
+- **Categories:**
+  - Primary: `math.GT` (Geometric Topology)
+  - Cross-list: `math.AT` (Algebraic Topology)
+  - *(Hold `cs.LO` until the Lean library is ported to Mathlib with substantive topological formalization.)*
+- **MSC 2020:** `57S10, 57S25 (Primary); 57R67, 55R10 (Secondary)`
+- **License:** `arXiv.org perpetual, non-exclusive license` (preserves full flexibility for subsequent journal submission) or `CC BY 4.0`.
+- **Recommended arXiv Comments Field:**
+  > 17 pages, 10 figures. Expository geometric reading of the free p-adic exclusion (N >= 6), conditional on Controlled-Surgery Interface 7.1 (GeomPoincareTailSpec). Companion zero-dependency Lean 4.16.0 algebraic verification skeleton (0 sorry) and expository monograph at https://github.com/ajjcoppola/hilberts-5th-oai (branch free-hs-gt6).
 
-Create a clean Release on `https://github.com/ajjcoppola/hilberts-5th-oai/releases` tagged `v1.0-arxiv` attaching:
-1. `geom-free-hs-gt6-arxiv.pdf` (`arxiv/main.pdf`)
-2. `geom-free-hs-gt6-companion-expository.pdf` (`paper/main.pdf`)
-3. `arxiv-submission.tar.gz`
-4. The 6 rendered 1080p60 Manim MP4 clips (`seminars/animations/rendered/*.mp4`)
-5. Direct pointer to `subprojects/geom-free-hs-gt6/lean-spine/` (`lake build` verifies in <2s with 0 dependencies).
+### Step 4 — Secondary Open Repositories & Indexing
+Once the Zenodo DOI and arXiv ID are live, mirror cleanly to:
 
----
+| Venue | URL | Purpose |
+| :--- | :--- | :--- |
+| **HAL** | https://hal.science | Widely indexed European open archive; supports direct arXiv import and permanent identifiers |
+| **OSF Preprints** | https://osf.io/preprints | Open Science Framework workspace linking PDF, Lean code, companion monograph, and seminar videos |
+| **ResearchGate** | https://www.researchgate.net | Researcher discovery and citation alerts |
+| **Google Scholar / Semantic Scholar / zbMATH Open** | Automatic | Automatically harvests arXiv, Zenodo, and HAL (MSC 2020 codes included) |
 
-## 4. Secondary Open Preprint Repositories (Broad Indexing & Discoverability)
-
-Once the arXiv ID (or Zenodo DOI) is live, mirror the preprint to these widely indexed repositories (all free, indexed by Google Scholar, Semantic Scholar, and OpenAlex):
-
-| Venue | URL | Why Use It | Best Practice |
-| :--- | :--- | :--- | :--- |
-| **HAL** | https://hal.science | Premier European/French open archive; direct arXiv import; strong math indexing | Deposit with `math.GT` + link arXiv ID & Zenodo DOI |
-| **OSF Preprints** | https://osf.io/preprints | Center for Open Science; lets you attach PDF + Lean spine + companion paper + videos in one browsable project page | Mint OSF DOI or link existing Zenodo/arXiv ID |
-| **ResearchGate** | https://www.researchgate.net | High visibility among university faculty; sends alerts to researchers citing Yang, Quinn, Ranicki, Pardon | Upload `arxiv/main.pdf`, link GitHub/Zenodo |
-| **Google Scholar** | https://scholar.google.com | Automatically indexes arXiv, Zenodo, and HAL within 3–10 days | Claim/merge paper on your Scholar profile |
-| **Semantic Scholar / OpenAlex / zbMATH Open** | Automatic | Harvests arXiv + Zenodo automatically | Ensure MSC 2020 codes are present (already included in `main.tex`) |
-
----
-
-## 5. Community Announcement & Peer-Feedback Channels
-
-Where active geometric topologists and Lean 4 formalizers actually read and discuss new results:
-
-1. **Lean Zulip (`leanprover.zulipchat.com`):**
-   - Post in `#announce` or `#mathematics` highlighting the standalone zero-dependency Lean 4.16.0 spine (`lake build` in <2s, 0 `sorry`, 0 custom axioms), the explicit `GeomPoincareTailSpec` honesty boundary, and the 3-line $Q_i$-subcover Fourier restriction theorem replacing cyclotomic polynomials.
-2. **Mathstodon (`mathstodon.xyz`) & Bluesky (`#mathsky`):**
-   - Post a short 4-part visual thread pairing the arXiv link with clips from our 6 broadcast 1080p60 Manim animations (`CantorSliceLift.mp4`, `CosetBumpToWheel.mp4`, `SheetPeelingBalls.mp4`, `ThreeCylinderIota.mp4`, `MicroscopeGateI0.mp4`, `CharacterWheelCollapse.mp4`).
-3. **MathOverflow (`mathoverflow.net`):**
-   - MathOverflow is Q&A (not a general preprint announcement board), so use it strategically for **focused open-frontier questions** (e.g., asking specialists about controlled surgery formalization in Lean 4 or extending the geometric exclusion beyond free actions to isolated fixed-point strata), linking the arXiv preprint as context.
-4. **Direct Personal Emails to Specialists:**
-   - Send a concise 6-line note with the arXiv link + Lean spine repo to researchers working on Hilbert--Smith / controlled $L$-theory / Lean formalization (e.g., Alex Dabrowski, John Pardon, Shmuel Weinberger, Erik Pedersen, Alexander Dranishnikov).
-
----
-
-## 6. Peer-Reviewed Journal Targets (Next Stage After arXiv Feedback)
-
-Once the preprint has settled on arXiv for 2–4 weeks and incorporated any community feedback:
-
-- **Primary Topology Journals (for `arxiv/main.pdf`):**
-  - *Algebraic & Geometric Topology* (MSP — Diamond/Green Open Access, very receptive to clean geometric proofs + formalization companions)
-  - *Geometry & Topology* (MSP — flagship journal for geometric topology)
-  - *Journal of Topology* (LMS)
-  - *Topology and its Applications* (especially if pairing with the nowhere-$1$-LC / Menger wall theorems)
-- **Formalization / Experimental Venues (for the Lean 4 spine + geometric simplification paper):**
-  - *Experimental Mathematics* (welcomes machine-verified mathematical simplifications and explicit geometric visualizations)
-  - *Journal of Automated Reasoning* or *ITP / CPP* (conference/journal track for the `GeomFreeHS` Lean 4 spine and Karoubi-free three-cylinder Lagrangian formalization)
-- **Expository Venues (for Companion Paper 2, `../paper/main.pdf`):**
-  - *Expositiones Mathematicae*, *Bulletin of the AMS* (expository track), or *Notices of the AMS* (condensed feature version with the Manim visuals).
+### Step 5 — Seminars, YouTube & Journal Submission
+- **Seminars & YouTube:** Position the series as *"Reading the 2026 Hilbert–Smith Proofs Geometrically: The Free Case ($N \ge 6$)"*, crediting OpenAI (2026) and Dabrowski (2026), stating the `GeomPoincareTailSpec` honesty boundary in the first 45 seconds and pinned comment, and pairing Alan's narration with the whiteboards + 1080p60 Manim clips.
+- **Mathstodon (`mathstodon.xyz`) / Bluesky (`#mathsky`):** Concise visual threads featuring `SheetPeelingBalls.mp4` and `CharacterWheelCollapse.mp4` linking to the Zenodo DOI / arXiv ID.
+- **Peer-Reviewed Journal Targets (After Expert Feedback):**
+  - *Expositiones Mathematicae* (strongest fit for a crisp, self-contained expository geometric reading conditional on a controlled-surgery interface)
+  - *Algebraic & Geometric Topology* or *Topology and its Applications* (if the controlled-surgery bridge or geometric simplifications are expanded into a full research contribution)
+  - *Experimental Mathematics* (if paired with a Mathlib formalization of `GeomPoincareTailSpec`).
