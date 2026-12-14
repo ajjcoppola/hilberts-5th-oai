@@ -1,5 +1,7 @@
 # Hilbert's 5th and the Hilbert–Smith Conjecture: Solved?
 
+> **December 2026 Repository Update (Part 0 of our Blog Series):** This essay was originally posted on October 22, 2026. The repository has since been reorganized around two focused pillars: **Pillar 1 — Free $p$-Adic Actions ($N \ge 6$)** ([`../free-hs/`](../free-hs/)) and **Pillar 2 — 2026 Preprint Audits** ([`../audits/`](../audits/), including an addendum on A. Dabrowski's 49-page `tail_signatures_expanded.pdf`). The earlier homology-manifold exploration (HM-1..HM-6) is preserved in [`../archive/hm-1-to-6/`](../archive/hm-1-to-6/). Continue with [**Part 1: Why Free Actions in Dimension $\ge 6$ Reveal the Geometry**](01_why_free_actions_dim6_reveal_the_geometry.md).
+
 Date: 22 October 2026  
 Authors:
 

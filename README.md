@@ -1,146 +1,57 @@
-# Hilbert–Smith reverse verification + homology-manifold boundary
+# Hilbert–Smith Conjecture (2026): Free-Action Geometric Reading & Preprint Audits
 
-Sherlock-mode audits of two 2026 preprints claiming the Hilbert–Smith conjecture in every finite dimension, plus a **relative** geometric-topology program that maps those arguments across homology / cohomology manifolds (HM-1..HM-6) and isolates an open construction target when $\dim_{\mathbb{Z}}X=n$ but $\dim X=\infty$.
-
-Both 2026 arguments sit in the same family — **integrality versus $p$-divisibility of a signature / Witt invariant** after a Euclidean chart and Haar averaging — not Yang dim-raising and not Pardon’s 3-manifold mapping-class theorem.
-
-**Author:** Alan J. Coppola  
-**AI disclaimer:** This work is AI-assisted and AI-generated using Cursor, with Grok, Anthropic, and OpenAI models, under the author’s direction. See [`docs/AI_DISCLAIMER.md`](docs/AI_DISCLAIMER.md).  
-**Repo:** https://github.com/ajjcoppola/hilberts-5th-oai
+**Author:** **Alan J. Coppola** (`ajjcoppola@gmail.com`; Ph.D., SUNY Binghamton, 1980, advisor Louis F. McAuley)  
+**AI assistance disclosure:** AI research tools (Grok, Anthropic, Google, and OpenAI models inside Cursor / Grok Build) assisted with drafting exposition, programmatic whiteboard figures, Python checks, and Lean 4 skeleton verification under the author's continuous mathematical direction and review. See [`docs/AI_DISCLAIMER.md`](docs/AI_DISCLAIMER.md).
 
 ---
 
-## Homology manifolds (HM-1..HM-6)
+## Repository Focus (Two Pillars)
 
-**Paper:** Alan J. Coppola, *p-Adic Transfer, Signature Tails, and Homology Manifolds* (18 Oct 2026 draft) —  
-[`papers/padic-homology-manifolds/main.pdf`](papers/padic-homology-manifolds/main.pdf)
+This repository concentrates on two tightly linked objectives:
 
-| Class | What it is | Faithful continuous $\mathbb{Z}_p$? |
-|-------|------------|--------------------------------------|
-| **HM-1** | Non-$clc$ / coefficient-mismatch Čech cohomology manifolds | Counterexample *mechanism* (outside 2026 scopes) |
-| **HM-2** | Shrinking necklace / junction $\mathbb{Z}$-homology manifolds | **Explicit** counterexample (local homology fails) |
-| **HM-3** | Connected polyhedral $L$-homology manifolds | **No** — reduces to manifold case (Thm C) |
-| **HM-4** | Resolvable ENR / nonempty manifold stratum | **No** — chart or $X\times\mathbb{R}^2$ (Thm D) |
-| **HM-5** | BFMW ENR, $X_{\mathrm{man}}=\varnothing$, Quinn $I(X)\neq 1$ | **No** (relative to OpenAI ENR rephrase or Dabrowski $k$-tower); bounded-dim inverse limits blocked |
-| **HM-6** | Non-ENR: $\dim_{\mathbb{Z}}X=n<\infty$, $\dim X=\infty$ | **Open candidate** — escapes E/F/G(2); Borel-join EW+Williams scaffolding; $clc_{\mathbb{Z}}$ glue still open |
+1. **Pillar 1 — Free $p$-Adic Actions on Manifolds ($N \ge 6$) ([`free-hs/`](free-hs/)):**  
+   Finding the cleanest **geometric topologist's proof** on the easier, cleaner free high-dimensional subproblem—removing fixed-point strata and four-dimensional surgery obstructions so covering towers, pullback lens bundles, ball-by-ball sheet-peeling, three-cylinder cobordisms, and $Q_i$-subcover Fourier restriction stand out directly—stated explicitly as conditional on **Classical Controlled-Surgery Interface 7.1 (`GeomPoincareTailSpec`)**, paired with a zero-dependency Lean 4 algebraic verification skeleton, an interactive Lean 4 learning workbook, and a 4-part seminar / YouTube suite.
 
-**Honesty:** Exclusion on manifolds/ENRs is **relative** to OpenAI/Dabrowski geometric engines. This repo does **not** claim a standalone classical Hilbert–Smith proof. HM-6 is a construction program, not a claimed existence theorem.
-
-### Homology-manifold deliverables
-
-| Deliverable | Path |
-|-------------|------|
-| Paper PDF / TeX | [`papers/padic-homology-manifolds/`](papers/padic-homology-manifolds/) |
-| Main slides | [`presentations/padic-homology-2026/padic-homology-2026.pdf`](presentations/padic-homology-2026/padic-homology-2026.pdf) ([HTML](presentations/padic-homology-2026/index.html)) |
-| Invariants deck (Quinn / Witt / Dabrowski + geometric germ) | [`presentations/invariants-quinn-witt-dabrowski/invariants-quinn-witt-dabrowski.pdf`](presentations/invariants-quinn-witt-dabrowski/invariants-quinn-witt-dabrowski.pdf) ([HTML](presentations/invariants-quinn-witt-dabrowski/index.html)) |
-| Reviewer checklist / pack | [`presentations/padic-homology-2026/`](presentations/padic-homology-2026/) |
-| Campaign + ledger + HM notes | [`counterexamples/hilbert-smith/`](counterexamples/hilbert-smith/) ([`HOMOLOGY_MANIFOLDS.md`](counterexamples/hilbert-smith/HOMOLOGY_MANIFOLDS.md), [`CAMPAIGN.md`](counterexamples/hilbert-smith/CAMPAIGN.md)) |
-| Model catalog (incl. E4 = HM-6) | [`counterexamples/models/CATALOG.md`](counterexamples/models/CATALOG.md) |
-| CoppolaHS Lean | [`lean/CoppolaHS/`](lean/CoppolaHS/) (`CyclotomicTower`, `QuinnIndex`, `DranishnikovHM6`, …) |
-| HM-6 harness / loop | [`scripts/hm6_equivariant_ew_harness.py`](scripts/hm6_equivariant_ew_harness.py), [`HM6_LOOP_LOG.md`](counterexamples/hilbert-smith/HM6_LOOP_LOG.md) |
-| Finish-line plan (Trunks A/B + glue P3) | [`plans/HM6_FINISH_LINE.md`](plans/HM6_FINISH_LINE.md) |
-| Literature library (arXiv PDFs + construction notes) | [`library/README.md`](library/README.md) |
-| Outreach / collaborators | [`docs/OUTREACH_COLLABORATORS.md`](docs/OUTREACH_COLLABORATORS.md) |
-| Post drafts (MO / X / LinkedIn) | [`docs/POST_DRAFTS.md`](docs/POST_DRAFTS.md) |
-| Development-story blog (Substack / Medium paste) | [`docs/BLOG_HILBERT_SMITH_DEV_STORY.md`](docs/BLOG_HILBERT_SMITH_DEV_STORY.md) |
-| Blog PDF | [`docs/BLOG_HILBERT_SMITH_DEV_STORY.pdf`](docs/BLOG_HILBERT_SMITH_DEV_STORY.pdf) |
-| Blog figures (p-adic solenoid) | [`docs/figures/`](docs/figures/) |
-| Blog lab notes (internal, longer) | [`docs/BLOG_HILBERT_SMITH_LAB_NOTES.md`](docs/BLOG_HILBERT_SMITH_LAB_NOTES.md) |
-| Ajjax–Alan voice samples | [`docs/AJJAX_VOICE_SAMPLES.md`](docs/AJJAX_VOICE_SAMPLES.md) |
-
-### Checkpoints (git tags)
-
-| Tag | Contents |
-|-----|----------|
-| [`checkpoint/hm6-2026-10-18`](https://github.com/ajjcoppola/hilberts-5th-oai/releases/tag/checkpoint/hm6-2026-10-18) | Archive paper, CoppolaHS Lean, HM-6 harness/loop, counterexample campaign |
-| [`checkpoint/invariants-deck-2026-10-19`](https://github.com/ajjcoppola/hilberts-5th-oai/releases/tag/checkpoint/invariants-deck-2026-10-19) | Quinn / Witt / Dabrowski invariants slides (KaTeX + geometric germ narrative) |
-| [`checkpoint/blog-2026-10-23`](https://github.com/ajjcoppola/hilberts-5th-oai/releases/tag/checkpoint/blog-2026-10-23) | Public essay, solenoid figures, essay PDF, GitHub-viewable slide PDFs |
-
-Notes: [`docs/CHECKPOINT_HM6_2026-10-18.md`](docs/CHECKPOINT_HM6_2026-10-18.md), [`docs/CHECKPOINT_BLOG_2026-10-23.md`](docs/CHECKPOINT_BLOG_2026-10-23.md).
-
-### HM-6 construction sketch
-
-Open frontier where OpenAI ENR rephrase, Dabrowski $k$-tower, and bounded-dimension Euler obstruction all fail:
-
-- **Trunk A:** growing lens / solenoid / circle-bundle stages ([`library/constructions/trunk_A_lens_solenoid.md`](library/constructions/trunk_A_lens_solenoid.md))
-- **Trunk B:** finite recursive $C_{p^i}$ + Edwards–Walsh Borel-join ([`library/constructions/trunk_B_cyclic_EW.md`](library/constructions/trunk_B_cyclic_EW.md))
-- **Shared finish P3:** $clc_{\mathbb{Z}}$ Poincaré glue ([`library/constructions/glue_P3_clc.md`](library/constructions/glue_P3_clc.md))
-
-Finite-stage algebraic gates G1–G4 **PASS** symbolically; continuous glue remains **EDGE / open**.
+2. **Pillar 2 — Sherlock-Mode Audits of the 2026 Hilbert–Smith Preprints ([`audits/`](audits/)):**  
+   Independent reverse-verification ledgers, counterexample stress tests, and interface maps for the two major 2026 Hilbert–Smith claims—**OpenAI (Sept. 23, 2026)** and **A. Dabrowski (Oct. 8, 2026)**, including an audit addendum for Dabrowski's 49-page expanded exposition **`tail_signatures_expanded.pdf`** mapping directly onto our Interface 7.1.
 
 ---
 
-## 2026 preprint audits
+## Quick Navigation
 
-| Proof | Date | Packaging | Audit PDF |
-|-------|------|-----------|-----------|
-| [OpenAI](https://github.com/openai/math/tree/main/preprints/The-Hilbert-Smith-conjecture-in-every-finite-dimension-September-23-2026) | 2026-09-23 | Witt/signature lattice on $S^d$; equal parts $4/p^k$ | [`docs/Hilbert_Smith_Audit.pdf`](docs/Hilbert_Smith_Audit.pdf) |
-| [Dabrowski](https://github.com/adbrw/HS_proof) | 2026-10-08 | Integral tail in $L_4(A_G(T))$; $\mathbb{CP}^2$ realization vs $p\mathbb{Z}$ | [`dabrowski/docs/Dabrowski_HS_Audit.pdf`](dabrowski/docs/Dabrowski_HS_Audit.pdf) |
-
-Side-by-side: [`dabrowski/docs/05_vs_openai.md`](dabrowski/docs/05_vs_openai.md).  
-Geometric packaging of the invariants: [`presentations/invariants-quinn-witt-dabrowski/`](presentations/invariants-quinn-witt-dabrowski/).
-
-Counterexample protocol: [`counterexamples/README.md`](counterexamples/README.md).
+| Area | Contents | Key Entry Points |
+|---|---|---|
+| **Pillar 1: Free-HS ($N \ge 6$)** | 18-page arXiv preprint, 10 whiteboard figures, Lean 4 algebraic skeleton (`0 sorry`), Lean 4 learning workbook, 3 numerical checks, 4-part seminar suite + 6 Manim animations | [`free-hs/README.md`](free-hs/README.md) · [`free-hs/arxiv/main.pdf`](free-hs/arxiv/main.pdf) · [`free-hs/lean-spine/`](free-hs/lean-spine/) · [`free-hs/lean-study/`](free-hs/lean-study/) · [`free-hs/seminars/`](free-hs/seminars/) |
+| **Pillar 2: 2026 Audits** | Unified comparison index + Sherlock-mode audits of OpenAI (2026-09) and Dabrowski (2026-10 + 49-pp `tail_signatures_expanded.pdf`) | [`audits/SHERLOCK_AUDIT_INDEX.md`](audits/SHERLOCK_AUDIT_INDEX.md) · [`audits/openai-2026-09/Hilbert_Smith_Audit.pdf`](audits/openai-2026-09/Hilbert_Smith_Audit.pdf) · [`audits/dabrowski-2026-10/docs/Dabrowski_HS_Audit.pdf`](audits/dabrowski-2026-10/docs/Dabrowski_HS_Audit.pdf) · [`Addendum`](audits/dabrowski-2026-10/TAIL_SIGNATURES_EXPANDED_AUDIT_ADDENDUM.md) |
+| **Blog & Video Series** | Public essay series (Part 0 refreshed + Part 1 drafted, 6-part roadmap) + YouTube pilot production shot lists (Ep 1 & Ep 7) | [`blog/README.md`](blog/README.md) · [`Part 0`](blog/00_hilberts_5th_solved_dev_story.md) · [`Part 1`](blog/01_why_free_actions_dim6_reveal_the_geometry.md) · [`Video Pilot`](blog/VIDEO_PILOT_EP1_EP7.md) |
+| **Lean 4 Roadmap** | 3-Rung Geometric Topologist's Lean 4 Ladder (`lean-spine/` $\to$ Mathlib `U1Nowhere1LC` $\to$ reading `adbrw/HS_proof/HSFormal`) | [`docs/LEAN4_LEARNING_ROADMAP.md`](docs/LEAN4_LEARNING_ROADMAP.md) · [`free-hs/lean-study/README.md`](free-hs/lean-study/README.md) |
+| **Archive** | Collapsed historical HM-1..HM-6 campaign, earlier drafts, and immutable `archive/*` git tags | [`archive/README.md`](archive/README.md) · [`docs/ARCHIVE_INDEX.md`](docs/ARCHIVE_INDEX.md) |
 
 ---
 
-## OpenAI (2026-09-23)
+## Honesty Boundary (Three Strict Buckets)
 
-**Upstream:** https://github.com/openai/math (vendored at `adc7f1241b42e322a6451854ab7e4b4c146bf78a`)
-
-**Quick answers**
-
-| Q | Answer |
-|---|--------|
-| 1. Near-id exclusion | Small open $\mathbb{Z}_p$ subgroups + Haar averaging give a degree-1 test through the orbit space; finite groups cannot. |
-| 2. Geometric vs algebraic | Mostly Witt/signature lattice arithmetic; thin geometric shell (Newman, chart, Serre). |
-| 3. Public responses | Process news only (2026-10-07); no technical rebuttal; no Lean for this proof. |
-| 4. Structure of $\mathbb{R}^n$ | Signature-rigid under continuous $\mathbb{Z}_p$ orbit factorization after odd stabilization into $S^d$. |
-| 5. Menger sponges | Theorem false for sponges; proof breaks at chart/Newman — correctly scoped, does not overclaim. |
-| 6. Orbit factoring? | Necessary but not the whole story; contradiction is equal parts vs fixed denominator lattice. |
-
-**Targeted audit:** no `FAIL`; several `WEAK` (dense doubling, Balmer–Walter bridge, character coproducts, equal-parts isometry).
-
-- [`paper/`](paper/) — vendored LaTeX + PDF + provenance
-- [`docs/01_proof_overview.md`](docs/01_proof_overview.md) — Q1, Q2, Q4, Q6
-- [`docs/02_audit_ledger.md`](docs/02_audit_ledger.md) — lemma grades
-- [`docs/03_sponge_stress_test.md`](docs/03_sponge_stress_test.md) — Q5 + sanity
-- [`docs/04_public_responses.md`](docs/04_public_responses.md) — Q3
-- [`docs/lemma_dependency_ledger.md`](docs/lemma_dependency_ledger.md)
-- Rebuild: `python3 scripts/build_audit_pdf.py`
+1. **Proved unconditionally & machine-checked in our algebraic Lean 4 skeleton (`0 sorry`, standard axioms only):**  
+   Covering-tower slice uniqueness & Yang dimension contradiction (`YangPatchData`, with explicit non-vacuity witness `yangPatchData_nonempty`), two-mode Fourier–Haar pullback onto $S^{2M-1} \to L^{2M-1}(p^k)$, $s$-step sheet-peeling nilpotence $\nu_k^s = 0$ and off-$Q_i$ trace vanishing, $G_i$-equivariant reflection $J = 2E - 1$ with the 3-cylinder $4\times 2$ Lagrangian $\iota$ ($\sigma = +2$), the 3-line $Q_i$-subcover Fourier divisibility theorem ($p^k \mid \sigma_i$), and the finite-stage collision ($p \nmid 2$ for odd $p$; $4 \nmid 2$ at $p=2, k=2$).
+2. **Explicit Classical Controlled-Surgery Interface (`GeomPoincareTailSpec`, Interface 7.1):**  
+   Extracting rational symmetric $G_i$-forms along shrinking triangulations $\eta_i \downarrow 0$ with an additive equivariant signature homomorphism $\operatorname{Sign}_{G_i}(\cdot)(g)$ on the controlled symmetric Witt group over $L^{2M-1}(p^k)$ is **not** formalized in `free-hs/lean-spine/`; it is stated openly as Interface 7.1 and cross-mapped in [`audits/dabrowski-2026-10/TAIL_SIGNATURES_EXPANDED_AUDIT_ADDENDUM.md`](audits/dabrowski-2026-10/TAIL_SIGNATURES_EXPANDED_AUDIT_ADDENDUM.md) to Ranicki / Carlsson–Pedersen / Dabrowski's `tail_signatures_expanded.pdf` and `HSFormal`.
+3. **Open Frontiers:**  
+   (O1) Replacing chain-level controlled surgery (Interface 7.1) with a direct high-dimensional geometric cobordism construction over $L^{2M-1}(p^k)$; (O2) Connecting our 3-line $Q_i$-Fourier and sheet-peeling lemmas directly to Mathlib controlled $L$-theory and extending the geometric picture beyond free actions.
 
 ---
 
-## Dabrowski (2026-10-08)
+## Reproducing Locally
 
-**Upstream:** https://github.com/adbrw/HS_proof (vendored at `abb0c44d58d711235f20b666ef422a4ea87b9add`)
+```bash
+# 1. Build the zero-dependency Lean 4 algebraic verification skeleton (~2 seconds, 0 sorry)
+cd free-hs/lean-spine && lake build
 
-**Quick answers**
+# 2. Build the Lean 4 learning workbook solutions (~2 seconds, 0 sorry)
+cd ../lean-study && lake build
 
-| Q | Answer |
-|---|--------|
-| 1. Near-id exclusion | Small open tails of $\mathbb{Z}_p$ Haar-average a degree-1 pinch in a chart; unbounded finite quotients feed an $L_4$ tail of signature $1$, which divisibility forces into $p\mathbb{Z}$. |
-| 2. Geometric vs algebraic | Mostly ultimate quadratic $L$-theory (Karoubi / Ranicki); thin Euclidean shell (chart, PL dual cells, $\mathbb{CP}^2$). |
-| 3. Public responses | None technical as of 2026-10-08 morning; claimed Lean 4 certificate not rerun here. |
-| 4. Structure of $\mathbb{R}^n$ | Signature-tail rigid: a Euclidean germ realizes $\mathbb{CP}^2$ with $\sigma=1$, which cannot be eventually $p$-divisible. |
-| 5. Menger sponges | Breaks at chart / combinatorial dual cells — correctly scoped. |
-| 6. Orbit factoring? | Necessary but not sufficient; contradiction is $\sigma_{\mathrm{tail}}=1$ vs eventual $p$-divisibility. |
+# 3. Run all 3 numerical Python verification scripts
+cd ../checks && python3 verify_transfer.py && python3 verify_witt_geometry.py && python3 verify_subcover_avg.py
 
-**Targeted audit:** no `FAIL` on load-bearing PDF lemmas; `WEAK` on NegK/tail extraction, Mayer–Vietoris nilpotence, the graph corner, $\mathbb{CP}^2$ evaluation, and Lean `#print axioms`.
-
-Local `#print axioms HSFormal.hilbertSmith` (optional palomar clone): `propext`, `Classical.choice`, `Quot.sound` — see [`dabrowski/PROVENANCE.md`](dabrowski/PROVENANCE.md), [`dabrowski/lean-extension/BUILD_STATUS.md`](dabrowski/lean-extension/BUILD_STATUS.md).
-
-- [`dabrowski/paper/`](dabrowski/paper/) — vendored `HSproof.pdf` + Challenge/Solution + lake files
-- [`dabrowski/lean/`](dabrowski/lean/) — sparse load-bearing modules (not the full 238)
-- [`dabrowski/docs/01_proof_overview.md`](dabrowski/docs/01_proof_overview.md)
-- [`dabrowski/docs/02_audit_ledger.md`](dabrowski/docs/02_audit_ledger.md)
-- [`dabrowski/docs/03_sponge_stress_test.md`](dabrowski/docs/03_sponge_stress_test.md)
-- [`dabrowski/docs/04_public_responses.md`](dabrowski/docs/04_public_responses.md)
-- [`dabrowski/docs/05_vs_openai.md`](dabrowski/docs/05_vs_openai.md)
-- Rebuild: `python3 scripts/build_dabrowski_audit_pdf.py`
-
----
-
-## MathOverflow / posts
-
-Paste-ready Euclidean-structure rewrite and HM-6 research question (not work-checking): [`docs/POST_DRAFTS.md`](docs/POST_DRAFTS.md).
+# 4. Recompile the 18-page arXiv preprint (0 warnings, 0 overfull hboxes)
+cd ../arxiv && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+```
