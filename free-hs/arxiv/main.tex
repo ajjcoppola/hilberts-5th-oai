@@ -1,0 +1,498 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{interface}[theorem]{Classical Interface}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Sign}{Sign}
+\DeclareMathOperator{\inj}{inj}
+
+% Subtle inline Lean 4 cross-reference tag (upright, clean line-break, zero overfull boxes)
+\definecolor{leanblue}{HTML}{1D4E89}
+\newcommand{\leanref}[1]{\leavevmode\par\vspace{1pt}\noindent{\normalfont\upshape\scriptsize\ttfamily\color{leanblue}\raggedright [Lean: #1]\par}\vspace{2pt}\noindent}
+\newcommand{\lcode}[1]{{\normalfont\upshape\footnotesize\ttfamily #1}}
+
+\title{A Geometric Reading of the Free $p$-Adic Manifold Exclusion ($N \ge 6$): Covering Towers, Sheet-Peeling, Three-Cylinder Cobordisms, and $Q_i$-Subcover Fourier Restriction}
+
+\author{%
+  Alan J.\ Coppola\thanks{State University of New York at Binghamton (Ph.D., 1980). Email: \href{mailto:ajjcoppola@gmail.com}{\texttt{ajjcoppola@gmail.com}}. Lean~4 algebraic verification skeleton: \texttt{free-hs/lean-spine/} in \href{https://github.com/ajjcoppola/hilberts-5th-oai}{\texttt{ajjcoppola/hilberts-5th-oai}} (branch \texttt{main}). Companion expository monograph: \cite{CoppolaCompanion2026}. See Section~\ref{sec:lean} for AI research assistance disclosure.}}
+
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an expository, geometric-topological reading of the exclusion of continuous \emph{free} actions of the $p$-adic integers $\Zp$ on connected Hausdorff topological $N$-manifolds without boundary ($N \ge 6$), conditional on an explicit controlled-surgery extraction interface (\texttt{GeomPoincareTailSpec}, Interface~\ref{int:tail}). Whereas the full Hilbert--Smith conjecture concerns general effective actions across all dimensions---recently attacked via derived-category sheaf Witt groups and asymptotic Karoubi-completed $L$-theory \cite{OpenAI2026,Dabrowski2026}---restricting to the cleaner, easier free high-dimensional case removes fixed-point strata and four-dimensional surgery obstructions so that the underlying geometry stands out directly. We establish unconditionally four geometric and algebraic simplifications of the proof architecture:
+(i)~the $p^k$-covering tower $M^N = \varprojlim_k M^N/(p^k\Zp)$ recovers nowhere $1$-LC of $Y = M^N/\Zp$ from Yang's dimension theorem, while two-mode Fourier--Haar averaging classifies the mod-$p^k$ cover over a compact chart slice as the strict pullback of the smooth lens-space bundle $S^{2M-1} \to L^{2M-1}(p^k)$;
+(ii)~covering-trivialization nilpotence $\nu_k^s = 0$ is realized as $s$-step \emph{iterated sheet-peeling} over a finite geodesic ball cover of $L^{2M-1}(p^k)$ without spectral sequences, forcing any additive equivariant signature trace $\Sign_{G_i}(g)$ on the controlled Witt group to vanish off the subcover group $Q_i = p^k G_i$;
+(iii)~the $G_i$-equivariant reflection $J = 2E - 1$ realizes the persistent signature class $\sigma = +2$ via an explicit $4\times 2$ free-module Lagrangian $\iota$ decomposing into \emph{three diagonal cylinder cobordisms}, bypassing Karoubi idempotent completion; and
+(iv)~cyclotomic polynomials and Gauss's lemma are replaced by a three-line discrete Fourier restriction argument along $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$, giving $p^k \mid \sigma_i$ at every resolved stage $i \ge \max(i_0, k)$ and colliding directly with $\sigma_i = +2$ ($p \nmid 2$ for odd $p$ at $k=1$; $4 \nmid 2$ for $p=2$ at $k=2$).
+The algebraic, filtration, cobordism, Fourier-periodicity, and germ-collision lemmas are machine-checked in a standalone zero-dependency Lean~4 verification skeleton (\texttt{lean-spine/GeomFreeHS/}, zero \texttt{sorry}, zero custom axioms); manifold topology and controlled surgery are not formalized in Lean and remain explicitly isolated in Interface~\ref{int:tail}.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} Primary 57S10, 57S25; Secondary 57R67, 55R10.\\
+\textbf{Keywords:} Hilbert--Smith conjecture, $p$-adic transformation groups, covering towers, pullback lens bundles, controlled Witt signature, Lean~4 verification.
+
+\clearpage
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+By the classical structure theory of Montgomery--Zippin \cite{MontgomeryZippin1955} and Newman \cite{Newman1931}, the Hilbert--Smith conjecture for topological manifolds reduces to proving that the compact profinite group of $p$-adic integers $\Zp = \varprojlim_k \Z/p^k\Z$ cannot act \emph{effectively} and continuously on a connected Hausdorff topological $N$-manifold $M^N$. Pardon \cite{Pardon2013} resolved dimension $N = 3$ unconditionally via low-dimensional topology and homological methods. More recently, two preprints---OpenAI \cite{OpenAI2026} (via derived-category sheaf Witt groups) and A.\ Dabrowski \cite{Dabrowski2026} (via controlled $L$-theory, Balmer--Schlichting splitting, and a large-scale Mathlib formalization \texttt{HSFormal})---have proposed quadratic-signature exclusions of effective $\Zp$-actions in all dimensions.
+
+\paragraph{Motivation: searching for the geometric topologist's proof on the cleaner problem.}
+To a geometric topologist, derived sheaf categories and Karoubi-completed asymptotic sequence categories obscure the concrete covering-space and cobordism geometry driving the contradiction. Our objective in this paper is therefore deliberately focused: rather than claiming a stronger or more general theorem than \cite{OpenAI2026,Dabrowski2026}, we specialize to the cleaner, easier subproblem of continuous \emph{free} $\Zp$-actions on high-dimensional topological manifolds ($N \ge 6$) and ask how directly the argument can be cast in classical geometric-topology language---covering towers, smooth pullback classifying bundles, ball-by-ball excision, oriented cobordism cylinders, and discrete Fourier restriction. Restricting to free actions removes fixed-point strata (Remark~\ref{rem:free-and-dim}), while focusing on $N \ge 6$ keeps the ambient manifold firmly inside the classical high-dimensional topological surgery and isotopy range \cite{EdwardsKirby1971,Quinn1982} and aligns with the $LC^{N-1}$ Menger compactum sharpness barrier $\mu^N$ (although the auxiliary smooth carrier $S^N \times \CP^2$ exists for every $N \ge 1$).
+
+\begin{theorem}[Conditional Main Theorem]\label{thm:main}
+\leanref{GeomFreeHS.no\_free\_padic\_manifold\_action}
+Let $p$ be a prime and let $N \ge 6$. Assume that Classical Controlled-Surgery Interface~\ref{int:tail} (\texttt{GeomPoincareTailSpec}) holds for any continuous free $\Zp$-action on a connected Hausdorff topological $N$-manifold $M^N$ without boundary. Then no such free action exists.
+\end{theorem}
+
+\paragraph{Architectural overview and four simplifications.}
+The unconditional geometric and algebraic scaffold of the proof proceeds through five steps, highlighting four simplifications over derived/Karoubi/cyclotomic formulations:
+\begin{enumerate}[leftmargin=2em,itemsep=0.25em]
+\item \emph{Covering tower and nowhere $1$-LC base (Section~\ref{sec:tower}).} Passing to quotients $E_k = M^N/(p^k\Zp)$ recovers $M^N = \varprojlim_k E_k$ (in the inverse-system covering and $p$-adic transfer tradition of \cite{Yang1960,Raymond1961,Walsh1976,Coppola1980}). Coherent covering sections over any $1$-LC patch would split $q^{-1}(U) \cong U \times \Zp$ inside $\R^N \subset M^N$, contradicting both local connectedness of $M^N$ and Yang's dimension theorem $\dim_\Z(U) = N+2$ \cite{Yang1960}.
+\item \emph{Smooth lens-space pullback hinge (Section~\ref{sec:pullback}).} Because the orbit space $Y = M^N/\Zp$ is wild everywhere, we never attempt excision on $Y$. Instead, two-mode Fourier--Haar averaging classifies the $C_{p^k}$-cover of a compact chart slice as the strict pullback of the smooth lens bundle $S^{2M-1} \to L^{2M-1}(p^k)$, where $k = 1$ for odd $p$ and $k = 2$ for $p = 2$.
+\item \emph{Iterated sheet-peeling without spectral sequences (Section~\ref{sec:sheet-peeling}).} Covering $L^{2M-1}(p^k)$ by $s$ contractible geodesic balls yields $s$-step nilpotence $\nu_k^s = 0$ of the covering-trivialization defect directly by ball-union excision, forcing any additive equivariant signature homomorphism $\Sign_{G_i}(g)$ on the controlled Witt group to vanish for every sheet-moving element $g \in G_i \setminus Q_i$.
+\item \emph{Three-cylinder reflection without Karoubi completion (Section~\ref{sec:witt}).} The $G_i$-equivariant reflection involution $J = 2E - 1$ splits sheeted chains into orbit average plus oscillation. On free modules directly, a $4\times 2$ Lagrangian $\iota$ splits into three diagonal cylinder cobordisms that cancel oscillation and double the average to $2[\CP^2]$, locking in persistent ordinary signature $\sigma_i = +2$.
+\item \emph{Three-line $Q_i$-subcover Fourier restriction without cyclotomic polynomials (Sections~\ref{sec:dual-limits}--\ref{sec:master}).} Because $\Sign_{G_i}(g) = 0$ off $Q_i = p^k G_i$, discrete Fourier inversion makes character-eigenspace integer signatures depend only on $\chi_j|_{Q_i}$. Since $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$ is $p^k$-to-$1$, summing gives $p^k \mid \sigma_i$, colliding with $\sigma_i = +2$ at any single resolved triangulation stage $i \ge \max(i_0, k)$.
+\end{enumerate}
+
+\begin{remark}[Relation to companion expository monograph]
+A broader comparative survey contrasting this geometric reading with earlier approaches \cite{Pardon2013,OpenAI2026,Dabrowski2026}, together with counterexample walkthroughs and lecture materials, appears in the companion monograph \cite{CoppolaCompanion2026}. Here we keep remarks focused on justifying our four chosen simplifications and isolating the exact classical interface.
+\end{remark}
+
+\paragraph{Honesty boundary and scope of the Lean~4 skeleton.}
+This paper proves unconditionally the covering-tower/nowhere-$1$-LC deduction (from Yang's theorem), the Fourier--Haar pullback bundle construction onto $L^{2M-1}(p^k)$, ball-by-ball filtration nilpotence, the $4\times 2$ three-cylinder free-module Lagrangian, the three-line $Q_i$-subcover Fourier divisibility lemma, and the finite-stage germ contradiction. By contrast, constructing the controlled symmetric $G_i$-forms $(V_i, b_i)$ along shrinking triangulations of $S^N \times \CP^2$ and establishing that $\Sign_{G_i}(\cdot)(g)$ descends to a well-defined additive homomorphism on the controlled Witt group over $L^{2M-1}(p^k)$---the core analytic/controlled-surgery content of \cite{EdwardsKirby1971,Quinn1982,Ranicki1992,CarlssonPedersen1995,Dabrowski2026}---is \emph{not} reproved here and is isolated transparently as Classical Interface~\ref{int:tail} (\texttt{GeomPoincareTailSpec}). Likewise, the companion zero-dependency Lean~4 library \texttt{lean-spine/GeomFreeHS/} (Section~\ref{sec:lean}) machine-checks the algebraic and arithmetic lemmas of this scaffold, whereas manifold topology and controlled surgery are not formalized in Lean here.
+
+%======================================================================
+\section{Covering Towers, Coherent Sections, and the Menger Wall}
+\label{sec:tower}
+
+Suppose for contradiction that $\Zp$ acts freely and continuously on a connected Hausdorff topological $N$-manifold $M^N$ ($N \ge 6$). Let $q : M^N \to Y := M^N/\Zp$ be the orbit projection. Since $\Zp$ is compact Hausdorff, $q$ is a closed map and $Y$ is Hausdorff. For every $k \ge 0$, the open subgroup $p^k\Zp \trianglelefteq \Zp$ defines a Hausdorff intermediate quotient $E_k := M^N/(p^k\Zp)$ and an unbranched regular $p^k$-sheeted covering projection
+\[
+r_k : E_k = M^N/(p^k\Zp) \longrightarrow Y = M^N/\Zp,
+\]
+with $p$-sheeted bonding covers $\pi_k : E_{k+1} \to E_k$ and quotient maps $q_k : M^N \to E_k$. Together they form an inverse system recovering $M^N$ equivariantly:
+\[
+M^N \;\cong\; \varprojlim_{k} E_k, \qquad \Zp \;\cong\; \varprojlim_{k} \Z/p^k\Z.
+\]
+
+\begin{proposition}[Inverse-limit closed slice embedding]\label{prop:slice}
+\leanref{GeomFreeHS.limit\_section\_unique; CoppolaHS.isClosedEmbedding\_limitSection}
+Let $U \subset Y$ be a nonempty connected open subset admitting a compatible family of continuous sections $s_k : U \to E_k$ ($r_k \circ s_k = \mathrm{id}_U$ and $\pi_k \circ s_{k+1} = s_k$ for all $k \ge 0$). Then the inverse-limit map
+\[
+s_\infty := \varprojlim_{k} s_k : U \longrightarrow \varprojlim_{k} E_k \cong M^N
+\]
+is well-defined, continuous, and a closed topological embedding into $q^{-1}(U) \subset M^N$, splitting $q^{-1}(U) \cong U \times \Zp$.
+\end{proposition}
+
+\begin{proof}
+For each $u \in U$, the fiber stages $C_k(u) := q_k^{-1}(\{s_k(u)\}) \subset q^{-1}(\{u\})$ form a decreasing sequence of nonempty compact cosets. By Cantor's intersection theorem, $\bigcap_{k \ge 0} C_k(u)$ is nonempty. If $x, y \in \bigcap_k C_k(u)$, then $y = g\cdot x$ for a unique $g \in \Zp$ (by freeness) satisfying $g \in p^k\Zp$ for every $k \ge 0$; hence $g \in \bigcap_k p^k\Zp = \{0\}$ and $x = y$ (\texttt{GeomFreeHS.limit\_section\_unique}). Thus $s_\infty(u)$ is uniquely defined.
+
+For continuity at $u_0 \in U$, let $V \subset M^N$ be an open neighborhood of $s_\infty(u_0)$. Because $\bigcap_k C_k(u_0) = \{s_\infty(u_0)\} \subset V$ and $C_0(u_0)$ is compact, some finite stage satisfies $C_k(u_0) \subset V$. Since $p^k\Zp$ is compact, $q_k$ is a closed map, so $Z := (q_k(M^N \setminus V))^c \subset E_k$ is an open neighborhood of $s_k(u_0)$ whose preimage $s_k^{-1}(Z)$ is an open neighborhood of $u_0$ mapped into $V$ by $s_\infty$. Finally, $q \circ s_\infty = \mathrm{id}_U$ on Hausdorff spaces makes $s_\infty$ a closed embedding, and $(u, g) \mapsto g\cdot s_\infty(u)$ trivializes $q^{-1}(U) \cong U \times \Zp$.
+\end{proof}
+
+\begin{remark}[Proposition~\ref{prop:slice} is a conditional trap, not an embedding on $M^N$]\label{rem:conditional-trap}
+Proposition~\ref{prop:slice} never asserts that an open patch $U \subset M^N/\Zp$ embeds into the $N$-manifold $M^N$: it is a general point-set statement valid for any continuous free $\Zp$-action on a Hausdorff space (such as the trivial product $B^N \times \Zp$), saying only what \emph{would} happen if coherent sections existed over $U$. On a manifold $M^N$, that conclusion $q^{-1}(U) \cong U \times \Zp$ is immediately doubly impossible---both because $q^{-1}(U)$ is open in the locally connected manifold $M^N$ whereas $\Zp$ is a totally disconnected Cantor set, and (more strongly, forbidding even a single closed slice $s_\infty : U \hookrightarrow \R^N$) because Yang's theorem gives $\dim_\Z(U) = N+2 > N$ (see Figure~\ref{fig:tower-slice} and Theorem~\ref{thm:1lc}).
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig01_covering_tower_slice.png}
+\caption{Covering tower $M^N = \varprojlim_k E_k$ and the conditional closed-slice trap of Proposition~\ref{prop:slice}: coherent sections would split $q^{-1}(U) \cong U \times \Zp$ inside a chart $\R^N \subset M^N$, colliding simultaneously with local connectedness of $M^N$ and Yang's theorem $\dim_\Z(U) = N+2$.}
+\label{fig:tower-slice}
+\end{figure}
+
+\begin{theorem}[Nowhere $1$-LC orbit space as a consequence of Yang's theorem, and the Menger wall]\label{thm:1lc}
+\leanref{GeomFreeHS.YangPatchData; yangPatchData\_nonempty; no\_coherent\_sections\_of\_yang; exists\_broken\_covering\_stage; shrinking\_cascade\_consistent}
+Under the standing hypothesis of a free continuous $\Zp$-action on $M^N$:
+\begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+\item As a direct covering-tower consequence of Yang's dimension theorem \cite{Yang1960} (and independently of local connectedness of $M^N$), the orbit space $Y = M^N/\Zp$ is nowhere semilocally simply connected ($1$-LC): no nonempty open patch $U \subset Y$ admits coherent continuous sections $s_k : U \to E_k$, and every candidate sequence of continuous sections must fail bonding compatibility at some finite stage $k$.
+\item Every nonempty connected open subset $U \subset Y$ carries a nontrivial unbranched $p$-sheeted covering.
+\item \emph{(Sharpness.)} Covering-tower lifting alone cannot exclude free $\Zp$-actions on $N$-manifolds: for $N \ge 6$, the universal Menger compactum $\mu^N$ is $LC^{N-1}$ with $\dim_\Z(\mu^N) = N$ \cite{Bestvina1988}, yet admits continuous free $\Zp$-actions raising cohomological dimension to $\dim_\Z(\mu^N/\Zp) = N+2$ \cite{RaymondWilliams1963,Dranishnikov1988,Dranishnikov1995}; meanwhile, Raymond's $clc^1_{\Fp}$ property \cite{Raymond1961} trivializes $p$-covers only along shrinking neighborhoods $U_0 \supsetneq U_1 \supsetneq \cdots$ with $\bigcap_k U_k = \{y_0\}$ ($\dim_\Z(\{y_0\}) = 0 \le N$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $Y$ were $1$-LC at $y_0$, with connected open neighborhoods $U \subset V \subset Y$ of $y_0$ such that $\pi_1(U) \to \pi_1(V)$ is trivial. Choose a small connected open neighborhood $U_0 \subset U$ contained in the image of a Euclidean chart $B^N \subset \R^N \subset M^N$ after lifting basepoints inductively. Standard covering-space lifting over $V$ produces compatible continuous sections $s_k : U_0 \to E_k$ for all $k \ge 0$. By Proposition~\ref{prop:slice}, $s_\infty : U_0 \hookrightarrow q^{-1}(U_0)$ is a closed embedding; shrinking $U_0$ further places $s_\infty(U_0)$ inside a Euclidean chart $\R^N \subset M^N$, whence $\dim_\Z(U_0) \le \dim_\Z(\R^N) = N$. On the other hand, C.~T.\ Yang's cohomological dimension theorem \cite{Yang1960} (see also \cite{Bredon1972}; over $\Q$, $p$-adic transfer forces $\dim_\Q(M^N/\Zp) = N$ \cite{Coppola1980}, so the $+2$ jump resides strictly in $p$-torsion) proves $\dim_\Z(U_0) = N + 2$ for every nonempty open set $U_0 \subset M^N/\Zp$, giving $N + 2 \le N$, a contradiction. Statement~(2) follows immediately, as triviality of all $p$-sheeted covers over $U$ inductively lifts the entire tower. Statement~(3) records why Part~II must invoke top-dimensional local Poincar\'e self-duality ($H_N(M^N, M^N\setminus\{x\};\Z) \cong \Z$), which $M^N$ possesses and $\mu^N$ lacks.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig02_menger_wall.png}
+\caption{Sharpness of Part~I: covering-tower lifts cannot separate an $N$-manifold $M^N$ from the universal Menger compactum $\mu^N$ (which admits free $\Zp$-actions), while Raymond's $clc^1_{\Fp}$ trivializes $p$-covers only along shrinking neighborhoods converging to a single point $\{y_0\}$.}
+\label{fig:menger-wall}
+\end{figure}
+
+%======================================================================
+\section{The Pullback Classifying Hinge onto Smooth Lens Spaces}
+\label{sec:pullback}
+
+Theorem~\ref{thm:1lc} shows that $Y = M^N/\Zp$ is nowhere $1$-LC (and may have infinite covering dimension \cite{Walsh1976}), so direct finite-ball excision on $Y$ is impossible. To import smooth finite covers into Part~II, we fix a Euclidean coordinate chart $\R^N \subset M^N$ and pass to a sufficiently deep open subgroup $H = p^j\Zp \cong \Zp$ whose orbits on the compact ball $\overline{B(0,2)} \subset \R^N$ have diameter less than $D < 1/64$.
+
+Fix the minimal parity-safe lens exponent
+\begin{equation}\label{eq:lens-exp}
+k := k(p) = \begin{cases} 1, & \text{if } p \ge 3,\\ 2, & \text{if } p = 2, \end{cases}
+\qquad \text{so that } p^k > 2 \text{ for every prime } p.
+\end{equation}
+\leanref{GeomFreeHS.lensExponent; two\_lt\_pow\_lensExponent}
+Define the $H$-invariant Haar coordinate average $F_0 : \overline{B(0,2)} \to \R^N$ by
+\[
+F_0(x) := \int_H h\cdot x\,d\mu_H(h),
+\]
+where $\mu_H$ is normalized Haar measure on $H$. Because $\|F_0(x) - x\| < D < 1/64$, pinching outside a concentric radius $\rho \in (1/2, 1)$ gives a continuous $H$-invariant map $F_0 : S^N \to S^N$ of Brouwer degree~$1$. Set $Z^+ := F_0^{-1}(\overline{B(0, \rho_+)})$ for $\rho < \rho_+ < 3/2$; then $Z^+$ is compact and $H$-invariant.
+
+Let $\chi_k : H \twoheadrightarrow H/(p^k H) \cong C_{p^k} \subset S^1 \subset \C$ be a faithful character sending a topological generator of $H$ to $\zeta_{p^k} = e^{2\pi i / p^k}$.
+
+\begin{proposition}[Strict pullback square onto smooth $L^{2M-1}(p^k)$]\label{prop:pullback}
+There exist $M \ge 1$ and a continuous $H$-equivariant map $\widetilde{\rho}_k : Z^+ \to S^{2M-1} \subset \C^M$ satisfying $\widetilde{\rho}_k(g\cdot x) = \chi_k(g)\,\widetilde{\rho}_k(x)$ for all $g \in H$ and $x \in Z^+$. Descending to quotients yields a strict pullback square of principal $C_{p^k}$-coverings:
+\begin{equation}\label{eq:pullback}
+\begin{array}{ccc}
+Z^+/(p^k H) & \xrightarrow{\;\;\widetilde{\rho}_k\;\;} & S^{2M-1} \\
+\downarrow & & \downarrow^{\pi_k} \\
+Z^+/H & \xrightarrow{\;\;\bar{\rho}_k\;\;} & L^{2M-1}(p^k),
+\end{array}
+\end{equation}
+where $C_{p^k}$ acts freely upstairs on $S^{2M-1}$ by scalar multiplication $z \mapsto \zeta_{p^k} z$ and $L^{2M-1}(p^k) = S^{2M-1}/C_{p^k}$ is the smooth compact standard lens space.
+\end{proposition}
+
+\begin{proof}
+For every $x_0 \in Z^+$, freeness of the $H$-action ensures that the $p^k$ compact coset orbits $(a + p^k H)\cdot x_0$ ($0 \le a < p^k$) are pairwise disjoint in $\R^N$, separated by a positive Euclidean distance $\Delta_0(x_0) > 0$. Choose a smooth compactly supported bump function $\phi_{x_0} : \R^N \to [0,1]$ equal to $1$ on a neighborhood of $(p^k H)\cdot x_0$ and $0$ on neighborhoods of the remaining $p^k - 1$ cosets. Its Fourier--Haar mode
+\[
+f_{x_0}(x) := \int_H \overline{\chi_k(h)}\,\phi_{x_0}(h\cdot x)\,d\mu_H(h) \in \C
+\]
+is continuous, satisfies $f_{x_0}(g\cdot x) = \chi_k(g) f_{x_0}(x)$, and evaluates at $x_0$ to $f_{x_0}(x_0) = \mu_H(p^k H) = p^{-k} > 0$. By compactness of $Z^+$, finitely many such functions $\Phi = (f_{x_1},\dots,f_{x_M}) : Z^+ \to \C^M$ never vanish simultaneously, so $\widetilde{\rho}_k := \Phi/\|\Phi\| : Z^+ \to S^{2M-1}$ is continuous and $C_{p^k}$-equivariant. Because $C_{p^k}$ acts freely on both $Z^+/(p^k H)$ and $S^{2M-1}$, the canonical map $Z^+/(p^k H) \to (Z^+/H) \times_{L^{2M-1}(p^k)} S^{2M-1}$ is a continuous bijection between compact Hausdorff spaces, hence a homeomorphism.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig03_coset_bump_fourier.png}
+\caption{Two-mode Fourier--Haar averaging on the compact chart slice $Z^+$: smooth coset bump functions produce the $H$-invariant degree-$1$ map $F_0$ (Mode~$0$) and the equivariant unitary phase $\widetilde{\rho}_k : Z^+ \to S^{2M-1}$ (Mode~$\chi_k$) with uniform sheet separation $\Delta_{\mathrm{lens}} > 0$.}
+\label{fig:coset-fourier}
+\end{figure}
+
+\begin{remark}[Why the pullback hinge simplifies Part~II]
+Pushing forward along $\bar{\rho}_k$ trades the wild, nowhere-$1$-LC base $Z^+/H$ for the smooth compact $(2M-1)$-manifold $L^{2M-1}(p^k)$, which admits (a) a fixed finite cover by $s$ contractible geodesic balls $U_1, \dots, U_s$ of radius $r < \tfrac{1}{2}\inj(L^{2M-1}(p^k))$, and (b) a uniform positive Euclidean sheet separation $\Delta_{\mathrm{lens}} > 0$ between the $p^k$ spherical caps $\pi_k^{-1}(U_\alpha) \cong U_\alpha \times C_{p^k}$ upstairs in $S^{2M-1}$. Note that $C_{p^k}$ acts exclusively upstairs on $S^{2M-1}$, never on the base $L^{2M-1}(p^k)$.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig04_pullback_lens_square.png}
+\caption{Strict pullback square of principal $C_{p^k}$-coverings exporting $Z^+/H$ onto the smooth compact lens space $L^{2M-1}(p^k)$ (left), and the resulting trivial spherical caps upstairs over each contractible geodesic ball $U_\alpha$ downstairs (right).}
+\label{fig:pullback}
+\end{figure}
+
+%======================================================================
+\section{Iterated Sheet-Peeling and Off-\texorpdfstring{$Q_i$}{Qi} Signature Vanishing}
+\label{sec:sheet-peeling}
+
+Let $K_i = p^{a_i} H$ ($a_i \uparrow \infty$) be the nested open subgroups of $H$, with finite cyclic quotients $G_i := H/K_i \cong C_{p^{a_i}}$. For every stage $i$ with $a_i \ge k$, define the index-$p^k$ subcover subgroup
+\[
+Q_i := p^k G_i \;\trianglelefteq\; G_i, \qquad 1 \longrightarrow Q_i \longrightarrow G_i \longrightarrow C_{p^k} \longrightarrow 1.
+\]
+On controlled symmetric Witt / $L$-groups supported over the smooth lens space $L^{2M-1}(p^k)$, let $\tau_k([X]) := [\widetilde{X}]$ denote the covering-space transfer obtained by pulling back along $\pi_k : S^{2M-1} \to L^{2M-1}(p^k)$ (equivalently, tensoring with the permutation representation $\Q[C_{p^k}]$), and define the \emph{covering-trivialization defect}
+\[
+\nu_k([X]) \;:=\; p^k\,[X] \;-\; [\widetilde{X}].
+\]
+
+Over any single contractible geodesic ball $U_\alpha \subset L^{2M-1}(p^k)$, the preimage $\pi_k^{-1}(U_\alpha) \cong U_\alpha \times C_{p^k}$ splits into $p^k$ isometric spherical caps separated by $\Delta_{\mathrm{lens}} > 0$. Consequently, once mesh propagation drops below $\Delta_{\mathrm{lens}}$, every controlled object supported over $U_\alpha$ has trivial pullback $\widetilde{X} \cong X^{\sqcup p^k}$, so $\nu_k|_{U_\alpha} = 0$.
+
+Cover $L^{2M-1}(p^k) = U_1 \cup \cdots \cup U_s$ by $s$ such balls, set $W_m := U_1 \cup \cdots \cup U_m$ ($W_0 = \varnothing$, $W_s = L^{2M-1}(p^k)$), and let $F_a$ denote the subgroup of classes supported over $W_{s-a}$ ($F_0 = L$, $F_s = \{0\}$). By Mayer--Vietoris excision $W_m / W_{m-1} \simeq U_m / (W_{m-1}\cap U_m)$, applying $\nu_k$ kills the graded piece over $U_{s-a}$ and pushes $F_a$ into $F_{a+1}$.
+
+\begin{proposition}[Iterated sheet-peeling nilpotence and off-$Q_i$ trace vanishing]\label{prop:sheet-peeling}
+\leanref{GeomFreeHS.sheet\_peeling\_nilpotent; GeomFreeHS.off\_Qi\_trace\_eq\_zero}
+\begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+\item \emph{(Ball-by-ball nilpotence.)} After $s$ applications of $\nu_k$, every class is peeled off all $s$ balls into $F_s = \{0\}$:
+\[
+\nu_k^s([X]) \;=\; 0.
+\]
+\item \emph{(Controlled $G$-signature vanishing off $Q_i$.)} Suppose the equivariant signature trace $\Sign_{G_i}(\cdot)(g)$ descends to a well-defined additive homomorphism on the controlled symmetric Witt group $L$ over $L^{2M-1}(p^k)$ (a key component isolated in Interface~\ref{int:tail}) that intertwines the covering transfer $\tau_k$ with tensoring by $\Q[C_{p^k}]$. Then for every class $[X] \in L$ represented at stage $i$ by a finite-dimensional rational symmetric $G_i$-form $(V_i, b_i)$,
+\[
+\Sign_{G_i}(V_i, b_i)(g) \;=\; 0 \qquad (\forall\, g \in G_i \setminus Q_i).
+\]
+(Note that well-definedness on the controlled group $L$ over $L^{2M-1}(p^k)$ is essential: without control over the free $C_{p^k}$-cover, $\nu_k^s$ would not vanish on arbitrary $G_i$-forms such as the trivial representation.)
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is a direct $s$-step induction on $m \le s$: $\nu_k^m(F_0) \subseteq F_m$, hence $\nu_k^s(L) \subseteq F_s = \{0\}$ (\texttt{GeomFreeHS.sheet\_peeling\_nilpotent}). For Part~(2), tensoring with $\Q[C_{p^k}]$ multiplies the equivariant signature trace at $g \in G_i$ by the number of fixed cosets of $g$ in $G_i/Q_i = C_{p^k}$: this trace is $p^k$ when $g \in Q_i$ (fixing all $p^k$ sheets) and $0$ when $g \in G_i \setminus Q_i$ (permuting all $p^k$ sheets freely with zero diagonal blocks). Hence $\nu_k = p^k\mathrm{id} - \tau_k$ multiplies $\Sign_{G_i}(g)$ by $p^k - 0 = p^k$ for every $g \notin Q_i$. Therefore $\nu_k^s = 0$ yields
+\[
+(p^k)^s \cdot \Sign_{G_i}(V_i, b_i)(g) \;=\; 0 \;\Longrightarrow\; \Sign_{G_i}(V_i, b_i)(g) \;=\; 0 \qquad (\forall\, g \in G_i \setminus Q_i)
+\]
+(\texttt{GeomFreeHS.off\_Qi\_trace\_eq\_zero}).
+\end{proof}
+
+\begin{remark}[Why iterated sheet-peeling replaces spectral sequences]
+In smooth finite-group theory, Hirzebruch signature multiplicativity on a quotient manifold $\widetilde{X}/C_{p^k}$ immediately yields $p^k \mid \sigma$. Because $\Zp$ is torsion-free and acts only via shrinking Edwards--Kirby ambient isotopies \cite{EdwardsKirby1971} on finite quotients $G_i$, no smooth quotient $4$-manifold exists. Peeling off the $s$ geodesic balls of $L^{2M-1}(p^k)$ one by one via $\nu_k^s = 0$ replaces spectral-sequence assembly ($E_r^{a,b}$) by elementary $s$-step induction while delivering the exact vanishing $\Sign_{G_i}(g) = 0$ off $Q_i$.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig05_sheet_peeling_balls.png}
+\caption{Iterated sheet-peeling over the geodesic ball cover $L^{2M-1}(p^k) = U_1 \cup \cdots \cup U_s$ ($\nu_k^s = 0$, top) and its action on the $p^k$ sheets: elements $g \in Q_i$ fix all sheets, whereas sheet-moving elements $g \in G_i \setminus Q_i$ have zero fixed sheets and hence $\Sign_{G_i}(g) = 0$ (bottom).}
+\label{fig:sheet-peeling}
+\end{figure}
+
+%======================================================================
+\section{Witt Cobordism and the Three-Cylinder Lagrangian}
+\label{sec:witt}
+
+To pair the microscopic sheet-peeling obstruction with a macroscopic non-vanishing invariant that survives triangulation subdivision ($\eta_i \downarrow 0$) and distinguishes manifolds from the Menger compactum $\mu^N$, we use rational symmetric Witt equivalence---the algebraic shadow of oriented $5$-manifold cobordism $\partial W^5 = X_1^4 \sqcup (-X_2^4)$, where Poincar\'e--Lefschetz duality produces a half-dimensional self-orthogonal Lagrangian $L = \ker(H_2(\partial W^5;\Q) \to H_2(W^5;\Q)) = L^\perp$.
+
+Let $M$ and $C$ be free modules (over $\Q$ or $\Z$) equipped with symmetric nondegenerate bilinear forms $B : M \times M \to R$ and $b_0 : C \times C \to R$, together with an orbit-averaging retraction $u : M \to C$ and inclusion $v : C \to M$ satisfying
+\[
+u \circ v = \mathrm{id}_C, \qquad B(x, v(w)) = b_0(u(x), w) \qquad (\forall\, x \in M,\; w \in C).
+\]
+Set $E := v \circ u : M \to M$ (the orbit-averaging idempotent, $E^2 = E$), denote the sheet-oscillation component by $(1-E)z := z - Ez$, and define the \emph{reflection involution}
+\[
+J := 2E - \mathrm{id}_M : M \longrightarrow M.
+\]
+Clearly $J(vw) = +vw$ (fixing orbit averages), $J((1-E)z) = -(1-E)z$ (reversing sheet oscillations), and $J^2 = \mathrm{id}_M$ directly on the free module $M$ (Figure~\ref{fig:witt-refl}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig06_witt_cobordism_reflection.png}
+\caption{Oriented $5$-manifold Witt cobordism ensuring signature invariance under barycentric subdivision (left), and the free-module reflection $J = 2E - 1$ doubling the orbit average while negating sheet oscillation (right).}
+\label{fig:witt-refl}
+\end{figure}
+
+Consider the four-block direct sum $M \oplus M \oplus C \oplus C$ endowed with the symmetric form
+\[
+B_{\mathrm{tot}} \;:=\; \operatorname{diag}\bigl(B,\; B \circ (\mathrm{id}\times J),\; -b_0,\; -b_0\bigr),
+\]
+and define the explicit $4 \times 2$ free-module homomorphism $\iota : M \oplus C \to M \oplus M \oplus C \oplus C$ and its left projection $\pi_{\mathrm{left}} : M \oplus M \oplus C \oplus C \to M \oplus C$ by
+\begin{equation}\label{eq:iota}
+\iota(z, w) \;:=\; \bigl(z,\;\; (1-E)z + vw,\;\; uz,\;\; w\bigr), \qquad
+\pi_{\mathrm{left}}(x_1, x_2, c_3, c_4) \;:=\; (x_1, c_4).
+\end{equation}
+
+\begin{proposition}[Three-cylinder cobordism decomposition of $\iota$]\label{prop:cylinders}
+\leanref{GeomFreeHS.SplitReflectionData.iota\_cyl1\_osc, iota\_cyl2\_avg1, iota\_cyl3\_avg2}
+Under the orthogonal decomposition $z = (1-E)z + v(w_1)$ ($w_1 = uz$), the map $\iota$ splits into three elementary diagonal cylinders:
+\begin{align*}
+\iota\bigl((1-E)z,\, 0\bigr) &= \bigl((1-E)z,\, (1-E)z,\, 0,\, 0\bigr) && \text{(Cyl.~1: cancels $+B \oplus (-B)$)},\\
+\iota(v w_1,\, 0) &= (v w_1,\, 0,\, w_1,\, 0) && \text{(Cyl.~2: pairs Copy-1 avg with 1st $-b_0$)},\\
+\iota(0,\, w_2) &= (0,\, v w_2,\, 0,\, w_2) && \text{(Cyl.~3: pairs Copy-2 avg with 2nd $-b_0$)}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Immediate by direct evaluation using $(1-E)^2 = 1-E$, $u((1-E)z) = 0$, $(1-E)(vw_1) = 0$, and $u(vw_1) = w_1$.
+\end{proof}
+
+\begin{theorem}[Karoubi-free metabolic Lagrangian and signature $+2$]\label{thm:lagrangian}
+\leanref{GeomFreeHS.SplitReflectionData.piLeft\_comp\_iota, B\_tot\_iota\_zero, mem\_orthogonal\_iff\_mem\_range\_iota}
+For every \texttt{SplitReflectionData} package $(M, C, u, v, B, b_0)$:
+\begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+\item \emph{(Strict free-module splitting.)} $\pi_{\mathrm{left}} \circ \iota = \mathrm{id}_{M\oplus C}$, so $\im(\iota)$ is a direct summand of $M \oplus M \oplus C \oplus C$ without Karoubi idempotent completion.
+\item \emph{(Exact isotropy.)} $B_{\mathrm{tot}}(\iota(p), \iota(q)) = 0$ for all $p, q \in M \oplus C$.
+\item \emph{(Self-orthogonality.)} $(\im\iota)^\perp = \im\iota$, proving the Witt-group identity
+\[
+[M, B] + [M, B \circ J] \;=\; 2\,[C, b_0].
+\]
+In particular, when $(C, b_0)$ models the middle intersection form of $\CP^2$ ($\sigma(C, b_0) = +1$), the reflected form realizes persistent ordinary signature $\sigma = +2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) holds identically: $\pi_{\mathrm{left}}(z, (1-E)z + vw, uz, w) = (z, w)$. For Part~(2), orthogonality $B((1-E)z_1, vw_2) = b_0(u((1-E)z_1), w_2) = 0$ and $B(vw_1, vw_2) = b_0(w_1, w_2)$ split
+\[
+B(z_1, z_2) = B((1-E)z_1, (1-E)z_2) + b_0(uz_1, uz_2),
+\]
+while $J((1-E)z_2 + vw_2) = -(1-E)z_2 + vw_2$ gives
+\[
+B\bigl((1-E)z_1 + vw_1,\; J((1-E)z_2 + vw_2)\bigr) = -B((1-E)z_1, (1-E)z_2) + b_0(w_1, w_2).
+\]
+Subtracting $b_0(uz_1, uz_2) + b_0(w_1, w_2)$ yields $B_{\mathrm{tot}}(\iota(z_1, w_1), \iota(z_2, w_2)) = 0$.
+
+For Part~(3), suppose $X = (x_1, x_2, c_3, c_4) \in (\im\iota)^\perp$. Testing $X$ against Cylinder~3 ($\iota(0, w) = (0, vw, 0, w)$) gives $b_0(ux_2 - c_4, w) = 0$ for all $w \in C$, so $c_4 = ux_2$ by nondegeneracy of $b_0$. Testing $X$ against $\iota(z, 0) = (z, (1-E)z, uz, 0)$ yields $B(x_1 - (1-E)x_2 - vc_3, z) = 0$ for all $z \in M$, so $x_1 = (1-E)x_2 + vc_3$ by nondegeneracy of $B$. Then $ux_1 = c_3$ and $(1-E)x_1 + vc_4 = (1-E)x_2 + Ex_2 = x_2$, showing $X = \iota(x_1, c_4) \in \im(\iota)$.
+\end{proof}
+
+\begin{remark}[Why this bypasses Karoubi completion and preserves off-$Q_i$ vanishing]
+Splitting $M$ directly into the summands $E(M)$ and $(1-E)(M)$ typically passes to the Karoubi (idempotent) completion of the category of free chain complexes. By forming the reflection sum $[M, B] + [M, B\circ J]$ and exhibiting the explicit $4\times 2$ map $\iota$ with strict left inverse $\pi_{\mathrm{left}}$ directly on free modules, the cancellation holds without ever leaving free modules---at the modest cost of doubling the ordinary signature from $+1$ to $+2$ (which is why prime $p = 2$ uses $k = 2$, $4 \nmid 2$). Crucially, this doubling is harmless for the microscopic $G_i$-action: because orbit averaging $E = v \circ u$ commutes with the $G_i$-action, $J = 2E - \mathrm{id}_M$ is $G_i$-equivariant, so $[M, B \circ J]$ and the sum $[M, B] + [M, B \circ J]$ remain controlled symmetric $G_i$-forms over $L^{2M-1}(p^k)$ and therefore inherit $\nu_k^s = 0$ and off-$Q_i$ trace vanishing from Proposition~\ref{prop:sheet-peeling}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig07_three_cylinder_iota.png}
+\caption{The $4\times 2$ free-module Lagrangian $\iota(z,w) = (z, (1-E)z+vw, uz, w)$ visualized as three literal diagonal cylinder cobordisms with strict left inverse $\pi_{\mathrm{left}}$ (bypassing Karoubi idempotent completion and yielding persistent signature $\sigma = +2$).}
+\label{fig:witt}
+\end{figure}
+
+%======================================================================
+\section{Dual Inverse Limits and the Three-Line \texorpdfstring{$Q_i$}{Qi}-Subcover Fourier Theorem}
+\label{sec:dual-limits}
+
+Two synchronized inverse systems govern the proof:
+\begin{enumerate}[leftmargin=2em,itemsep=0.25em]
+\item \emph{Covering-tower inverse limit:} $H \cong \Zp = \varprojlim_i G_i$ ($G_i = H/K_i \cong C_{p^{a_i}}$) and $M^N = \varprojlim_k E_k$. At every stage $i$ with $a_i \ge k$, the $p^{a_i}$-sheeted cover factors in two tiers:
+\[
+E_{a_i} \xrightarrow{\;\;Q_i\;\;} E_k \xrightarrow{\;\;C_{p^k}\;\;} Y,
+\qquad 1 \longrightarrow Q_i \longrightarrow G_i \longrightarrow C_{p^k} \longrightarrow 1 \quad (Q_i = p^k G_i).
+\]
+\item \emph{Refining-triangulation inverse limit and scale-$0^+$ germ:} Because a general topological homeomorphism preserves no fixed triangulation, we evaluate controlled symmetric signature forms along an inverse sequence of barycentric subdivisions $Y_1 \leftarrow Y_2 \leftarrow \cdots$ of $S^N \times \CP^2$ with mesh diameter $\eta_i \downarrow 0$ and Edwards--Kirby ambient-isotopy holonomy blur $\beta_i \downarrow 0$ \cite{EdwardsKirby1971,Quinn1982,Ranicki1992,CarlssonPedersen1995}. Passing to the scale-$0^+$ germ group $\prod_{i=0}^\infty \Z / \bigoplus_{i=0}^\infty \Z$ discards only the finitely many coarse stages $i < i_0$ where $\eta_i + \beta_i \ge \Delta_{\mathrm{lens}}$.
+\end{enumerate}
+
+Once Proposition~\ref{prop:sheet-peeling} kills $\Sign_{G_i}(g)$ off $Q_i$, divisibility $p^k \mid \sigma(V_i, b_i)$ requires neither cyclotomic polynomials nor Gauss's lemma (see Figures~\ref{fig:dual-limits} and~\ref{fig:qi-wheel}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig08_dual_inverse_limits.png}
+\caption{Synchronized dual inverse limits: the two-tier covering factorization $E_{a_i} \to E_k \to Y$ (left) coupled with triangulation refinement and Edwards--Kirby holonomy decay crossing the microscope gate $i = i_0$ below $\Delta_{\mathrm{lens}}$ (right).}
+\label{fig:dual-limits}
+\end{figure}
+
+\begin{theorem}[Three-line $Q_i$-subcover Fourier divisibility]\label{thm:qi-subcover}
+\leanref{GeomFreeHS.pow\_prime\_dvd\_signature\_of\_Qi\_restriction, GeomFreeHS.pow\_prime\_dvd\_signature\_of\_factor\_through\_Qi}
+Let $G_i = C_{p^{a_i}}$ with $a_i \ge k$ and $Q_i = p^k G_i \cong C_{p^{a_i-k}}$, and let $(V_i, b_i)$ be a finite-dimensional rational symmetric $G_i$-form satisfying $\Sign_{G_i}(V_i, b_i)(g) = 0$ for all $g \in G_i \setminus Q_i$. Then
+\[
+p^k \;\big|\; \sigma(V_i, b_i).
+\]
+\end{theorem}
+
+\begin{proof}
+Extend $b_i$ to a $G_i$-invariant Hermitian form on $V_i \otimes_\Q \C = \bigoplus_{j=0}^{p^{a_i}-1} V_i(\chi_j)$, where $\chi_j(\gamma) = e^{2\pi i j / p^{a_i}}$ runs over $\widehat{G_i}$. The character eigenspaces are pairwise orthogonal, so each carries an \emph{integer} signature $m_j := n_+(\chi_j) - n_-(\chi_j) \in \Z$ satisfying $\Sign_{G_i}(g) = \sum_{j=0}^{p^{a_i}-1} m_j\,\chi_j(g)$. By discrete Fourier inversion on $G_i$ and vanishing of $\Sign_{G_i}(g)$ outside $Q_i$,
+\[
+m_j \;=\; \frac{1}{|G_i|} \sum_{g \in G_i} \Sign_{G_i}(g)\,\overline{\chi_j(g)}
+\;=\; \frac{1}{|G_i|} \sum_{g \in Q_i} \Sign_{G_i}(g)\,\overline{\chi_j(g)}.
+\]
+The right-hand side depends \emph{only on the restriction} $\chi_j|_{Q_i}$. Because $Q_i = p^k G_i$ has index $p^k$, the restriction homomorphism $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$ is $p^k$-to-$1$: setting $q := p^{a_i - k}$, we have $\chi_{j + q}|_{Q_i} = \chi_j|_{Q_i}$ and hence $m_{j + q} = m_j$ for all $j$. Grouping the sum over all $p^{a_i} = p^k \cdot q$ characters into $p^k$ identical periods of length $q$ gives
+\[
+\sigma(V_i, b_i) \;=\; \sum_{j=0}^{p^{a_i}-1} m_j \;=\; p^k \sum_{r=0}^{q-1} m_r \;\in\; p^k\Z. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Relation to cyclotomic-tower divisibility]
+The telescoping identity $\prod_{r=0}^{k-1} \Phi_{p^{a_i-r}}(t) = (t^{p^{a_i}}-1)/(t^{p^{a_i-k}}-1) = \sum_{c=0}^{p^k-1} t^{c\cdot p^{a_i-k}}$ explains why Theorem~\ref{thm:qi-subcover} supersedes cyclotomic polynomials and Gauss's lemma: character restriction $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$ is the direct Fourier-dual expression of $q$-periodicity.
+\end{remark}
+
+\begin{proposition}[Finite-stage realization of a scale-$0^+$ germ collision]\label{prop:germ}
+\leanref{GeomFreeHS.finite\_stage\_collision}
+Define germ equivalence $u \sim_{\mathrm{germ}} v$ on integer sequences $\mathbb{N} \to \Z$ by $\exists i_0,\, \forall i \ge i_0,\, u(i) = v(i)$ (equality in $\prod \Z / \bigoplus \Z$). If a sequence $(\sigma_i)$ satisfies $(\sigma_i) \sim_{\mathrm{germ}} (2, 2, 2, \dots)$ and there exists $i_1$ such that $d \mid \sigma_i$ for all $i \ge i_1$, then $d \mid 2$ holds in $\Z$ at the single finite stage $i^* := \max(i_0, i_1)$.
+\end{proposition}
+
+\begin{proof}
+At $i^* = \max(i_0, i_1)$, we simultaneously have $\sigma_{i^*} = 2$ and $d \mid \sigma_{i^*}$, so $d \mid 2$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig09_qi_character_wheel.png}
+\caption{Three-line $Q_i$-subcover Fourier restriction: vanishing of $\Sign_{G_i}(g)$ off $Q_i$ collapses $\widehat{G_i} \twoheadrightarrow \widehat{Q_i}$ in equal $p^k$-tuples, shown for odd prime $p=3$ ($k=1$, $3$-to-$1$, left) and even prime $p=2$ ($k=2$, $4$-to-$1$, right).}
+\label{fig:qi-wheel}
+\end{figure}
+
+%======================================================================
+\section{Conditional Exclusion Theorem and Classical Controlled-Surgery Interface}
+\label{sec:master}
+
+To make the exact boundary between our elementary geometric/algebraic scaffold and classical controlled surgery completely transparent, we package the controlled-surgery extraction over $L^{2M-1}(p^k)$ into a single explicit interface statement.
+
+\begin{interface}[Controlled-surgery tail extraction over $L^{2M-1}(p^k)$]\label{int:tail}
+\leanref{GeomFreeHS.GeomPoincareTailSpec}
+Assume a prime $p$ and a connected Hausdorff $N$-manifold $M^N$ ($N \ge 6$) carrying a continuous free $\Zp$-action. Via the pullback square \eqref{eq:pullback} onto $L^{2M-1}(p^k)$ ($k = k(p)$ as in \eqref{eq:lens-exp}), Edwards--Kirby ambient isotopies ($\beta_i \downarrow 0$) \cite{EdwardsKirby1971}, and controlled algebraic surgery along shrinking barycentric triangulations ($\eta_i \downarrow 0$) of $S^N \times \CP^2$ \cite{Quinn1982,Ranicki1980,Ranicki1992,CarlssonPedersen1995} (cf.\ \cite{OpenAI2026,Dabrowski2026}), assume that:
+\begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+\item \emph{(Controlled $G_i$-forms and additive trace.)} There exists a sequence of finite-dimensional rational symmetric $G_i$-forms $(V_i, b_i)$ ($G_i = C_{p^{a_i}}$) representing the $G_i$-equivariant reflection sum $[M, B] + [M, B \circ J]$ in the controlled symmetric Witt group $L$ over $L^{2M-1}(p^k)$, on which $\Sign_{G_i}(\cdot)(g)$ is a well-defined additive homomorphism intertwining $\tau_k$ with $\Q[C_{p^k}]$, yielding character-eigenspace integer signatures $m_{i,j} \in \Z$ with $\sigma_i = \sum_{j=0}^{p^{a_i}-1} m_{i,j}$.
+\item \emph{(Macroscopic persistent germ.)} By Brouwer degree~$1$ of $F_0$ and the three-cylinder reflection $\iota$ (Theorem~\ref{thm:lagrangian}), there exists $i_0$ such that $\sigma_i = +2$ for all $i \ge i_0$.
+\item \emph{(Microscopic $Q_i$-resolved tail.)} By iterated sheet-peeling $\nu_k^s = 0$ over $L^{2M-1}(p^k)$ (Proposition~\ref{prop:sheet-peeling}) and discrete Fourier inversion (Theorem~\ref{thm:qi-subcover}), there exists $i_1$ such that for all $i \ge i_1$, $a_i \ge k$ and $m_{i,\, j + p^{a_i - k}} = m_{i,j}$ for all $j$.
+\end{enumerate}
+\end{interface}
+
+\begin{theorem}[Conditional exclusion from the geometric tail]\label{thm:master}
+\leanref{GeomFreeHS.not\_pow\_lensExponent\_dvd\_two; GeomFreeHS.no\_free\_padic\_manifold\_action}
+For every prime $p$, Interface~\ref{int:tail} is inconsistent. Consequently, if Interface~\ref{int:tail} holds for free continuous $\Zp$-actions on connected Hausdorff topological $N$-manifolds ($N \ge 6$), then no such action exists (Theorem~\ref{thm:main}).
+\end{theorem}
+
+\begin{proof}
+For every stage $i \ge i_1$, Theorem~\ref{thm:qi-subcover} applied to the $p^{a_i - k}$-periodic integer eigenspace signatures $m_{i,j}$ yields $p^{k(p)} \mid \sigma_i$. Combining this with the persistent germ $\sigma_i = +2$ ($i \ge i_0$) via Proposition~\ref{prop:germ} gives $p^{k(p)} \mid 2$ in $\Z$ at the explicit finite stage $i^* = \max(i_0, i_1)$. By \eqref{eq:lens-exp}, $p^{k(p)} = p \ge 3 > 2$ when $p$ is odd, and $p^{k(2)} = 2^2 = 4 > 2$ when $p = 2$. In both cases $p^{k(p)} > 2$ cannot divide the positive integer $2$, a contradiction.
+\end{proof}
+
+\begin{remark}[Why free actions and $N \ge 6$ are our chosen setting]\label{rem:free-and-dim}
+Removing freeness immediately breaks the off-$Q_i$ signature vanishing of Proposition~\ref{prop:sheet-peeling}: for any odd prime $p \ge 3$, the standard linear $C_p$-action on $\CP^2$ given by $[z_0 : z_1 : z_2] \mapsto [z_0 : \zeta_p z_1 : \zeta_p^2 z_2]$ ($\zeta_p = e^{2\pi i/p}$) is smooth with exactly $3$ isolated fixed points ($[1:0:0], [0:1:0], [0:0:1]$) and ordinary signature $\sigma(\CP^2) = +1 \notin p\Z$, balanced by the Atiyah--Singer $G$-signature theorem \cite{AtiyahSinger1968} (Figure~\ref{fig:collision-sigma4}). Likewise, while the auxiliary carrier $S^N \times \CP^2$ is smooth for every $N \ge 1$, restricting to $N \ge 6$ places the ambient topological manifold cleanly inside the high-dimensional controlled-surgery and isotopy range \cite{EdwardsKirby1971,Quinn1982} (avoiding four-dimensional surgery obstructions) and matches the $LC^{N-1}$ Menger compactum sharpness barrier $\mu^N$.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig10_germ_collision_sigma4.png}
+\caption{Finite-stage contradiction $p^{k(p)} \mid 2$ in $\Z$ at stage $i^* = \max(i_0, i_1)$ (left), and the standard non-free example of a linear $C_p$-rotation on $\CP^2$ whose three isolated fixed points balance $\sigma(\CP^2) = +1 \notin p\Z$ via the Atiyah--Singer $G$-signature theorem (right).}
+\label{fig:collision-sigma4}
+\end{figure}
+
+%======================================================================
+\section{Lean~4 Algebraic Verification Skeleton (\texorpdfstring{\texttt{lean-spine/GeomFreeHS/}}{lean-spine/GeomFreeHS/})}
+\label{sec:lean}
+
+To make every algebraic, filtration, cobordism, Fourier-periodicity, and germ-collision lemma in this paper independently machine-checkable in under two seconds, we provide a standalone, \textbf{zero-dependency} Lean~4.16.0 verification skeleton in the separate directory
+\[
+\texttt{free-hs/lean-spine/}.
+\]
+Running \texttt{lake build} checks all six modules with zero \texttt{sorry}, zero warnings, and zero custom axioms (verified by \texttt{\#print axioms}: only standard Lean~4 kernel axioms \texttt{propext} and \texttt{Quot.sound}, with several core lemmas depending on no axioms at all).
+
+\paragraph{Honest scope of the Lean~4 library.}
+This library is an \emph{algebraic and arithmetic verification skeleton}, not a formalization of manifold topology or controlled surgery. Specifically, topological manifolds, Haar integration, Edwards--Kirby isotopies, controlled symmetric $L$-theory, and additivity of $\Sign_{G_i}$ over $L^{2M-1}(p^k)$ are not formalized here and are explicitly packaged as the interface record \texttt{GeomPoincareTailSpec} (so \texttt{no\_free\_padic\_manifold\_action} machine-checks the deduction from Interface~\ref{int:tail} via Fourier periodicity and the scale-$0^+$ germ). Readers seeking a large-scale Mathlib formalization of controlled tail signatures are referred to A.\ Dabrowski's \texttt{HSFormal} \cite{Dabrowski2026}.
+
+\begin{table}[htbp]
+\centering
+\caption{One-to-one traceability between this paper and the Lean~4 algebraic verification skeleton \texttt{lean-spine/GeomFreeHS/}.}
+\label{tab:lean-map}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.14\linewidth} >{\raggedright\arraybackslash\ttfamily}p{0.31\linewidth} >{\raggedright\arraybackslash\ttfamily}p{0.47\linewidth} @{}}
+\toprule
+\textrm{\textbf{Paper Result}} & \textrm{\textbf{Lean~4 Module}} & \textrm{\textbf{Verified Declarations (0 \texttt{sorry})}} \\
+\midrule
+Prop.~\ref{prop:slice}, Thm.~\ref{thm:1lc} & CoveringTower.lean & limit\_section\_unique, YangPatchData, yangPatchData\_nonempty, no\_coherent\_sections\_of\_yang, exists\_broken\_covering\_stage, shrinking\_cascade\_consistent \\
+Prop.~\ref{prop:sheet-peeling} & SheetPeeling.lean & iterate\_mem\_filtration, sheet\_peeling\_nilpotent, off\_Qi\_trace\_eq\_zero \\
+Prop.~\ref{prop:cylinders}, Thm.~\ref{thm:lagrangian} & ThreeCylinderLagrangian.lean & reflOp\_avg, reflOp\_osc, reflOp\_involutive, iota\_cyl1\_osc, iota\_cyl2\_avg1, iota\_cyl3\_avg2, piLeft\_comp\_iota, B\_tot\_iota\_zero, mem\_orthogonal\_iff\_mem\_range\_iota \\
+Thm.~\ref{thm:qi-subcover} & QiSubcoverFourier.lean & intSum\_mul\_of\_periodic, pow\_prime\_dvd\_signature\_of\_Qi\_restriction, pow\_prime\_dvd\_signature\_of\_factor\_through\_Qi \\
+Prop.~\ref{prop:germ} & ScaleZeroGerm.lean & germ\_refl, germ\_symm, germ\_trans, finite\_stage\_collision \\
+Thm.~\ref{thm:main}, Interface~\ref{int:tail}, Thm.~\ref{thm:master} & MasterExclusion.lean & lensExponent, two\_lt\_pow\_lensExponent, not\_pow\_lensExponent\_dvd\_two, GeomPoincareTailSpec, no\_free\_padic\_manifold\_action \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Point-set topology and numerical companions.}
+{\sloppy The Mathlib point-set topology verification of continuity and closed slice embedding for Proposition~\ref{prop:slice} via \texttt{MulAction.isClosedMap\_quotient} and Cantor nested compactness is verified separately in \texttt{U1Nowhere1LC.lean} (in \texttt{free-hs/lean-mathlib/}), alongside an interactive Lean~4 learning workbook in \texttt{free-hs/lean-study/}. A section-by-section audit mapping Interface~\ref{int:tail} onto A.\ Dabrowski's 49-page expanded exposition \texttt{tail\_signatures\_expanded.pdf} \cite{Dabrowski2026} appears in \texttt{audits/dabrowski-2026-10/}. In addition, three standalone Python checks (\texttt{verify\_transfer.py}, \texttt{verify\_witt\_geometry.py}, and \texttt{verify\_subcover\_avg.py}) inside \texttt{free-hs/checks/} numerically verify the character traces, $4\times 2$ Lagrangian isotropy, and $p^k$-to-$1$ Fourier sums for primes $p \in \{2, 3, 5, 7\}$.\par}
+
+\paragraph{Open frontiers.}
+Two natural mathematical frontiers remain open beyond the scope of this expository reading: (1)~giving a Mathlib formalization of Interface~\ref{int:tail} (\texttt{GeomPoincareTailSpec}) connecting controlled symmetric $L$-theory over compact manifolds \cite{Ranicki1992,CarlssonPedersen1995,Dabrowski2026} directly to the three-cylinder and $Q_i$-subcover lemmas; and (2)~extending the geometric picture from free actions to general effective $\Zp$-actions on manifolds, where fixed-point strata reintroduce Atiyah--Singer-type balance obstructions.
+
+\paragraph{AI assistance and verification methodology.}
+In accordance with scholarly transparency and preprint disclosure standards, the author notes that AI research tools (Google, Anthropic, Grok, and OpenAI models operating under the workspace handle \texttt{ajjax.coppola} within a Grok Build harness) assisted with drafting exposition, generating programmatic whiteboard figures, writing Python numerical checks, and constructing the Lean~4 verification skeleton under the author's continuous mathematical direction and review. The author assumes full responsibility for the mathematical statements, citations, and scope claims of this paper.
+
+\section*{Acknowledgments}
+This work draws on the transformation-group and decomposition-space tradition of the State University of New York at Binghamton, especially Louis~F.\ McAuley, John~J.\ Walsh, and Ronald~A.\ Fintushel, as well as the public controlled-surgery and Lean~4 literature cited in the bibliography.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
