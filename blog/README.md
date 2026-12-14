@@ -11,6 +11,7 @@ This series documents a working geometric topologist's effort to **reverse-verif
 
 | Part | Status | Title | Linked Assets & YouTube Ep |
 |---:|---|---|---|
+| **Launch** | **Ready (Dec 14, 2026)** | [*Reading the 2026 Hilbert–Smith Proofs as a Geometric Topologist: An Open Repository and Our 2027 Series*](ANNOUNCEMENT_2026_12_REPO_LAUNCH.md) | Repo launch announcement for Substack, Medium, X, LinkedIn |
 | **0** | Published (Oct 22, 2026) | [*Hilbert's 5th and the Hilbert–Smith Conjecture: Solved?*](00_hilberts_5th_solved_dev_story.md) ([PDF](00_hilberts_5th_solved_dev_story.pdf)) | [`audits/`](../audits/), `figures/padic_solenoid*.png` |
 | **1** | **Drafted (Dec 13, 2026)** | [*Why Free Actions in Dimension $\ge 6$ Reveal the Geometry*](01_why_free_actions_dim6_reveal_the_geometry.md) | `fig01`–`fig02`, [`VIDEO_PILOT_EP1_EP7.md`](VIDEO_PILOT_EP1_EP7.md) (Ep 1–2) |
 | **2** | Planned | *Taming Wild Orbit Spaces with Gaussian Bumps and Lens Spaces* | `fig03`–`fig04`, `CosetBumpToWheel.mp4` (Ep 3) |
