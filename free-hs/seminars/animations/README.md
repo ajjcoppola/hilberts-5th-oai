@@ -16,7 +16,7 @@ Complete 6-clip **1080p60** animation pack rendered with **Manim Community v0.22
 ## Re-rendering Locally
 
 ```bash
-cd subprojects/geom-free-hs-gt6/seminars/animations
+cd free-hs/seminars/animations
 
 # Render all 6 broadcast 1080p60 MP4s
 for pair in \

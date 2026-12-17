@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometric Topologist&#x27;s 3-Rung Lean 4 Learning Roadmap — Hilbert–Smith Free-HS (v1.0-free-hs-launch)</title><style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #102A43; background: #F8FAFC; margin: 0; line-height: 1.65; }
+header { background: linear-gradient(135deg, #0B192C 0%, #102A43 100%); color: #fff; padding: 2.2rem 1.5rem; border-bottom: 4px solid #0E7C7B; }
+header .wrap { max-width: 1080px; margin: 0 auto; }
+header h1 { margin: 0 0 0.4rem 0; font-size: 1.9rem; }
+header p { margin: 0; color: #CBD5E1; font-size: 1.02rem; }
+main { max-width: 1080px; margin: 2rem auto; padding: 0 1.5rem 3rem 1.5rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; margin: 1.2rem 0 2rem 0; }
+.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.15rem 1.25rem; box-shadow: 0 2px 8px rgba(16,42,67,0.05); }
+.card h3 { margin: 0 0 0.4rem 0; font-size: 1.08rem; color: #102A43; }
+.card p { margin: 0.3rem 0 0.7rem 0; font-size: 0.92rem; color: #334E68; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; background: #E6FFFA; color: #0E7C7B; margin-bottom: 0.45rem; }
+.tag.deferred { background: #FEF3C7; color: #B45309; }
+.btn { display: inline-block; font-size: 0.85rem; font-weight: 600; color: #fff; background: #0E7C7B; padding: 0.36rem 0.72rem; border-radius: 7px; text-decoration: none; margin: 0.2rem 0.3rem 0.2rem 0; }
+.btn.sec { background: #102A43; }
+.btn.amber { background: #D97706; }
+.btn.gh { background: #24292F; border: 1px solid #64748B; }
+.btn.gh:hover { background: #334155; }
+.btn:hover { filter: brightness(1.08); }
+article { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 2rem 2.2rem; box-shadow: 0 2px 10px rgba(16,42,67,0.05); }
+img.hero { width: 100%; border-radius: 10px; border: 1px solid #CBD5E1; margin: 1rem 0; }
+video { width: 100%; border-radius: 10px; border: 1px solid #1E293B; background: #0B192C; margin: 0.8rem 0; }
+table { width: 100%; border-collapse: collapse; margin: 1.1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid #CBD5E1; padding: 0.5rem 0.65rem; text-align: left; }
+th { background: #102A43; color: #fff; }
+tr:nth-child(even) { background: #F8FAFC; }
+pre { background: #0F172A; color: #E2E8F0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+code { background: #EEF2F6; color: #0F172A; padding: 0.1rem 0.32rem; border-radius: 4px; font-size: 0.88em; }
+pre code { background: transparent; color: inherit; padding: 0; }
+blockquote { border-left: 4px solid #0E7C7B; background: #F0FDFA; margin: 1rem 0; padding: 0.65rem 1rem; color: #134E4A; border-radius: 0 8px 8px 0; }
+nav.top { margin-bottom: 1.2rem; font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+nav.top a { color: #0E7C7B; font-weight: 600; text-decoration: none; }
+.banner { background: #0e7c7b; color: #fff; padding: .35rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 700; display: inline-block; margin-bottom: .6rem; }
+.banner.oss { background: #1E293B; border: 1px solid #38BDF8; color: #E0F2FE; margin-left: .45rem; }
+.hero-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.callout-oss { background: linear-gradient(135deg, #F0FDFA 0%, #EFF6FF 100%); border: 2px solid #0E7C7B; border-radius: 12px; padding: 1.25rem 1.4rem; margin: 0 0 1.8rem 0; }
+.callout-oss h2 { margin: 0 0 .45rem 0; font-size: 1.22rem; color: #0F172A; }
+.callout-oss p { margin: .35rem 0; color: #1E293B; font-size: .95rem; }
+.section-pill { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .22rem .7rem; border-radius: 999px; margin-bottom: .35rem; }
+.pill-today { background: #DCFCE7; color: #166534; }
+.pill-future { background: #FEF3C7; color: #92400E; }
+.part-head { border-bottom: 2px solid #CBD5E1; padding-bottom: .5rem; margin: 2.1rem 0 1.1rem 0; }
+.part-head h2 { margin: .15rem 0 .25rem 0; font-size: 1.45rem; color: #0F172A; }
+.part-head p { margin: 0; color: #475569; font-size: .95rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.1rem; margin: .9rem 0 1.6rem 0; }
+.pdf-frame { width: 100%; height: 78vh; min-height: 620px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; }
+.wb-thumb { width: 100%; border-radius: 8px; border: 1px solid #CBD5E1; margin: .6rem 0; display: block; }
+.wave-card { border-top: 4px solid #D97706; background: #FFFBEB; }
+.wave-card h3 { color: #78350F; }
+.oss-strip { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="banner">v1.0-free-hs-launch</span>
+  <h1>Geometric Topologist&#x27;s 3-Rung Lean 4 Learning Roadmap</h1>
+  <p>From our 6-file zero-dependency algebraic skeleton to auditing a 239-module Mathlib certificate</p>
+</div></header>
+<main>
+<nav class="top"><a href="../index.html">&larr; Back to Launch Summary Portal (v1.0-free-hs-launch)</a> <a href="lean_spine_readme.html">lean-spine Guide</a> <a href="lean_study_readme.html">Workbook Guide</a> <a href="LEAN4_LEARNING_ROADMAP.md">Download Raw Markdown</a> <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">GitHub Repo &nearr;</a></nav>
+<article><h1>Geometric Topologist&#x27;s Lean 4 Learning Roadmap (For Controlled-Topology &amp; Hilbert–Smith Proofs)</h1>
+<p><strong>Author:</strong> <strong>Alan J. Coppola</strong> <em>(with AI-assisted curriculum design via Grok Build)</em></p>
+<p><strong>Goal:</strong> Learn Lean 4 efficiently to <strong>read, audit, modify, and extend</strong> proofs of the controlled-topology / Hilbert–Smith family—moving smoothly from a 6-file zero-dependency algebraic skeleton (<code>free-hs/lean-spine/</code>) through Mathlib point-set topology (<code>U1Nowhere1LC.lean</code>) to auditing a real 239-module Mathlib certificate (<code>adbrw/HS_proof/HSFormal/</code>).</p>
+<hr/>
+<h2>Why a Specialized Ladder Beats Generic Tutorials</h2>
+<p>Standard Lean tutorials (<em>Natural Number Game</em>, <em>Functional Programming in Lean</em>) teach useful basics, but controlled-topology proofs rely heavily on four specific patterns:</p>
+<ol>
+<li><strong>Interface <code>structure</code> records &amp; non-vacuity checks</strong> (verifying that a theorem&#x27;s hypotheses can actually be inhabited, as in <code>YangPatchData</code> + <code>yangPatchData_nonempty</code>, so no theorem is vacuously true).</li>
+<li><strong>Finite sums, quotients, and periodicity</strong> (<code>intSum</code>, <code>Finset.sum</code>, <code>ZMod</code>, character sums).</li>
+<li><strong>Topological typeclasses</strong> (<code>TopologicalSpace</code>, <code>CompactSpace</code>, <code>T2Space</code>, <code>MulAction</code>, quotient maps, filters).</li>
+<li><strong>Statement-fidelity auditing</strong> (checking <code>Challenge.lean</code> definitions, <code>#print axioms</code>, and <code>SafeVerify</code> without needing to read 100+ internal plumbing files first).</li>
+</ol>
+<hr/>
+<h2>The 3-Rung Ladder</h2>
+<h3>Rung 1 — Kernel &amp; Algebraic Skeleton (<code>free-hs/lean-spine/</code> + <code>free-hs/lean-study/</code>)</h3>
+<ul>
+<li><strong>Toolchain:</strong> Lean <code>4.16.0</code>, <strong>zero Mathlib</strong>, builds in ~2 seconds.</li>
+<li><strong>Core concepts:</strong> <code>structure</code>, <code>def</code>, <code>theorem</code>, tactic proofs (<code>intro</code>, <code>rcases</code>, <code>induction</code>, <code>omega</code>, <code>simp</code>, <code>rw</code>), dependent types, <code>#check</code>, <code>#print axioms</code>.</li>
+<li><strong>Reading order (6 files, ~550 LOC total):</strong></li>
+</ul>
+<ol>
+<li><code>CoveringTower.lean</code> — <code>AbstractProfiniteTower</code>, <code>YangPatchData</code>, and non-vacuity witness <code>yangPatchData_nonempty</code>.</li>
+<li><code>SheetPeeling.lean</code> — abstract $s$-step filtration nilpotence <code>sheet_peeling_nilpotent</code> and <code>off_Qi_trace_eq_zero</code>.</li>
+<li><code>ThreeCylinderLagrangian.lean</code> — <code>SplitReflectionData</code>, reflection $J = 2E - 1$, $4 \times 2$ Lagrangian $\iota$, isotropy <code>B_tot_iota_zero</code>, and maximality <code>mem_orthogonal_iff_mem_range_iota</code>.</li>
+<li><code>QiSubcoverFourier.lean</code> — 3-line periodic-sum divisibility <code>pow_prime_dvd_signature_of_Qi_restriction</code>.</li>
+<li><code>ScaleZeroGerm.lean</code> — eventually-equal sequence germs <code>GermEq</code> and <code>finite_stage_collision</code>.</li>
+<li><code>MasterExclusion.lean</code> — <code>lensExponent</code>, <code>not_pow_lensExponent_dvd_two</code>, <code>GeomPoincareTailSpec</code>, <code>no_free_padic_manifold_action</code>.</li>
+</ol>
+<ul>
+<li><strong>Hands-on practice:</strong> Open <a href="../docs/lean_study_readme.html"><code>../free-hs/lean-study/README.md</code></a> and complete <strong>Exercises A–D</strong> in <code>LeanStudy/Exercises.lean</code> (compare with the <code>0 sorry</code> reference solutions in <code>LeanStudy/Solutions.lean</code>).</li>
+</ul>
+<h3>Rung 2 — Mathlib Topology &amp; Algebra (<code>free-hs/lean-mathlib/U1Nowhere1LC.lean</code>)</h3>
+<ul>
+<li><strong>Toolchain:</strong> Lean <code>v4.35.0-rc3</code> + Mathlib (same toolchain as <code>adbrw/HS_proof</code>).</li>
+<li><strong>Core concepts:</strong> Typeclass synthesis (<code>[TopologicalSpace X]</code>, <code>[CompactSpace G]</code>, <code>[T2Space X]</code>), <code>MulAction.isClosedMap_quotient</code>, Cantor nested compactness, <code>Finset.sum</code>, <code>ZMod (p^a)</code>.</li>
+<li><strong>Target milestone:</strong></li>
+</ul>
+<ol>
+<li>Read <code>free-hs/lean-mathlib/U1Nowhere1LC.lean</code> line-by-line to see how Proposition 2.1 (continuity and closed embedding of the Cantor slice $s_\infty$) is proved in Mathlib.</li>
+<li>Upgrade <code>QiSubcoverFourier.lean</code> from <code>Nat → Int</code> to Mathlib <code>ZMod (p^a)</code> + <code>Finset.univ</code> sums + character orthogonality over <code>ℂ</code> (confirming that Hermitian eigenspace signatures $m_j$ are honest integers).</li>
+</ol>
+<h3>Rung 3 — Auditing Real Certificates (<code>adbrw/HS_proof/HSFormal/</code> + <code>tail_signatures_expanded.pdf</code>)</h3>
+<ul>
+<li><strong>Core habit:</strong> <strong>Audit the statement before reading the proof.</strong></li>
+</ul>
+<ol>
+<li>Inspect <code>Challenge.lean</code> and <code>FCChallenge.lean</code> in <code>adbrw/HS_proof</code> line-by-line: verify every definition (topological manifold, locally compact group, faithful continuous action, Lie group conclusion) and confirm no custom axioms sneak in (<code>#print axioms HSFormal.hilbertSmith</code> must print only <code>[propext, Classical.choice, Quot.sound]</code>).</li>
+<li>Use <strong>Section 17.2</strong> of <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/audits/dabrowski-2026-10/tail_signatures_expanded.pdf" target="_blank" rel="noopener"><code>../audits/dabrowski-2026-10/tail_signatures_expanded.pdf</code></a> together with <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/audits/dabrowski-2026-10/TAIL_SIGNATURES_EXPANDED_AUDIT_ADDENDUM.md" target="_blank" rel="noopener"><code>../audits/dabrowski-2026-10/TAIL_SIGNATURES_EXPANDED_AUDIT_ADDENDUM.md</code></a> to read the <strong>8 highest-leverage root files</strong> of <code>HSFormal/</code> before ever opening <code>HSFormal/LTheory/</code> (104 files) or <code>HSFormal/Cubical/</code> (41 files):</li>
+</ol>
+<table>
+<tr><th>Geometric Step in <code>free-hs/</code></th><th>Primary <code>HSFormal/</code> File(s) to Read</th><th>Matching Section in <code>tail_signatures_expanded.pdf</code></th></tr>
+<tr><td>Covering tower &amp; displacement</td><td><code>PadicSubgroups.lean</code>, <code>PadicDisplacement.lean</code>, <code>FreePoint.lean</code></td><td>§2 (pp. 4–7)</td></tr>
+<tr><td>Ball-by-ball sheet-peeling $\nu^s = 0$</td><td><code>MVNilpotence.lean</code>, <code>TensorTriviality.lean</code></td><td>§7.1–7.3 (pp. 19–20)</td></tr>
+<tr><td>Equivariant signature &amp; Witt invariance</td><td><code>EquivariantSignature.lean</code>, <code>CharacterDetector.lean</code></td><td>§6.1–6.2 (pp. 17–18)</td></tr>
+<tr><td>Reflection / idempotent corner</td><td><code>CornerClass.lean</code>, <code>AsymptoticKaroubi.lean</code></td><td>§12.1–12.4 (pp. 33–35)</td></tr>
+<tr><td>Scale-$0^+$ germ &amp; master contradiction</td><td><code>Germ.lean</code>, <code>HilbertSmithNegK.lean</code></td><td>§6.3, §16, §17.1 (pp. 18, 42–45)</td></tr>
+</table>
+<hr/>
+<h2>Companion Reference Books (Use as Lookup Only)</h2>
+<ul>
+<li>*<em>Avigad, Massot, </em>Mathematics in Lean*** — Ch. 2–3 (tactics), Ch. 7 (algebraic hierarchies/structures), Ch. 9 (topology &amp; filters).</li>
+<li>*<em>Avigad, de Moura, Kong, Ullrich, </em>Theorem Proving in Lean 4*** — Ch. 2–4 (dependent type theory &amp; propositions-as-types, essential for spotting vacuous <code>structure</code> hypotheses).</li>
+</ul></article>
+</main></body></html>

@@ -2,7 +2,7 @@
 ## *Turning Our Four Geometric Seminars into High-Craft YouTube & Colloquium Videos (Without AI Math Hallucinations)*
 
 **Author:** **Alan J. Coppola** *(with AI drafting and animation-code assistance via Grok Build)*  
-**Applies to:** `subprojects/geom-free-hs-gt6/seminars/` (Seminars 1–4, Whiteboards `wb01`–`wb08`, Scripts `SCRIPT.md`)
+**Applies to:** `free-hs/seminars/` (Seminars 1–4, Whiteboards `wb01`–`wb08`, Scripts `SCRIPT.md`)
 
 ---
 
@@ -53,7 +53,7 @@ These **6 Manim animations** (one per key geometric leap) will make the YouTube 
 Using Manim Community (v0.18+) and our warm seminar whiteboard palette
 (background #fcfbf7, ink #1e242b, blue #1d4e89, red #a62626, green #1f6f50,
 gold #9c6b19, purple #5b3e85), write a self-contained 25-second 1080p60 scene
-for `CharacterWheelCollapse` matching subprojects/geom-free-hs-gt6/seminars/figures/wb07_three_line_qi_fourier_collision.png.
+for `CharacterWheelCollapse` matching free-hs/seminars/figures/wb07_three_line_qi_fourier_collision.png.
 Use MathTex for every formula. Do NOT invent or alter any indices:
 G_i = C_9, Q_i = C_3 (k=1) first, then G_i = C_8, Q_i = C_2 (k=2) showing 4 | 2 => contradiction.
 Render a low-res preview (-pql) first so we can visually inspect frame captures.
@@ -88,7 +88,7 @@ Live 50-minute graduate seminars work great for university Zooms and long-form p
 ## 5. Pre-Publish Math-Integrity QA Checklist
 
 Before exporting any final video:
-- [ ] Every on-screen equation matches `subprojects/geom-free-hs-gt6/arxiv/main.tex` (zero diffusion-generated text pixels!).
+- [ ] Every on-screen equation matches `free-hs/arxiv/main.tex` (zero diffusion-generated text pixels!).
 - [ ] Chart dimension is $\mathbb{R}^N$ (never $\mathbb{R}^{N+2}$); deck group $C_{p^k}$ acts upstairs on $S^{2M-1}$ (never on $L^{2M-1}(p^k)$); $\iota$ is $4 \times 2$ (never $2 \times 4$).
 - [ ] Prime $p = 2$ uses $k = 2$ ($L^{2M-1}(4)$, $4 \nmid 2$) whenever $\sigma = +2$ appears.
 - [ ] Three-bucket honesty boundary (Proved geometric steps + algebraic Lean 4 verification skeleton vs. Classical `GeomPoincareTailSpec` controlled-surgery interface vs. Open Frontiers: geometric surgery replacement & full Mathlib formalization) is stated aloud and linked in the description.

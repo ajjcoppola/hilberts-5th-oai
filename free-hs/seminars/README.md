@@ -41,7 +41,7 @@ See [`AI_VIDEO_PRODUCTION_GUIDE.md`](AI_VIDEO_PRODUCTION_GUIDE.md) for:
 All 8 new whiteboards (300-DPI PNG + vector SVG) live in [`figures/`](figures/) and are rebuilt deterministically via:
 
 ```bash
-python3 subprojects/geom-free-hs-gt6/seminars/scripts/draw_seminar_whiteboards.py
-python3 subprojects/geom-free-hs-gt6/seminars/scripts/build_geom_seminars.py
-bash subprojects/geom-free-hs-gt6/seminars/scripts/export_seminar_pdfs.sh
+python3 free-hs/seminars/scripts/draw_seminar_whiteboards.py
+python3 free-hs/seminars/scripts/build_geom_seminars.py
+bash free-hs/seminars/scripts/export_seminar_pdfs.sh
 ```

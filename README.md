@@ -1,7 +1,8 @@
 # Hilbert–Smith Conjecture (2026): Free-Action Geometric Reading & Preprint Audits
 
 **Author:** **Alan J. Coppola** (`ajjcoppola@gmail.com`; Ph.D., SUNY Binghamton, 1980, advisor Louis F. McAuley)  
-**AI assistance disclosure:** AI research tools (Grok, Anthropic, Google, and OpenAI models inside Cursor / Grok Build) assisted with drafting exposition, programmatic whiteboard figures, Python checks, and Lean 4 skeleton verification under the author's continuous mathematical direction and review. See [`docs/AI_DISCLAIMER.md`](docs/AI_DISCLAIMER.md).
+**AI assistance disclosure:** AI research tools (Grok, Anthropic, Google, and OpenAI models inside Cursor / Grok Build) assisted with drafting exposition, programmatic whiteboard figures, Python checks, and Lean 4 skeleton verification under the author's continuous mathematical direction and review. See [`docs/AI_DISCLAIMER.md`](docs/AI_DISCLAIMER.md).  
+**Launch Release (`v1.0-free-hs-launch`):** Self-contained release bundle & 30-second HTML summary portal at [`releases/v1.0-free-hs-launch/index.html`](releases/v1.0-free-hs-launch/index.html) (Roll-Up Summary Index: [`releases/v1.0-free-hs-launch/rollup_summary.html`](releases/v1.0-free-hs-launch/rollup_summary.html) · Launch Announcement: [`blog/ANNOUNCEMENT_2026_12_REPO_LAUNCH.md`](blog/ANNOUNCEMENT_2026_12_REPO_LAUNCH.md) · Substack/Social Kit: [`blog/distribution/`](blog/distribution/)).
 
 ---
 
@@ -21,6 +22,7 @@ This repository concentrates on two tightly linked objectives:
 
 | Area | Contents | Key Entry Points |
 |---|---|---|
+| **Launch Release & Summary Portal** | Self-contained `v1.0-free-hs-launch` portal (9 thirty-second HTML summaries, Roll-Up Index, Substack/X/LinkedIn/Medium kit, SHA-256 manifest) | [`Release Index`](releases/v1.0-free-hs-launch/index.html) · [`Roll-Up Summaries`](releases/v1.0-free-hs-launch/rollup_summary.html) · [`Launch Blog`](blog/ANNOUNCEMENT_2026_12_REPO_LAUNCH.md) · [`Social Kit`](blog/distribution/social_posts_launch.md) |
 | **Pillar 1: Free-HS ($N \ge 6$)** | 18-page arXiv preprint, 10 whiteboard figures, Lean 4 algebraic skeleton (`0 sorry`), Lean 4 learning workbook, 3 numerical checks, 4-part seminar suite + 6 Manim animations | [`free-hs/README.md`](free-hs/README.md) · [`free-hs/arxiv/main.pdf`](free-hs/arxiv/main.pdf) · [`free-hs/lean-spine/`](free-hs/lean-spine/) · [`free-hs/lean-study/`](free-hs/lean-study/) · [`free-hs/seminars/`](free-hs/seminars/) |
 | **Pillar 2: 2026 Audits** | Unified comparison index + Sherlock-mode audits of OpenAI (2026-09) and Dabrowski (2026-10 + 49-pp `tail_signatures_expanded.pdf`) | [`audits/SHERLOCK_AUDIT_INDEX.md`](audits/SHERLOCK_AUDIT_INDEX.md) · [`audits/openai-2026-09/Hilbert_Smith_Audit.pdf`](audits/openai-2026-09/Hilbert_Smith_Audit.pdf) · [`audits/dabrowski-2026-10/docs/Dabrowski_HS_Audit.pdf`](audits/dabrowski-2026-10/docs/Dabrowski_HS_Audit.pdf) · [`Addendum`](audits/dabrowski-2026-10/TAIL_SIGNATURES_EXPANDED_AUDIT_ADDENDUM.md) |
 | **Blog & Video Series** | Public essay series (Part 0 refreshed + Part 1 drafted, 6-part roadmap) + YouTube pilot production shot lists (Ep 1 & Ep 7) | [`blog/README.md`](blog/README.md) · [`Part 0`](blog/00_hilberts_5th_solved_dev_story.md) · [`Part 1`](blog/01_why_free_actions_dim6_reveal_the_geometry.md) · [`Video Pilot`](blog/VIDEO_PILOT_EP1_EP7.md) |

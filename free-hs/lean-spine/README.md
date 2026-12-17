@@ -12,7 +12,7 @@ This standalone, zero-dependency Lean 4.16.0 library machine-checks the **algebr
   5. Scale-$0^+$ germ equivalence and finite-stage arithmetic collision (`GermEq`, `finite_stage_collision`, `not_pow_lensExponent_dvd_two`, `no_free_padic_manifold_action`).
 - **What is NOT formalized here:**
   - Topological $N$-manifolds, Haar integration / Fourier–Haar pullback classifying maps, Edwards–Kirby isotopies, controlled symmetric $L$-theory, and well-definedness of $\operatorname{Sign}_{G_i}$ as a homomorphism on the controlled Witt group over $L^{2M-1}(p^k)$. Those geometric and controlled-surgery inputs are packaged explicitly into the interface record `GeomPoincareTailSpec` (Interface 7.1 of `arxiv/main.pdf`).
-  - For the Mathlib point-set topology verification of continuity and `IsClosedEmbedding s_∞`, see `../../../lean/CoppolaHS/CoppolaHS/U1Nowhere1LC.lean`. For a large-scale Mathlib development of controlled tail signatures, see A. Dabrowski's `HSFormal` (`adbrw/HS_proof`).
+  - For the Mathlib point-set topology verification of continuity and `IsClosedEmbedding s_∞`, see `../lean-mathlib/U1Nowhere1LC.lean`. For a large-scale Mathlib development of controlled tail signatures, see A. Dabrowski's `HSFormal` (`adbrw/HS_proof`).
 
 ## Module-to-Paper Map
 
@@ -28,6 +28,6 @@ This standalone, zero-dependency Lean 4.16.0 library machine-checks the **algebr
 ## Build & Verify (~2 seconds, zero external dependencies)
 
 ```bash
-cd subprojects/geom-free-hs-gt6/lean-spine
+cd free-hs/lean-spine
 lake clean && lake build
 ```

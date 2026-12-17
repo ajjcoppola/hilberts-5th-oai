@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release Notes &amp; Reproduction Guide — v1.0-free-hs-launch — Hilbert–Smith Free-HS (v1.0-free-hs-launch)</title><style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #102A43; background: #F8FAFC; margin: 0; line-height: 1.65; }
+header { background: linear-gradient(135deg, #0B192C 0%, #102A43 100%); color: #fff; padding: 2.2rem 1.5rem; border-bottom: 4px solid #0E7C7B; }
+header .wrap { max-width: 1080px; margin: 0 auto; }
+header h1 { margin: 0 0 0.4rem 0; font-size: 1.9rem; }
+header p { margin: 0; color: #CBD5E1; font-size: 1.02rem; }
+main { max-width: 1080px; margin: 2rem auto; padding: 0 1.5rem 3rem 1.5rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; margin: 1.2rem 0 2rem 0; }
+.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.15rem 1.25rem; box-shadow: 0 2px 8px rgba(16,42,67,0.05); }
+.card h3 { margin: 0 0 0.4rem 0; font-size: 1.08rem; color: #102A43; }
+.card p { margin: 0.3rem 0 0.7rem 0; font-size: 0.92rem; color: #334E68; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; background: #E6FFFA; color: #0E7C7B; margin-bottom: 0.45rem; }
+.tag.deferred { background: #FEF3C7; color: #B45309; }
+.btn { display: inline-block; font-size: 0.85rem; font-weight: 600; color: #fff; background: #0E7C7B; padding: 0.36rem 0.72rem; border-radius: 7px; text-decoration: none; margin: 0.2rem 0.3rem 0.2rem 0; }
+.btn.sec { background: #102A43; }
+.btn.amber { background: #D97706; }
+.btn.gh { background: #24292F; border: 1px solid #64748B; }
+.btn.gh:hover { background: #334155; }
+.btn:hover { filter: brightness(1.08); }
+article { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 2rem 2.2rem; box-shadow: 0 2px 10px rgba(16,42,67,0.05); }
+img.hero { width: 100%; border-radius: 10px; border: 1px solid #CBD5E1; margin: 1rem 0; }
+video { width: 100%; border-radius: 10px; border: 1px solid #1E293B; background: #0B192C; margin: 0.8rem 0; }
+table { width: 100%; border-collapse: collapse; margin: 1.1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid #CBD5E1; padding: 0.5rem 0.65rem; text-align: left; }
+th { background: #102A43; color: #fff; }
+tr:nth-child(even) { background: #F8FAFC; }
+pre { background: #0F172A; color: #E2E8F0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+code { background: #EEF2F6; color: #0F172A; padding: 0.1rem 0.32rem; border-radius: 4px; font-size: 0.88em; }
+pre code { background: transparent; color: inherit; padding: 0; }
+blockquote { border-left: 4px solid #0E7C7B; background: #F0FDFA; margin: 1rem 0; padding: 0.65rem 1rem; color: #134E4A; border-radius: 0 8px 8px 0; }
+nav.top { margin-bottom: 1.2rem; font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+nav.top a { color: #0E7C7B; font-weight: 600; text-decoration: none; }
+.banner { background: #0e7c7b; color: #fff; padding: .35rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 700; display: inline-block; margin-bottom: .6rem; }
+.banner.oss { background: #1E293B; border: 1px solid #38BDF8; color: #E0F2FE; margin-left: .45rem; }
+.hero-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.callout-oss { background: linear-gradient(135deg, #F0FDFA 0%, #EFF6FF 100%); border: 2px solid #0E7C7B; border-radius: 12px; padding: 1.25rem 1.4rem; margin: 0 0 1.8rem 0; }
+.callout-oss h2 { margin: 0 0 .45rem 0; font-size: 1.22rem; color: #0F172A; }
+.callout-oss p { margin: .35rem 0; color: #1E293B; font-size: .95rem; }
+.section-pill { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .22rem .7rem; border-radius: 999px; margin-bottom: .35rem; }
+.pill-today { background: #DCFCE7; color: #166534; }
+.pill-future { background: #FEF3C7; color: #92400E; }
+.part-head { border-bottom: 2px solid #CBD5E1; padding-bottom: .5rem; margin: 2.1rem 0 1.1rem 0; }
+.part-head h2 { margin: .15rem 0 .25rem 0; font-size: 1.45rem; color: #0F172A; }
+.part-head p { margin: 0; color: #475569; font-size: .95rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.1rem; margin: .9rem 0 1.6rem 0; }
+.pdf-frame { width: 100%; height: 78vh; min-height: 620px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; }
+.wb-thumb { width: 100%; border-radius: 8px; border: 1px solid #CBD5E1; margin: .6rem 0; display: block; }
+.wave-card { border-top: 4px solid #D97706; background: #FFFBEB; }
+.wave-card h3 { color: #78350F; }
+.oss-strip { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="banner">v1.0-free-hs-launch</span>
+  <h1>Release Notes &amp; Reproduction Guide — v1.0-free-hs-launch</h1>
+  <p>Part I (Releasing Today), Part II (Following Next), Artifact Manifest &amp; Verification Commands</p>
+</div></header>
+<main>
+<nav class="top"><a href="index.html">&larr; Back to Launch Summary Portal (v1.0-free-hs-launch)</a> <a href="RELEASE_NOTES.md">Download Raw Markdown</a> <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">GitHub Repo &nearr;</a></nav>
+<article><h1>Hilbert–Smith Free-HS Launch Release — <code>v1.0-free-hs-launch</code> (Open Source on GitHub)</h1>
+<p><strong>Open-Source Repository:</strong> <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">https://github.com/ajjcoppola/hilberts-5th-oai</a></p>
+<p><strong>Static HTML Summary Portal:</strong> <a href="https://ajjcoppola.github.io/hilberts-5th-oai/" target="_blank" rel="noopener">https://ajjcoppola.github.io/hilberts-5th-oai/</a></p>
+<p><strong>Release Date:</strong> December 2026</p>
+<p><strong>Author:</strong> Alan J. Coppola (<code>ajjcoppola@gmail.com</code>; Ph.D., SUNY Binghamton, 1980) — with AI drafting, whiteboard-code, numerical-check, and Lean 4 skeleton assistance disclosed in <a href="docs/AI_DISCLAIMER.md"><code>docs/AI_DISCLAIMER.md</code></a>.</p>
+<hr/>
+<h2>Viewing Locally (So Every Link, PDF &amp; Video Works)</h2>
+<pre><code>python3 releases/v1.0-free-hs-launch/serve.py
+# Then open: http://127.0.0.1:8766/</code></pre>
+<hr/>
+<h2>Part I — What We Are Releasing Today (<code>v1.0-free-hs-launch</code>)</h2>
+<ol>
+<li><strong>Launch Announcement Blog &amp; Whiteboards</strong> (<code>announcement/launch_announcement.html</code>, <code>whiteboards/gallery.html</code>) — Reorganized two-pillar repo overview, why free $N \ge 6$ reveals the geometry, Three-Bucket Honesty Boundary, and 2027 series roadmap.</li>
+<li><strong>Pillar 1 Preprint &amp; Companion Monograph</strong> (<code>paper/arxiv_preprint.html</code>, <code>paper/comparative_monograph.html</code>) — 18-page formal expository preprint (10 programmatic whiteboards, conditional on Classical Controlled-Surgery Interface 7.1 <code>GeomPoincareTailSpec</code>) + 5-path comparative monograph &amp; 6-gate counterexample suite.</li>
+<li><strong>Docs &amp; Lean 4 Verification Stack</strong> (<code>docs/lean4_roadmap.html</code>, <code>docs/lean_spine_readme.html</code>, <code>docs/lean_study_readme.html</code>) — Zero-dependency Lean 4.16.0 algebraic skeleton (<code>0 sorry</code>, ~2s build), 3-rung Lean 4 learning workbook, and 3 standalone Python checks.</li>
+<li><strong>Blog Part 1, Seminars &amp; Manim Pilot</strong> (<code>blog/part1_free_dim6_geometry.html</code>, <code>seminar/seminar1.html</code>, <code>seminar/seminar4.html</code>, <code>blog/video_character_wheel.html</code>) — Accessible walkthrough, 4-part seminar decks, YouTube pilot shot list, and broadcast 1080p60 Manim clips.</li>
+<li><strong>Substack, Medium &amp; First-Target Social Kit</strong> (<code>social/substack_launch_article.html</code>, <code>social/distribution_kit.html</code>) — Copy-paste Substack essay with 4 whiteboard embed cues, Medium cross-post, X thread, LinkedIn post, and Mathstodon/Bluesky note.</li>
+</ol>
+<hr/>
+<h2>Part II — What Follows Next</h2>
+<table>
+<tr><th>Next Wave</th><th>Target Window</th><th>Focus</th><th>How Readers Can Plug In</th></tr>
+<tr><td><strong>Wave 1 (Next Drop)</strong></td><td>Next release</td><td><strong>Pillar 2 Audits Spotlight</strong> — Independent reverse-verification ledgers of OpenAI (Sept. 2026) and Alex Dabrowski (Oct. 2026 + 49-pp <code>tail_signatures_expanded.pdf</code> Interface 7.1 addendum)</td><td>Audit reviewers, readers of OpenAI/Dabrowski 2026 (<code>audits/</code> is already open on GitHub)</td></tr>
+<tr><td><strong>Wave 2</strong></td><td>Q1–Q2 2027</td><td><strong>Substack/Medium Parts 2–6 + YouTube Episodes 1–8 + Zenodo DOI / arXiv <code>math.GT</code></strong></td><td>Geometric topologists, students, seminar hosts, math-video collaborators</td></tr>
+<tr><td><strong>Wave 3</strong></td><td>2027</td><td><strong>Open Frontiers O1 &amp; O2</strong> — Direct geometric cobordism replacement for Interface 7.1 (<code>GeomPoincareTailSpec</code>) and Mathlib formalization beyond free actions</td><td>Controlled-surgery &amp; Lean 4 / Mathlib contributors</td></tr>
+</table>
+<hr/>
+<h2>Reproduce Locally (~10 Seconds)</h2>
+<pre><code>git clone https://github.com/ajjcoppola/hilberts-5th-oai.git
+cd hilberts-5th-oai
+
+# 1. Build the zero-dependency Lean 4 algebraic verification skeleton (~2s, 0 sorry)
+(cd free-hs/lean-spine &amp;&amp; lake build)
+
+# 2. Build the Lean 4 learning workbook solutions (~2s, 0 sorry)
+(cd free-hs/lean-study &amp;&amp; lake build)
+
+# 3. Run all 3 standalone Python verification scripts
+(cd free-hs/checks &amp;&amp; python3 verify_transfer.py &amp;&amp; python3 verify_witt_geometry.py &amp;&amp; python3 verify_subcover_avg.py)
+
+# 4. Verify SHA-256 checksums for this release bundle
+(cd releases/v1.0-free-hs-launch &amp;&amp; shasum -a 256 -c SHA256SUMS.txt)</code></pre>
+<hr/>
+<h2>Artifact Manifest</h2>
+<table>
+<tr><th>Path</th><th>Description</th></tr>
+<tr><td><code>announcement/ANNOUNCEMENT_2026_12_REPO_LAUNCH.md</code></td><td>Public repo launch announcement blog (Markdown)</td></tr>
+<tr><td><code>blog/01_why_free_actions_dim6_reveal_the_geometry.md</code></td><td>Blog Part 1 — Why Free Actions in Dim &gt;= 6 Reveal the Geometry (Markdown)</td></tr>
+<tr><td><code>blog/VIDEO_PILOT_EP1_EP7.md</code></td><td>YouTube pilot shot list for Ep 1 &amp; Ep 7 (Markdown)</td></tr>
+<tr><td><code>blog/CharacterWheelCollapse.mp4</code></td><td>Manim 1080p60 animation — 3-Line Q_i Character Wheel Collapse (MP4)</td></tr>
+<tr><td><code>blog/SheetPeelingBalls.mp4</code></td><td>Manim 1080p60 animation — Ball-by-Ball Sheet-Peeling (MP4)</td></tr>
+<tr><td><code>blog/CantorSliceLift.mp4</code></td><td>Manim 1080p60 animation — Covering Tower &amp; Cantor Slice Lift (MP4)</td></tr>
+<tr><td><code>paper/FreeHS_Geometric_Reading_ArXiv.pdf</code></td><td>Pillar 1 Primary Preprint — 18 pages, 10 whiteboards (PDF)</td></tr>
+<tr><td><code>paper/FreeHS_Comparative_Monograph.pdf</code></td><td>Pillar 1 Companion Comparative Monograph &amp; 6-Gate Stress Test (PDF)</td></tr>
+<tr><td><code>docs/LEAN4_LEARNING_ROADMAP.md</code></td><td>3-Rung Geometric Topologist&#x27;s Lean 4 Learning Roadmap (Markdown)</td></tr>
+<tr><td><code>docs/lean_spine_README.md</code></td><td>GeomFreeHS Zero-Dependency Lean 4 Algebraic Skeleton Guide (Markdown)</td></tr>
+<tr><td><code>docs/lean_study_README.md</code></td><td>Geometric Topologist&#x27;s Lean 4 Learning Workbook Guide (Markdown)</td></tr>
+<tr><td><code>docs/AI_DISCLAIMER.md</code></td><td>Authorship &amp; AI Assistance Disclosure (Markdown)</td></tr>
+<tr><td><code>seminar/Seminar1_Paths_and_Covering_Tower.pdf</code></td><td>Seminar 1 — Five Paths &amp; Covering Towers (1920x1080 PDF)</td></tr>
+<tr><td><code>seminar/Seminar4_Dual_Limits_Qi_Fourier_and_Gates.pdf</code></td><td>Seminar 4 — Dual Limits, 3-Line Q_i-Fourier &amp; 6 Gates (1920x1080 PDF)</td></tr>
+<tr><td><code>seminar/seminars_README.md</code></td><td>4-Part Seminar &amp; Manim Production Suite Guide (Markdown)</td></tr>
+<tr><td><code>whiteboards/wb00_hilberts5th_launch.jpg</code></td><td>WB 00 — Launch Overview &amp; 5 Geometric Moves</td></tr>
+<tr><td><code>whiteboards/wb01_roadmap_comparing_paths.jpg</code></td><td>WB 01 — Five Paths to Hilbert-Smith (1960-2026)</td></tr>
+<tr><td><code>whiteboards/wb02_covering_tower_cantor_slice.jpg</code></td><td>WB 02 — Covering Tower, Cantor Slice &amp; Menger Wall</td></tr>
+<tr><td><code>whiteboards/wb05_witt_cobordism_3cylinders.jpg</code></td><td>WB 05 — Witt Cobordism &amp; 3 Diagonal Cylinders</td></tr>
+<tr><td><code>whiteboards/wb07_three_line_qi_fourier_collision.jpg</code></td><td>WB 07 — 3-Line Q_i-Subcover Fourier Collision (4 nmid 2)</td></tr>
+<tr><td><code>whiteboards/wb08_six_gates_and_open_frontier.jpg</code></td><td>WB 08 — 6-Gate Counterexample Stress Test &amp; Frontiers</td></tr>
+<tr><td><code>social/substack_launch_article.md</code></td><td>Substack Launch Article — Unicode + 4 Whiteboard Cues (Markdown)</td></tr>
+<tr><td><code>social/medium_launch_article.md</code></td><td>Medium Cross-Post Edition (Markdown)</td></tr>
+<tr><td><code>social/social_posts_launch.md</code></td><td>First-Target Social Kit — X Thread, LinkedIn &amp; Mathstodon (Markdown)</td></tr>
+<tr><td><code>audits/SHERLOCK_AUDIT_INDEX.md</code></td><td>Part II Preview — Pillar 2 Sherlock Audit Index (Markdown)</td></tr>
+</table></article>
+</main></body></html>
