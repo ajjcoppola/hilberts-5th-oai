@@ -11,7 +11,10 @@
 | 2 | Mathematics challenge | Conditional spine coherent; Interface 7.1 both-tails requirement OPEN; upstream = fidelity maps |
 | 3 | Lean + Python reproduce | Spine + study build green; axioms `propext`/`Quot.sound`; 3 Python OK; Mathlib companion **UNVERIFIED**; perturbations document k=2 necessity |
 | 4 | Publication / portal | PDFs+SHA OK; gate GREEN but misses C1; portal honesty overbroad |
-| 5 | Correct + verdict | Audit commit → blocker wording commit → local retest → GO/HOLD handoff |
+| 5 | Correct + verdict | Audit `ffee292` → blocker fixes `6e04afa` (gate retest GREEN) → SHA stamp; **HOLD live / GO corrected** |
+
+**Final HEAD:** see `git rev-parse audit/free-hs-2026-12-18` after stamp commit.  
+**Loop:** stopped at Pass 5/5; no timer left running.
 
 **Temporary diagnostics:** `/tmp/print_axioms*.lean` only (not in repo). Ask before removing any later diagnostics if added.
 

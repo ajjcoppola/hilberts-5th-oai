@@ -36,11 +36,11 @@
 
 ## Commits
 
-| Role | SHA (fill after blocker commit) |
+| Role | SHA |
 |---|---|
 | Audit baseline | `ffee2921614e7223f74ba5100592ee0a8f34ccdc` |
-| Blocker fixes |  |
-| Pass 5 verdict addendum |  |
+| Blocker fixes (+ rebuilt release, gate lint, morning verdict body) | `6e04afa7c927202c52c48ed430689bcdb9dee147` |
+| Branch tip after Pass 5 stamps | `audit/free-hs-2026-12-18` (`git rev-parse` / `git log -1`) |
 
 ## Evidence index
 
