@@ -691,7 +691,7 @@ def write_landing_html(out_path: Path) -> None:
 <main>
   <section class="callout-oss">
     <h2>An Open Geometric Reading — Built for Human Understanding &amp; Radical Candor</h2>
-    <p><strong>Everything is developed in the open on GitHub:</strong> <a href="{GITHUB_URL}" target="_blank" rel="noopener"><code>{GITHUB_URL}</code></a>. Every page separates our work into <strong>three strict buckets</strong>: (1) unconditional proofs of the 5 geometric/algebraic moves checked in our 2-second Lean 4 skeleton (<code>free-hs/lean-spine/</code>, <code>0 sorry</code>); (2) one explicitly isolated classical controlled-surgery dependency, <strong>Interface 7.1 (<code>GeomPoincareTailSpec</code>)</strong>, not formalized in <code>lean-spine/</code> and cross-mapped to Ranicki / Carlsson–Pedersen / Dabrowski; and (3) Open Frontiers O1–O2.</p>
+    <p><strong>Everything is developed in the open on GitHub:</strong> <a href="{GITHUB_URL}" target="_blank" rel="noopener"><code>{GITHUB_URL}</code></a>. Every page separates our work into <strong>three strict buckets</strong>: (1) algebraic lemmas machine-checked in our 2-second Lean 4 skeleton (<code>free-hs/lean-spine/</code>, <code>0 sorry</code>) — covering-tower / Yang-patch schema, filtration / Q<sub>i</sub>-Fourier, 3-cylinder Lagrangian, finite-stage collision — <em>not</em> Haar / Fourier–Haar pullback maps; (2) one explicitly isolated classical controlled-surgery dependency, <strong>Interface 7.1 (<code>GeomPoincareTailSpec</code>)</strong>, not formalized in <code>lean-spine/</code> and cross-mapped to Ranicki / Carlsson–Pedersen / Dabrowski; and (3) Open Frontiers O1–O2.</p>
     <p><strong>Author:</strong> Alan J. Coppola (Ph.D., SUNY Binghamton, 1980), with AI tools inside Cursor / Grok Build assisting with exposition, programmatic whiteboards, Python checks, and Lean skeleton verification under his direction (<a href="docs/ai_disclaimer.html">AI Disclosure</a>).</p>
     <div class="oss-strip">
       <a class="btn gh" href="{GITHUB_URL}" target="_blank" rel="noopener">Browse Code on GitHub &nearr;</a>
@@ -762,7 +762,7 @@ def write_landing_html(out_path: Path) -> None:
     <div class="card">
       <span class="tag">6. 4-PART SEMINAR SUITE · 1920&times;1080 PDF</span>
       <h3>Colloquium &amp; YouTube Seminar Decks + Scripts</h3>
-      <p>Four modular 50-minute decks (Reveal.js + PDFs + word-for-word scripts) plus 6 rendered 1080p60 Manim animations.</p>
+      <p>Four modular 50-minute decks (Reveal.js + PDFs + word-for-word scripts) plus 6 rendered 1080p60 Manim animations in-repo (3 embedded in this portal package).</p>
       <a class="btn" href="seminar/seminar1.html">Open Seminar 1 PDF</a>
       <a class="btn sec" href="seminar/seminar4.html">Open Seminar 4 PDF</a>
       <a class="btn sec" href="seminar/seminars_suite-summary.html">30-Sec Summary</a>

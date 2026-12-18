@@ -8,7 +8,7 @@
 ## Mandatory Honesty Rule for Both Pilot Episodes
 
 - **At ~0:45 (on screen & spoken aloud):** State the three-bucket boundary clearly:
-  1. *Proved & machine-checked in our Lean 4 algebraic skeleton (`free-hs/lean-spine/`, `0 sorry`)*: covering tower, pullback lens bundle, sheet-peeling $\nu_k^s = 0$, 3-cylinder Lagrangian $\iota$ ($\sigma=+2$), 3-line $Q_i$-Fourier divisibility.
+  1. *Proved & machine-checked in our Lean 4 algebraic skeleton (`free-hs/lean-spine/`, `0 sorry`)*: covering-tower / Yang-patch modus tollens schema, sheet-peeling filtration $\nu_k^s = 0$, 3-cylinder Lagrangian $\iota$ ($\sigma=+2$), 3-line $Q_i$-Fourier divisibility, finite-stage collision. *Not* Lean-checked: Haar / Fourier–Haar pullback classifying maps (classical geometry + Interface 7.1).
   2. *Explicit Classical Controlled-Surgery Interface 7.1 (`GeomPoincareTailSpec`)*: shrinking-mesh rational symmetric forms & additive Witt trace over $L^{2M-1}(p^k)$ (cross-mapped to Ranicki / Carlsson–Pedersen / Dabrowski's `tail_signatures_expanded.pdf`).
   3. *Open Frontiers:* geometric cobordism replacement of Interface 7.1, and full Mathlib formalization / extension beyond free actions.
 - **Pinned Comment:** Direct link to `https://github.com/ajjcoppola/hilberts-5th-oai` (Pillar 1 `free-hs/` + Pillar 2 `audits/`), explicitly noting sole human authorship with AI drafting/animation/Lean-skeleton assistance.
