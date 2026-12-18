@@ -1,0 +1,15 @@
+--- Perturb A: p=2, k=1 (illegal lensExponent for collision) ---
+[OK] Q_i-Fourier restriction p=2, a=3, k=1 (|G|=8, |Q_i|=4): m_j constant on 4 fibers of size 2; sigma=10 = 2*5.
+[NOTE] Algebraic Qi-restriction still forces 2|sigma at k=1.
+[LIMIT] Germ collision with sigma=+2 is vacuous when k=1 because 2|2; paper needs k(2)=2 so 4∤2.
+--- Perturb B: non-periodic signatures (off-Qi vanishing violated) ---
+nonperiodic sigma=6; p^k=3; divides? True
+|Sign(g=1)|≈29.370 (off-Qi vanishing violated when this is large)
+[OK] Without off-Qi vanishing, p^k|sigma is not forced — claim limit documented.
+--- Perturb C: lensExponent arithmetic ---
+2 % 2 == 0 (k=1: 2|2, collision FAIL)
+2 % 4 == 2 (k=2: 4∤2, collision HOLD)
+[OK] Confirms paper choice k(2)=2 is necessary for master arithmetic.
+--- Perturb B2: search non-periodic m with sigma not divisible by p^k ---
+[OK] trial=0: sigma=8 not divisible by 3 when off-Qi vanishing dropped
+found_counterexample= True

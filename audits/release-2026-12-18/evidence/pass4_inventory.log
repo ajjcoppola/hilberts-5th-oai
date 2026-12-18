@@ -1,0 +1,198 @@
+=== Manim repo vs release ===
+free-hs/seminars/animations/rendered/CantorSliceLift.mp4
+free-hs/seminars/animations/rendered/CharacterWheelCollapse.mp4
+free-hs/seminars/animations/rendered/CosetBumpToWheel.mp4
+free-hs/seminars/animations/rendered/MicroscopeGateI0.mp4
+free-hs/seminars/animations/rendered/SheetPeelingBalls.mp4
+free-hs/seminars/animations/rendered/ThreeCylinderIota.mp4
+--- release bundle mp4 ---
+releases/v1.0-free-hs-launch/blog/CantorSliceLift.mp4
+releases/v1.0-free-hs-launch/blog/SheetPeelingBalls.mp4
+releases/v1.0-free-hs-launch/blog/CharacterWheelCollapse.mp4
+=== PDFs ===
+-rw-r--r--@ 1 ajjc  staff  3477462 Dec 17 12:48 free-hs/arxiv/main.pdf
+-rw-r--r--@ 1 ajjc  staff  2277816 Dec 17 12:48 free-hs/paper/main.pdf
+-rw-r--r--@ 1 ajjc  staff  2277816 Dec 17 12:48 releases/v1.0-free-hs-launch/paper/FreeHS_Comparative_Monograph.pdf
+-rw-r--r--@ 1 ajjc  staff  3477462 Dec 17 12:48 releases/v1.0-free-hs-launch/paper/FreeHS_Geometric_Reading_ArXiv.pdf
+--- SHA256SUMS ---
+43d16ded7a46d3f44844e8d71b2c4be4ff1eaf998125c44a6403561dd4ecf583  RELEASE_NOTES.md
+b7a68e3141a05c3864738f994c44ccc1e79a775fdf0d3ca1eae8812e9cbb43d4  announcement/ANNOUNCEMENT_2026_12_REPO_LAUNCH.md
+5323bc1525cde343d23df2fe43bf70a0f369c70b52d6a6e7df2d95b052517955  announcement/launch_announcement-summary.html
+4842dc5b56caf033609c156119676f0971a338cd184f781cf4822fecab27abab  announcement/launch_announcement-summary.md
+3aaedf23629d348839ee26d3c62c69c81a26fe7daa1fd982cad05e862916192e  announcement/launch_announcement.html
+6234d904a3baa508fbae18e72efa59ca251d2518ebaa8fb457f7333aff7a808d  audits/SHERLOCK_AUDIT_INDEX.md
+9c7bd4cbcaae6d7bc400a38652ef6e6a024b6abcd7c01e5e981d27e60891d50b  audits/audit_index_preview.html
+1e2dba03428dc2b31f780e0c78ee17cfed5c4a1721d3a17d59ee93aa96706c59  audits/pillar2_audits_preview-summary.html
+7ae2c0d8d6eb44e513dc87b7ebf992d975dfd9f5f8123b7e2c4e200b1519d254  audits/pillar2_audits_preview-summary.md
+5dec72d5083054beef3c6b2c58bcbba9b99533c4fd6e7bd15a4dabe488726f9a  blog/01_why_free_actions_dim6_reveal_the_geometry.md
+ef74a04097655bebfb1f424f0d478703ce00551454e37dccb54bb36f8a07aad2  blog/CantorSliceLift.mp4
+9aa19c013c78cf88bb84c6081b39090ed3d2460f917a76a85fb3e5bf91b7f4a2  blog/CharacterWheelCollapse.mp4
+ffb7af442f910676350ec92d58eb2ce59bc93a2d4a0d766bdadcc566d78d057e  blog/SheetPeelingBalls.mp4
+8f8fa3c73e8fdd823b32bde94f6d9b89d0d70d6df3a436c6ebdcd694d0a250a8  blog/VIDEO_PILOT_EP1_EP7.md
+529bab06a36707f8e7ac52f19eb9dbe6468d6962a065d771627026ab29d2dfa7  blog/part1_free_dim6_geometry-summary.html
+0fc90639dd61ee67e376a6d629570535d53a7305f24c711fe8ebfbcb6a8304f6  blog/part1_free_dim6_geometry-summary.md
+82051b5d6884e3d953d1360db8cbbb3557f89a9cc05b8433bc20c869776711ce  blog/part1_free_dim6_geometry.html
+50ffa9167302dd00c6c3af4d00c95c347626a8888a6317c1f835472c037046dd  blog/video_and_manim-summary.html
+f32a5398f2f31e6f4305a566cc0d672922086da795aebe85b7c7d8355af85a48  blog/video_and_manim-summary.md
+8ec3865b5e00f55ee8f469ead7e61d6f1049f4a51e0db5fce108d3e1edbca3d8  blog/video_character_wheel.html
+a689a712259fe60d0d82cb6f7fdbd30de9d593801bc120bc5069687bede1b0c6  blog/video_pilot.html
+d7737448be26358cf68ca6f31ee3c51cde9fa74a93996980de65286f1ef06cf6  blog/video_sheet_peeling.html
+4a93bdc1d65fe226f0c850df8be362c5ebb29e81b671fa2c66d1769aa65f0bd9  docs/AI_DISCLAIMER.md
+4c1eb268d9481caa77e2c6ccadcb88bc215d3e448e603536d85b2cda86e447cb  docs/LEAN4_LEARNING_ROADMAP.md
+0fe229fc83b0743859ce3b04f2e1ed10fbe19f479493820a49545339ff4581f3  docs/ai_disclaimer.html
+9e028394ed9f556b50d5be3d180f5a9db8fb9f26e01713b89c17195d5c06d748  docs/lean4_and_docs-summary.html
+d134b148ad63541d7d8cb64b8a268c37ae25f25aa15a2f7e647a54b81ae63501  docs/lean4_and_docs-summary.md
+799021d08fce66ec3fb2582667ee10cb3a8b2dbd7106a1c76a83e79f48675992  docs/lean4_roadmap.html
+be87f35ac4e6dce5f6f524e61949ae56dda0d5ae53dbf93d169ae8726d474643  docs/lean_spine_README.md
+4c014ec7c6c3f0a27f270007e4907de69ef4eef0b69282f59192b05c0bddc92d  docs/lean_spine_readme.html
+151c921fcc54364d2043f7d9339c39829fecdab328992f0b91dd98c19a42074e  docs/lean_study_README.md
+88774134ff3d6726adeba7945f8ded1c50c6a370a0200baaef2c8f8134504422  docs/lean_study_readme.html
+21f79c192a11dcb597d611e92b2ed6d40e68609163adaa9790986644e947d468  index.html
+56cc94108a60f23cd6862eb88c8f2089a49b6c63af405935c4d0438d3bfa1ab3  paper/FreeHS_Comparative_Monograph.pdf
+1530316a9c25f8fe2909c8059d712c1f0bd5023df21dac2dfaebd5487a334fb4  paper/FreeHS_Geometric_Reading_ArXiv.pdf
+0fb690276fc9cd2bfd732f64a6957de58f2d66a7c02877b4d7c9740aa2448e08  paper/arxiv_preprint-summary.html
+16b27c01440e35bfd456c03faa14ad4c69b686517e0aae5821f86c0e79a47dbc  paper/arxiv_preprint-summary.md
+ecd50f7cae76f358b855fb8172f89e1f15adb4b2628d6e0b0087aa8f83695782  paper/arxiv_preprint.html
+a62169c97f99d5dbb8967e4f9fa43330adb9fc988d35684617c656e4abb33ad2  paper/comparative_monograph-summary.html
+ea102227f6090a300fd963432d15931f48967bfe06c4a24af2b2ee234ecc5b26  paper/comparative_monograph-summary.md
+7726337bb22865cf487acdd220d381daea0c871c16b838995fcbb705384764ae  paper/comparative_monograph.html
+bdabc0982b1d34a4f4f4de5916405e3e6d00ea0eff1d88179941bc85e1f6b4d1  release_notes.html
+914da827873f70fc9c46dcb474f7ad20b29222df6fe88c50c34f5d11295c268d  rollup_summary.html
+ed336c73bb21a0ee7898417a6ae340c75d324c11af1aa5a19e83b34035a58b7d  seminar/Seminar1_Paths_and_Covering_Tower.pdf
+bbd1875f1a7bebf504f5362a535f3a81224459ee2368a5e839385511d28c83ed  seminar/Seminar4_Dual_Limits_Qi_Fourier_and_Gates.pdf
+96ed3714864fbdf782a6c910198e951c908fa671670d8909f8dc90ec8a19bdc2  seminar/seminar1.html
+cd37a92593505c11f43a9441406912ae59fc24bdd724abcfb8c1804d7016a9da  seminar/seminar4.html
+98c0e773b2071610025900b5719a268388d59e0ee2371a0aca9709ff98bbe8db  seminar/seminars_README.md
+24c78b7a759cb211c97ff260650673e78044b80ee3850d2906c23633d2cf1396  seminar/seminars_readme.html
+9cf88d820fd11eac9f7faef17e2e99ed99931f78b1ecc9a9770adff95e3dcf04  seminar/seminars_suite-summary.html
+f7cb2be7a1ba16e29610517ece8fa2dbadfb1e70b2a060b2f8293f708b387fd0  seminar/seminars_suite-summary.md
+1a561d412931a581bac5a096384606ba9817420929f5132f410bf67992ff4733  serve.py
+8ca0faff85b9c3a3bf2f333629b9c5bddc1f7785c01563943b3ffd75652038b8  social/distribution_kit.html
+f55cff1aa86cf9ed49426877c43ba1f56ea952f05bdcb2e6303de87418bcea85  social/medium_launch_article.html
+e139ba949a6ab0d27ef4575a1ebbf546ce5b1e5a3f6c75753bd92ff8d30f4fd6  social/medium_launch_article.md
+890a658422684c2f69a7d0e303b47d1681e4555ab4790dc15e1c818ccff6a209  social/social_posts_launch.md
+1a218208829478eaf5c88511a971be794a0faa400eceac1ef3f16d581fb537d4  social/substack_launch_article.html
+f57a45fecba72b327cc19ae1cbee8655fbf4d51997ac9a1fb37324d209f03342  social/substack_launch_article.md
+cd741e6fdf44245b6b9563c696a94c2c9c1aa374d8dc5cd63abd4f62706a3e67  v1.0-free-hs-launch-rollup-summary.md
+f63635a0ceeaa841b6467dab6c80fb251909c65d731c72bf820c6b228812598e  whiteboards/gallery.html
+fda868943df2b0d95efe858a18cbef9876b4e05bc88d61b7d128ebac36173159  whiteboards/wb00_hilberts5th_launch.jpg
+c544e861e3e3cab2f5f7bfadd9252509d42ae18bf50f76d3789bc464685abcfc  whiteboards/wb01_roadmap_comparing_paths.jpg
+84a64a8699d7fec28ccf9cc9b42d5d133cf1dd293652d8c2c812304084aa1f58  whiteboards/wb02_covering_tower_cantor_slice.jpg
+5c467721bfd01435bcdb3e83deb5cbe84241f0595cbd71922a81f313ee1300ac  whiteboards/wb05_witt_cobordism_3cylinders.jpg
+b065a74259a8fc4ed9bb1f1cb50cba42059915c5d86b85c2ece16c10d0b19e8a  whiteboards/wb07_three_line_qi_fourier_collision.jpg
+cbc463a7fe837af13488c643b92db22b9cb7c587aec7ab906df986b304a6b47d  whiteboards/wb08_six_gates_and_open_frontier.jpg
+dd335f42a91f4d482ced47f6e4b478145669430ce4548ff5e26811c7764bd1c1  whiteboards/whiteboards-pack-summary.html
+11721ec91b8682a293b660defb94c8ce3888267e8343944d982863548f5ce2eb  whiteboards/whiteboards-pack-summary.md
+--- verify listed files ---
+RELEASE_NOTES.md: OK
+announcement/ANNOUNCEMENT_2026_12_REPO_LAUNCH.md: OK
+announcement/launch_announcement-summary.html: OK
+announcement/launch_announcement-summary.md: OK
+announcement/launch_announcement.html: OK
+audits/SHERLOCK_AUDIT_INDEX.md: OK
+audits/audit_index_preview.html: OK
+audits/pillar2_audits_preview-summary.html: OK
+audits/pillar2_audits_preview-summary.md: OK
+blog/01_why_free_actions_dim6_reveal_the_geometry.md: OK
+blog/CantorSliceLift.mp4: OK
+blog/CharacterWheelCollapse.mp4: OK
+blog/SheetPeelingBalls.mp4: OK
+blog/VIDEO_PILOT_EP1_EP7.md: OK
+blog/part1_free_dim6_geometry-summary.html: OK
+blog/part1_free_dim6_geometry-summary.md: OK
+blog/part1_free_dim6_geometry.html: OK
+blog/video_and_manim-summary.html: OK
+blog/video_and_manim-summary.md: OK
+blog/video_character_wheel.html: OK
+blog/video_pilot.html: OK
+blog/video_sheet_peeling.html: OK
+docs/AI_DISCLAIMER.md: OK
+docs/LEAN4_LEARNING_ROADMAP.md: OK
+docs/ai_disclaimer.html: OK
+docs/lean4_and_docs-summary.html: OK
+docs/lean4_and_docs-summary.md: OK
+docs/lean4_roadmap.html: OK
+docs/lean_spine_README.md: OK
+docs/lean_spine_readme.html: OK
+docs/lean_study_README.md: OK
+docs/lean_study_readme.html: OK
+index.html: OK
+paper/FreeHS_Comparative_Monograph.pdf: OK
+paper/FreeHS_Geometric_Reading_ArXiv.pdf: OK
+paper/arxiv_preprint-summary.html: OK
+paper/arxiv_preprint-summary.md: OK
+paper/arxiv_preprint.html: OK
+paper/comparative_monograph-summary.html: OK
+paper/comparative_monograph-summary.md: OK
+paper/comparative_monograph.html: OK
+release_notes.html: OK
+rollup_summary.html: OK
+seminar/Seminar1_Paths_and_Covering_Tower.pdf: OK
+seminar/Seminar4_Dual_Limits_Qi_Fourier_and_Gates.pdf: OK
+seminar/seminar1.html: OK
+seminar/seminar4.html: OK
+seminar/seminars_README.md: OK
+seminar/seminars_readme.html: OK
+seminar/seminars_suite-summary.html: OK
+seminar/seminars_suite-summary.md: OK
+serve.py: OK
+social/distribution_kit.html: OK
+social/medium_launch_article.html: OK
+social/medium_launch_article.md: OK
+social/social_posts_launch.md: OK
+social/substack_launch_article.html: OK
+social/substack_launch_article.md: OK
+v1.0-free-hs-launch-rollup-summary.md: OK
+whiteboards/gallery.html: OK
+whiteboards/wb00_hilberts5th_launch.jpg: OK
+whiteboards/wb01_roadmap_comparing_paths.jpg: OK
+whiteboards/wb02_covering_tower_cantor_slice.jpg: OK
+whiteboards/wb05_witt_cobordism_3cylinders.jpg: OK
+whiteboards/wb07_three_line_qi_fourier_collision.jpg: OK
+whiteboards/wb08_six_gates_and_open_frontier.jpg: OK
+whiteboards/whiteboards-pack-summary.html: OK
+whiteboards/whiteboards-pack-summary.md: OK
+=== Whiteboards ===
+       6
+       6
+=== Social char counts ===
+blockquote_lines=47
+  q0: 191 chars
+  q1: 130 chars
+  q2: 76 chars
+  q3: 74 chars
+  q4: 104 chars
+  q5: 19 chars
+  q6: 57 chars
+  q7: 64 chars
+  q8: 63 chars
+  q9: 56 chars
+  q10: 179 chars
+  q11: 157 chars
+section['# First-Target Social Distribution Kit (`v1.0-free-hs-launch'] chars=640
+section['1. X (Twitter) Launch Thread (6 Posts)'] chars=3357
+section['2. LinkedIn Launch Post'] chars=2932
+section['3. Mathstodon / Bluesky (`#mathsky`) First-Target Note'] chars=994
+=== Portal honesty snippet ===
+60:  <p>Stripping away spectral sequences, Karoubi completion, and cyclotomic polynomials on the cleaner <strong>free high-dimensional case (N &ge; 6)</strong> — with 30-second summaries, zero-<code>sorry</code> Lean 4 checks, whiteboards, seminars, and Manim animations.</p>
+72:    <p><strong>Everything is developed in the open on GitHub:</strong> <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener"><code>https://github.com/ajjcoppola/hilberts-5th-oai</code></a>. Every page separates our work into <strong>three strict buckets</strong>: (1) unconditional proofs of the 5 geometric/algebraic moves checked in our 2-second Lean 4 skeleton (<code>free-hs/lean-spine/</code>, <code>0 sorry</code>); (2) one explicitly isolated classical controlled-surgery dependency, <strong>Interface 7.1 (<code>GeomPoincareTailSpec</code>)</strong>, not formalized in <code>lean-spine/</code> and cross-mapped to Ranicki / Carlsson–Pedersen / Dabrowski; and (3) Open Frontiers O1–O2.</p>
+76:      <a class="btn" href="https://github.com/ajjcoppola/hilberts-5th-oai/issues" target="_blank" rel="noopener">Open an Issue / Critique Interface 7.1 &nearr;</a>
+85:    <p>Scan any item in 30 seconds via its Summary button, or open the full blog essay, PDF paper, seminar deck, whiteboard, or 1080p60 Manim clip right inside this static portal.</p>
+102:      <p>Walkthrough of the 5 geometric moves, why linear C<sub>p</sub> on &#8450;P<sup>2</sup> proves freeness is essential in dim 4, plus shot lists and rendered 1080p60 Manim clips.</p>
+106:      <a class="btn amber" href="blog/video_character_wheel.html">Watch 3-Line Fourier Clip</a>
+115:      <p>Primary formal expository preprint: covering tower, 2-mode lens pullback, ball-by-ball sheet-peeling, 3-cylinder 4&times;2 Lagrangian (&sigma; = +2), and 3-line Q<sub>i</sub>-Fourier collision (4 &#8740; 2), explicitly conditional on Interface 7.1.</p>
+143:      <p>Four modular 50-minute decks (Reveal.js + PDFs + word-for-word scripts) plus 6 rendered 1080p60 Manim animations.</p>
+181:      <p><strong>Following next:</strong> Spotlight release of our Sherlock-mode reverse-verification ledgers, Menger sponge stress tests, and the section-by-section audit addendum mapping Alex Dabrowski's 49-page <code>tail_signatures_expanded.pdf</code> directly onto Interface 7.1.</p>
+189:      <p><strong>Coming releases:</strong> Five follow-up essays unpacking lens pullbacks, ball-by-ball peeling, 3 cylinders, the 3-line Fourier collision, and Lean 4 for topologists — paired with 12–15 min whiteboard + Manim YouTube episodes, a permanent Zenodo DOI, and arXiv <code>math.GT</code> submission.</p>
+195:      <h3>Geometric Cobordism for Interface 7.1 &amp; Mathlib</h3>
+=== release_gate ===
+=== summaries ===
+01_launch_announcement-summary.md
+02_blog_part1-summary.md
+03_arxiv_preprint-summary.md
+04_comparative_monograph-summary.md
+05_lean4_and_docs-summary.md
+06_seminars_suite-summary.md
+07_whiteboards_pack-summary.md
+08_video_and_manim-summary.md
+09_pillar2_audits_preview-summary.md

@@ -42,6 +42,42 @@ for f in \
 done
 ok "Honesty-boundary & Unicode-math lint green"
 
+# 2b. Forbid attributing Haar / Fourier–Haar pullback to lean-spine machine-checks
+python3 - <<'PY' || fail "Lean/Haar Bucket-1 overclaim lint"
+from pathlib import Path
+import re
+files = [
+    Path("README.md"),
+    Path("blog/ANNOUNCEMENT_2026_12_REPO_LAUNCH.md"),
+    Path("blog/distribution/substack_launch_article.md"),
+    Path("blog/distribution/medium_launch_article.md"),
+    Path("blog/VIDEO_PILOT_EP1_EP7.md"),
+]
+# Historical overclaim: "machine-checked … Fourier–Haar pullback onto" as a positive Lean claim.
+# Allow explicit negations ("Not machine-checked", "not formalized", "not Lean-checked").
+pat = re.compile(
+    r"machine-checked.{0,500}Fourier[–-]Haar pullback onto",
+    re.IGNORECASE | re.DOTALL,
+)
+neg = re.compile(
+    r"(?i)(not\s+machine-checked|not\s+formalized|not\s+Lean-checked|"
+    r"\*\*Not\*\*\s+machine-checked|\*Not\*\s+Lean-checked)"
+)
+bad = []
+for f in files:
+    text = f.read_text()
+    for m in pat.finditer(text):
+        window = m.group(0)
+        if neg.search(window):
+            continue
+        bad.append(f"{f}: positive Haar/pullback attribution inside machine-checked window")
+if bad:
+    print("LEAN/HAAR OVERCLAIM:", *bad, sep="\n  ", flush=True)
+    raise SystemExit(1)
+print("Lean/Haar Bucket-1 overclaim lint clean")
+PY
+ok "Lean/Haar Bucket-1 overclaim lint green"
+
 # 3. Lean 4 verification (lean-spine + lean-study, zero sorry)
 if command -v lake >/dev/null 2>&1; then
   SPINE_OUT="$(cd "$ROOT/free-hs/lean-spine" && lake build 2>&1)" || fail "free-hs/lean-spine lake build"

@@ -1,0 +1,17 @@
+=== hilberts-5th-oai v1.0-free-hs-launch release gate ===
+OK: Stale-path hygiene clean across user-facing docs
+OK: Honesty-boundary & Unicode-math lint green
+Lean/Haar Bucket-1 overclaim lint clean
+OK: Lean/Haar Bucket-1 overclaim lint green
+OK: free-hs/lean-spine lake build (0 sorry)
+OK: free-hs/lean-study Solutions lake build (0 sorry)
+OK: All 3 Python numerical verification scripts passed
+Built /Users/ajjc/proj/Hilberts-5th-OAI/releases/v1.0-free-hs-launch (68 hashed artifacts + checksums.html)
+OK: Built releases/v1.0-free-hs-launch/
+Verified 32 HTML pages: 0 broken local href/src links
+OK: HTML link & media integrity check passed
+OK: SHA256SUMS.txt verified cleanly
+Staged preview-free-hs-v1/ (32 HTML pages with noindex, reviewer_banner=True)
+Dry run complete; not pushing.
+OK: GitHub Pages preview dry-run green
+=== hilberts-5th-oai release gate GREEN ===
