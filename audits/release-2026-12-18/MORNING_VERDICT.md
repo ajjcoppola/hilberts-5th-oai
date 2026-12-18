@@ -39,8 +39,8 @@
 | Role | SHA (fill after blocker commit) |
 |---|---|
 | Audit baseline | `ffee2921614e7223f74ba5100592ee0a8f34ccdc` |
-| Blocker fixes | _(see following commit)_ |
-| Pass 5 verdict addendum | _(same or follow-up)_ |
+| Blocker fixes |  |
+| Pass 5 verdict addendum |  |
 
 ## Evidence index
 
