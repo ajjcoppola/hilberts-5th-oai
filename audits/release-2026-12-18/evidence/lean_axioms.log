@@ -1,0 +1,17 @@
+'GeomFreeHS.no_free_padic_manifold_action' depends on axioms: [propext, Quot.sound]
+'GeomFreeHS.yangPatchData_nonempty' does not depend on any axioms
+'GeomFreeHS.pow_prime_dvd_signature_of_Qi_restriction' depends on axioms: [propext, Quot.sound]
+'GeomFreeHS.sheet_peeling_nilpotent' does not depend on any axioms
+'GeomFreeHS.off_Qi_trace_eq_zero' depends on axioms: [propext, Quot.sound]
+'GeomFreeHS.finite_stage_collision' depends on axioms: [propext]
+/tmp/print_axioms2.lean:8:14: error: unknown constant 'GeomFreeHS.B_tot_iota_zero'
+'GeomFreeHS.not_pow_lensExponent_dvd_two' depends on axioms: [propext, Quot.sound]
+/tmp/print_axioms2.lean:10:14: error: unknown constant 'GeomFreeHS.mem_orthogonal_iff_mem_range_iota'
+'GeomFreeHS.no_free_padic_manifold_action' depends on axioms: [propext, Quot.sound]
+'GeomFreeHS.pow_prime_dvd_signature_of_Qi_restriction' depends on axioms: [propext, Quot.sound]
+'GeomFreeHS.finite_stage_collision' depends on axioms: [propext]
+'GeomFreeHS.not_pow_lensExponent_dvd_two' depends on axioms: [propext, Quot.sound]
+/tmp/print_axioms3.lean:6:7: error: unknown identifier 'GeomFreeHS.ThreeCylinder'
+'GeomFreeHS.SplitReflectionData.B_tot_iota_zero' does not depend on any axioms
+'GeomFreeHS.SplitReflectionData.mem_orthogonal_iff_mem_range_iota' does not depend on any axioms
+'GeomFreeHS.SplitReflectionData.reflOp_involutive' does not depend on any axioms

@@ -1,0 +1,28 @@
+=== RUN free-hs/checks/verify_subcover_avg.py ===
+[OK] Telescoping identity p=3, a=3, k=1: prod Phi == sum_{c=0}^{2} t^{c*9}, eval(1)=3.
+[OK] Q_i-Fourier restriction p=3, a=3, k=1 (|G|=27, |Q_i|=9): m_j constant on 9 fibers of size 3; sigma=-18 = 3*-6.
+[OK] Telescoping identity p=5, a=2, k=1: prod Phi == sum_{c=0}^{4} t^{c*5}, eval(1)=5.
+[OK] Q_i-Fourier restriction p=5, a=2, k=1 (|G|=25, |Q_i|=5): m_j constant on 5 fibers of size 5; sigma=-25 = 5*-5.
+[OK] Telescoping identity p=2, a=4, k=2: prod Phi == sum_{c=0}^{3} t^{c*4}, eval(1)=4.
+[OK] Q_i-Fourier restriction p=2, a=4, k=2 (|G|=16, |Q_i|=4): m_j constant on 4 fibers of size 4; sigma=-20 = 4*-5.
+[OK] Telescoping identity p=2, a=3, k=2: prod Phi == sum_{c=0}^{3} t^{c*2}, eval(1)=4.
+[OK] Q_i-Fourier restriction p=2, a=3, k=2 (|G|=8, |Q_i|=2): m_j constant on 2 fibers of size 4; sigma=8 = 4*2.
+[OK] Telescoping identity p=7, a=2, k=1: prod Phi == sum_{c=0}^{6} t^{c*7}, eval(1)=7.
+[OK] Q_i-Fourier restriction p=7, a=2, k=1 (|G|=49, |Q_i|=7): m_j constant on 7 fibers of size 7; sigma=105 = 7*15.
+ALL DEPTH-4 DUAL INVERSE LIMIT & Q_i-SUBCOVER CHECKS PASSED.
+=== RUN free-hs/checks/verify_transfer.py ===
+[OK] p=3, k=1, a=3 (|G|=27, |C_{p^k}|=3): chi_nu = 0 on Q_i (9 elts), chi_nu = 3 off Q_i (18 elts); kills Sign(g^{p^r}) for all 0 <= r < 1.
+[OK] p=5, k=1, a=2 (|G|=25, |C_{p^k}|=5): chi_nu = 0 on Q_i (5 elts), chi_nu = 5 off Q_i (20 elts); kills Sign(g^{p^r}) for all 0 <= r < 1.
+[OK] p=2, k=2, a=4 (|G|=16, |C_{p^k}|=4): chi_nu = 0 on Q_i (4 elts), chi_nu = 4 off Q_i (12 elts); kills Sign(g^{p^r}) for all 0 <= r < 2.
+[OK] p=7, k=1, a=2 (|G|=49, |C_{p^k}|=7): chi_nu = 0 on Q_i (7 elts), chi_nu = 7 off Q_i (42 elts); kills Sign(g^{p^r}) for all 0 <= r < 1.
+[OK] s=2 ball-peeling filtration: nu^2 == 0 verified on random graded-vanishing operator.
+[OK] s=4 ball-peeling filtration: nu^4 == 0 verified on random graded-vanishing operator.
+[OK] s=6 ball-peeling filtration: nu^6 == 0 verified on random graded-vanishing operator.
+ALL DEPTH-2 TRANSFER & SHEET-PEELING CHECKS PASSED.
+=== RUN free-hs/checks/verify_witt_geometry.py ===
+[OK] q=3 sheets, base sig=1: sig(B)+sig(B*J) = 3+-1 = 2 = 2*1; B_tot metabolic (sig=0); 3-piece cylinder decomposition verified.
+[OK] q=4 sheets, base sig=1: sig(B)+sig(B*J) = 4+-2 = 2 = 2*1; B_tot metabolic (sig=0); 3-piece cylinder decomposition verified.
+[OK] q=5 sheets, base sig=1: sig(B)+sig(B*J) = 5+-3 = 2 = 2*1; B_tot metabolic (sig=0); 3-piece cylinder decomposition verified.
+[OK] q=9 sheets, base sig=1: sig(B)+sig(B*J) = 9+-7 = 2 = 2*1; B_tot metabolic (sig=0); 3-piece cylinder decomposition verified.
+[OK] Atiyah-Singer defect balance = +1.00000000000 on CP^2 with linear C_p action for p=3,5,7,11,13.
+ALL DEPTH-3 WITT COBORDISM & 4x2 LAGRANGIAN CHECKS PASSED.
