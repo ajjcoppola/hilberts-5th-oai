@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading the 2026 Hilbert–Smith Proofs as a Geometric Topologist — Hilbert–Smith Free-HS (v1.0-free-hs-launch)</title><style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #102A43; background: #F8FAFC; margin: 0; line-height: 1.65; }
+header { background: linear-gradient(135deg, #0B192C 0%, #102A43 100%); color: #fff; padding: 2.2rem 1.5rem; border-bottom: 4px solid #0E7C7B; }
+header .wrap { max-width: 1080px; margin: 0 auto; }
+header h1 { margin: 0 0 0.4rem 0; font-size: 1.9rem; }
+header p { margin: 0; color: #CBD5E1; font-size: 1.02rem; }
+main { max-width: 1080px; margin: 2rem auto; padding: 0 1.5rem 3rem 1.5rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; margin: 1.2rem 0 2rem 0; }
+.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.15rem 1.25rem; box-shadow: 0 2px 8px rgba(16,42,67,0.05); }
+.card h3 { margin: 0 0 0.4rem 0; font-size: 1.08rem; color: #102A43; }
+.card p { margin: 0.3rem 0 0.7rem 0; font-size: 0.92rem; color: #334E68; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; background: #E6FFFA; color: #0E7C7B; margin-bottom: 0.45rem; }
+.tag.deferred { background: #FEF3C7; color: #B45309; }
+.btn { display: inline-block; font-size: 0.85rem; font-weight: 600; color: #fff; background: #0E7C7B; padding: 0.36rem 0.72rem; border-radius: 7px; text-decoration: none; margin: 0.2rem 0.3rem 0.2rem 0; }
+.btn.sec { background: #102A43; }
+.btn.amber { background: #D97706; }
+.btn.gh { background: #24292F; border: 1px solid #64748B; }
+.btn.gh:hover { background: #334155; }
+.btn:hover { filter: brightness(1.08); }
+article { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 2rem 2.2rem; box-shadow: 0 2px 10px rgba(16,42,67,0.05); }
+img.hero { width: 100%; border-radius: 10px; border: 1px solid #CBD5E1; margin: 1rem 0; }
+video { width: 100%; border-radius: 10px; border: 1px solid #1E293B; background: #0B192C; margin: 0.8rem 0; }
+table { width: 100%; border-collapse: collapse; margin: 1.1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid #CBD5E1; padding: 0.5rem 0.65rem; text-align: left; }
+th { background: #102A43; color: #fff; }
+tr:nth-child(even) { background: #F8FAFC; }
+pre { background: #0F172A; color: #E2E8F0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+code { background: #EEF2F6; color: #0F172A; padding: 0.1rem 0.32rem; border-radius: 4px; font-size: 0.88em; }
+pre code { background: transparent; color: inherit; padding: 0; }
+blockquote { border-left: 4px solid #0E7C7B; background: #F0FDFA; margin: 1rem 0; padding: 0.65rem 1rem; color: #134E4A; border-radius: 0 8px 8px 0; }
+nav.top { margin-bottom: 1.2rem; font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+nav.top a { color: #0E7C7B; font-weight: 600; text-decoration: none; }
+.banner { background: #0e7c7b; color: #fff; padding: .35rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 700; display: inline-block; margin-bottom: .6rem; }
+.banner.oss { background: #1E293B; border: 1px solid #38BDF8; color: #E0F2FE; margin-left: .45rem; }
+.hero-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.callout-oss { background: linear-gradient(135deg, #F0FDFA 0%, #EFF6FF 100%); border: 2px solid #0E7C7B; border-radius: 12px; padding: 1.25rem 1.4rem; margin: 0 0 1.8rem 0; }
+.callout-oss h2 { margin: 0 0 .45rem 0; font-size: 1.22rem; color: #0F172A; }
+.callout-oss p { margin: .35rem 0; color: #1E293B; font-size: .95rem; }
+.section-pill { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .22rem .7rem; border-radius: 999px; margin-bottom: .35rem; }
+.pill-today { background: #DCFCE7; color: #166534; }
+.pill-future { background: #FEF3C7; color: #92400E; }
+.part-head { border-bottom: 2px solid #CBD5E1; padding-bottom: .5rem; margin: 2.1rem 0 1.1rem 0; }
+.part-head h2 { margin: .15rem 0 .25rem 0; font-size: 1.45rem; color: #0F172A; }
+.part-head p { margin: 0; color: #475569; font-size: .95rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.1rem; margin: .9rem 0 1.6rem 0; }
+.pdf-frame { width: 100%; height: 78vh; min-height: 620px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; }
+.wb-thumb { width: 100%; border-radius: 8px; border: 1px solid #CBD5E1; margin: .6rem 0; display: block; }
+.wave-card { border-top: 4px solid #D97706; background: #FFFBEB; }
+.wave-card h3 { color: #78350F; }
+.oss-strip { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="banner">OPEN SOURCE ON GITHUB · v1.0-free-hs-launch</span>
+  <h1>Reading the 2026 Hilbert–Smith Proofs as a Geometric Topologist</h1>
+  <p>Reorganized Open Repository Launch (Pillar 1 + Blog + Docs Today; Pillar 2 Audits &amp; 2027 Series Following)</p>
+</div></header>
+<main>
+<nav class="top"><a href="../index.html">&larr; Back to Launch Summary Portal (v1.0-free-hs-launch)</a> <a href="launch_announcement-summary.html">30-Sec Summary</a> <a href="../social/substack_launch_article.html">Substack Edition</a> <a href="ANNOUNCEMENT_2026_12_REPO_LAUNCH.md">Download Raw Markdown</a> <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">GitHub Repo &nearr;</a></nav>
+<article><img class="hero" src="../whiteboards/wb00_hilberts5th_launch.jpg" alt="Reading the 2026 Hilbert–Smith Proofs as a Geometric Topologist"/><h3>Featured 1080p60 Manim Preview — The 3-Line Q_i Character Wheel Collapse (4 nmid 2)</h3><video controls preload="metadata" src="../blog/CharacterWheelCollapse.mp4"></video><h1>Reading the 2026 Hilbert–Smith Proofs as a Geometric Topologist: An Open Repository and Our 2027 Series</h1>
+<p>Two preprints appeared this fall claiming a proof of the Hilbert–Smith conjecture in every finite dimension: one from OpenAI in September, and one from Alex Dabrowski in October, accompanied by a large Lean 4 formalization.</p>
+<p>If you grew up in geometric topology, your first reaction to both papers is a mix of excitement and fog. The conjecture itself is concrete. Take a connected finite-dimensional manifold and ask whether the <em>p</em>-adic integers, that compact Cantor-set group built as an inverse limit of finite cyclic groups, can act on it continuously and faithfully. Classic theorems of Newman and Montgomery–Zippin say that ruling out the <em>p</em>-adic integers settles Hilbert&#x27;s fifth problem for group actions. Yet both 2026 arguments live deep inside derived sheaf categories, controlled algebraic <em>L</em>-theory, and asymptotic completions where the underlying manifold is hard to see.</p>
+<p>I have reorganized my public repository at <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">github.com/ajjcoppola/hilberts-5th-oai</a> around a single question: what does the core mechanism of these 2026 proofs look like when you strip away every piece of algebra you can and look at it with geometric eyes?</p>
+<p>To make that question tractable, I narrowed my focus on purpose to the cleaner, easier subproblem: <strong>free</strong> actions of the <em>p</em>-adic integers on topological manifolds of dimension six and higher. Restricting to free actions removes fixed-point strata, and staying in dimension six and above keeps us away from four-dimensional surgery anomalies. That lets covering towers, lens spaces, ball-by-ball excision, cylinder cobordisms, and discrete Fourier sums sit in plain view.</p>
+<hr/>
+<h2>What Is in the Repository</h2>
+<p>The repository on <code>main</code> now rests on two pillars, with my earlier homology-manifold explorations collapsed neatly into an <code>archive/</code> folder (and preserved on frozen branch <code>archive/legacy-hm6</code> and annotated <code>archive/*</code> tags) so visitors do not have to wade through old drafts.</p>
+<h3>Pillar 1: A Geometric Reading of the Free Case ($N \ge 6$)</h3>
+<p>The <a href="https://github.com/ajjcoppola/hilberts-5th-oai/tree/main/free-hs" target="_blank" rel="noopener"><code>free-hs/</code></a> directory holds the expository and verification work on the free high-dimensional case:</p>
+<ul>
+<li><strong>Formal Expository Preprint (18 pages, 10 whiteboard figures):</strong> <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/arxiv/main.pdf" target="_blank" rel="noopener"><em>A Geometric Reading of the Free p-Adic Manifold Exclusion ($N \ge 6$)</em></a> — traces the path from Yang&#x27;s dimension obstruction on the orbit space, through a two-mode Fourier–Haar pullback to a smooth lens space, ball-by-ball sheet-peeling over finitely many geodesic balls, a three-cylinder cobordism that avoids Karoubi idempotent completion, and a three-line Fourier divisibility argument that collides with signature $+2$ at a single finite stage (using exponent $k = 2$ at $p = 2$, where $4 \nmid 2$).</li>
+<li><strong>Companion Comparative Monograph:</strong> <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/paper/main.pdf" target="_blank" rel="noopener"><em>Comparative Exposition, Counterexample Gates, and Seminar Suite</em></a> — places this geometric reading beside Yang (1960), Pardon&#x27;s three-manifold theorem (2013), OpenAI (2026), and Dabrowski (2026), and walks through the counterexamples that keep honest proofs on the rails (the Menger compactum $\mu^N$ and the linear $C_p$-rotation on $\mathbb{CP}^2$ with three isolated fixed points).</li>
+<li><strong>Lean 4 Algebraic Skeleton, Learning Workbook, and Seminars:</strong> A zero-dependency Lean 4.16.0 verification skeleton (<a href="https://github.com/ajjcoppola/hilberts-5th-oai/tree/main/free-hs/lean-spine" target="_blank" rel="noopener"><code>free-hs/lean-spine/</code></a>) that compiles in two seconds with zero <code>sorry</code>s, a hands-on Lean 4 workbook (<a href="https://github.com/ajjcoppola/hilberts-5th-oai/tree/main/free-hs/lean-study" target="_blank" rel="noopener"><code>free-hs/lean-study/</code></a>) and <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/docs/LEAN4_LEARNING_ROADMAP.md" target="_blank" rel="noopener">three-rung learning roadmap</a> for topologists learning to read Lean proofs, three standalone Python numerical checks, four Reveal.js seminar slide decks with speaker scripts, and six 1080p60 Manim animations.</li>
+</ul>
+<h3>Pillar 2: Independent Audits of the 2026 Preprints</h3>
+<p>The <a href="https://github.com/ajjcoppola/hilberts-5th-oai/tree/main/audits" target="_blank" rel="noopener"><code>audits/</code></a> directory collects my reverse-verification ledgers for both 2026 proofs, indexed side by side in <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/audits/SHERLOCK_AUDIT_INDEX.md" target="_blank" rel="noopener"><code>SHERLOCK_AUDIT_INDEX.md</code></a>:</p>
+<ul>
+<li><strong>OpenAI Preprint Audit (September 2026):</strong> <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/audits/openai-2026-09/Hilbert_Smith_Audit.pdf" target="_blank" rel="noopener"><code>Hilbert_Smith_Audit.pdf</code></a> together with the lemma dependency ledger and Menger sponge stress test.</li>
+<li><strong>Alex Dabrowski Preprint Audit (October 2026) and Expanded Addendum:</strong> <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/audits/dabrowski-2026-10/docs/Dabrowski_HS_Audit.pdf" target="_blank" rel="noopener"><code>Dabrowski_HS_Audit.pdf</code></a>, plus a new section-by-section audit addendum (<a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/audits/dabrowski-2026-10/TAIL_SIGNATURES_EXPANDED_AUDIT_ADDENDUM.md" target="_blank" rel="noopener"><code>TAIL_SIGNATURES_EXPANDED_AUDIT_ADDENDUM.md</code></a>) examining Alex Dabrowski&#x27;s 49-page expanded exposition <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/audits/dabrowski-2026-10/tail_signatures_expanded.pdf" target="_blank" rel="noopener"><code>tail_signatures_expanded.pdf</code></a> (from <a href="https://github.com/adbrw/HS_proof" target="_blank" rel="noopener"><code>adbrw/HS_proof</code></a>). Alex kindly pointed me to that expanded text when we corresponded; he has moved out of academia into full-time engineering and cannot collaborate on the project, so the work in this repository is entirely my own responsibility.</li>
+</ul>
+<hr/>
+<h2>The Honesty Section</h2>
+<p>I am not claiming a standalone classical proof of the Hilbert–Smith conjecture, and I am not claiming to have formalized manifold topology in Lean. Every page in this repository separates what we have into three strict buckets.</p>
+<p>First, what is proved unconditionally as algebraic lemmas and machine-checked in <a href="https://github.com/ajjcoppola/hilberts-5th-oai/tree/main/free-hs/lean-spine" target="_blank" rel="noopener"><code>free-hs/lean-spine/</code></a> (zero <code>sorry</code>, standard axioms only): the abstract covering-tower / Yang-patch modus tollens schema (<code>YangPatchData</code>, with a non-vacuity witness — Lean assumes Yang&#x27;s dimension equality as a hypothesis field), ball-by-ball filtration nilpotence $\nu_k^s = 0$ and off-$Q_i$ character-trace vanishing, the equivariant reflection $J = 2E - 1$ with its explicit three-cylinder $4 \times 2$ free-module Lagrangian giving signature $+2$, the three-line $Q_i$-subcover Fourier divisibility proof, and the finite-stage collision ($p \nmid 2$ for odd primes; $4 \nmid 2$ at $p = 2$). The two-mode Fourier–Haar pullback onto $S^{2M-1} \to L^{2M-1}(p^k)$, Haar integration, Edwards–Kirby isotopies, and well-definedness of $\operatorname{Sign}_{G_i}$ are <strong>not</strong> formalized in <code>lean-spine/</code> (see that directory&#x27;s README and Interface 7.1 below).</p>
+<p>Second, what is isolated as an explicit classical interface: <strong>Interface 7.1 (<code>GeomPoincareTailSpec</code>)</strong>. Extracting finite-dimensional rational symmetric $G_i$-forms along shrinking triangulations of $S^N \times \mathbb{CP}^2$ and showing that the equivariant signature descends to a well-defined additive homomorphism on the controlled Witt group over $L^{2M-1}(p^k)$ is <strong>not</strong> reproved in our preprint and is <strong>not</strong> formalized in <code>free-hs/lean-spine/</code>. In our addendum on <code>tail_signatures_expanded.pdf</code>, we map Interface 7.1 directly onto the controlled <em>L</em>-theory engine of Ranicki, Carlsson–Pedersen, and Dabrowski so a reader can see the exact seam where geometric topology hands off to controlled chain algebra.</p>
+<p>Third, what remains open: replacing that shrinking-mesh chain extraction with a direct high-dimensional geometric cobordism construction over the lens space, and building a genuine Mathlib formalization of Interface 7.1 before extending the geometric picture beyond free actions.</p>
+<hr/>
+<h2>Coming in the New Year: Weaving Blogs, Videos, Seminars, and Paper Reviews</h2>
+<p>William Thurston wrote that the real product of mathematics is human understanding. A 239-module Lean proof can certify that an argument has no formal gaps, and a dense research preprint can record the theorems, yet neither one automatically puts the picture inside a working mathematician&#x27;s head.</p>
+<p>Starting in the new year, I plan to weave four formats together around this single goal of human understanding for the free case of the OpenAI and Alex Dabrowski proofs:</p>
+<ul>
+<li><strong>Substack &amp; Medium Essay Series:</strong> A six-part series unpacking one geometric idea at a time—starting from <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/blog/01_why_free_actions_dim6_reveal_the_geometry.md" target="_blank" rel="noopener">Part 1</a>, already drafted in the repository—covering covering towers and the Menger wall, Gaussian-bump lens pullbacks, ball-by-ball sheet-peeling, three-cylinder cobordisms, the three-line Fourier collision, and learning Lean 4 as a geometric topologist.</li>
+<li><strong>YouTube Video Channel &amp; Seminar Walkthroughs:</strong> Short, focused 12-to-15-minute episodes built from our four seminar decks, zoomed 300-DPI whiteboards, and broadcast Manim animations (starting with pilot episodes on the five paths to Hilbert–Smith and the three-line Fourier collapse, scripted in <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/blog/VIDEO_PILOT_EP1_EP7.md" target="_blank" rel="noopener"><code>VIDEO_PILOT_EP1_EP7.md</code></a>).</li>
+<li><strong>Open Paper Reviews &amp; Continuous Development:</strong> Live walkthroughs and public reviews of both OpenAI&#x27;s preprint and Alex Dabrowski&#x27;s <code>HSproof.pdf</code>, <code>tail_signatures_expanded.pdf</code>, and <code>HSFormal</code> Lean modules—inviting critiques, corrections, and better geometric simplifications directly through the open-source repository.</li>
+</ul>
+<p>Everything is being developed continuously in the open at <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">github.com/ajjcoppola/hilberts-5th-oai</a>. Every new essay, video, seminar deck, and paper release will be published on my Substack and YouTube channel and announced across Medium, X, and LinkedIn (along with mathematical community channels as the papers mature).</p>
+<p>If you spot a sharper geometric argument for Interface 7.1, a cleaner Lean proof for our workbook, or an error in our audits, open an issue or write to me at <code>ajjcoppola@gmail.com</code>.</p>
+<hr/>
+<p><em>Author: Alan J. Coppola, with Ajjax (AI research tools from Grok, Anthropic, Google, and OpenAI inside Cursor / Grok Build) assisting with exposition drafting, diagram code, numerical scripts, and Lean 4 skeleton verification under my mathematical direction. Errors remain mine. See <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/docs/AI_DISCLAIMER.md" target="_blank" rel="noopener"><code>docs/AI_DISCLAIMER.md</code></a>.</em></p></article>
+</main></body></html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHA-256 Checksums — Hilbert–Smith Free-HS (v1.0-free-hs-launch)</title><style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #102A43; background: #F8FAFC; margin: 0; line-height: 1.65; }
+header { background: linear-gradient(135deg, #0B192C 0%, #102A43 100%); color: #fff; padding: 2.2rem 1.5rem; border-bottom: 4px solid #0E7C7B; }
+header .wrap { max-width: 1080px; margin: 0 auto; }
+header h1 { margin: 0 0 0.4rem 0; font-size: 1.9rem; }
+header p { margin: 0; color: #CBD5E1; font-size: 1.02rem; }
+main { max-width: 1080px; margin: 2rem auto; padding: 0 1.5rem 3rem 1.5rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; margin: 1.2rem 0 2rem 0; }
+.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.15rem 1.25rem; box-shadow: 0 2px 8px rgba(16,42,67,0.05); }
+.card h3 { margin: 0 0 0.4rem 0; font-size: 1.08rem; color: #102A43; }
+.card p { margin: 0.3rem 0 0.7rem 0; font-size: 0.92rem; color: #334E68; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; background: #E6FFFA; color: #0E7C7B; margin-bottom: 0.45rem; }
+.tag.deferred { background: #FEF3C7; color: #B45309; }
+.btn { display: inline-block; font-size: 0.85rem; font-weight: 600; color: #fff; background: #0E7C7B; padding: 0.36rem 0.72rem; border-radius: 7px; text-decoration: none; margin: 0.2rem 0.3rem 0.2rem 0; }
+.btn.sec { background: #102A43; }
+.btn.amber { background: #D97706; }
+.btn.gh { background: #24292F; border: 1px solid #64748B; }
+.btn.gh:hover { background: #334155; }
+.btn:hover { filter: brightness(1.08); }
+article { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 2rem 2.2rem; box-shadow: 0 2px 10px rgba(16,42,67,0.05); }
+img.hero { width: 100%; border-radius: 10px; border: 1px solid #CBD5E1; margin: 1rem 0; }
+video { width: 100%; border-radius: 10px; border: 1px solid #1E293B; background: #0B192C; margin: 0.8rem 0; }
+table { width: 100%; border-collapse: collapse; margin: 1.1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid #CBD5E1; padding: 0.5rem 0.65rem; text-align: left; }
+th { background: #102A43; color: #fff; }
+tr:nth-child(even) { background: #F8FAFC; }
+pre { background: #0F172A; color: #E2E8F0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+code { background: #EEF2F6; color: #0F172A; padding: 0.1rem 0.32rem; border-radius: 4px; font-size: 0.88em; }
+pre code { background: transparent; color: inherit; padding: 0; }
+blockquote { border-left: 4px solid #0E7C7B; background: #F0FDFA; margin: 1rem 0; padding: 0.65rem 1rem; color: #134E4A; border-radius: 0 8px 8px 0; }
+nav.top { margin-bottom: 1.2rem; font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+nav.top a { color: #0E7C7B; font-weight: 600; text-decoration: none; }
+.banner { background: #0e7c7b; color: #fff; padding: .35rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 700; display: inline-block; margin-bottom: .6rem; }
+.banner.oss { background: #1E293B; border: 1px solid #38BDF8; color: #E0F2FE; margin-left: .45rem; }
+.hero-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.callout-oss { background: linear-gradient(135deg, #F0FDFA 0%, #EFF6FF 100%); border: 2px solid #0E7C7B; border-radius: 12px; padding: 1.25rem 1.4rem; margin: 0 0 1.8rem 0; }
+.callout-oss h2 { margin: 0 0 .45rem 0; font-size: 1.22rem; color: #0F172A; }
+.callout-oss p { margin: .35rem 0; color: #1E293B; font-size: .95rem; }
+.section-pill { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .22rem .7rem; border-radius: 999px; margin-bottom: .35rem; }
+.pill-today { background: #DCFCE7; color: #166534; }
+.pill-future { background: #FEF3C7; color: #92400E; }
+.part-head { border-bottom: 2px solid #CBD5E1; padding-bottom: .5rem; margin: 2.1rem 0 1.1rem 0; }
+.part-head h2 { margin: .15rem 0 .25rem 0; font-size: 1.45rem; color: #0F172A; }
+.part-head p { margin: 0; color: #475569; font-size: .95rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.1rem; margin: .9rem 0 1.6rem 0; }
+.pdf-frame { width: 100%; height: 78vh; min-height: 620px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; }
+.wb-thumb { width: 100%; border-radius: 8px; border: 1px solid #CBD5E1; margin: .6rem 0; display: block; }
+.wave-card { border-top: 4px solid #D97706; background: #FFFBEB; }
+.wave-card h3 { color: #78350F; }
+.oss-strip { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+</style></head>
+<body>
+<header><div class="wrap">
+  <span class="banner">VERIFICATION · v1.0-free-hs-launch</span>
+  <h1>SHA-256 Release Verification Manifest</h1>
+  <p>Verify locally with: <code>shasum -a 256 -c SHA256SUMS.txt</code></p>
+</div></header>
+<main>
+<nav class="top"><a href="index.html">&larr; Back to Launch Summary Portal (v1.0-free-hs-launch)</a> <a href="release_notes.html">Release Notes</a> <a href="SHA256SUMS.txt">Download Raw SHA256SUMS.txt</a> <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">GitHub Repo &nearr;</a></nav>
+<article><pre><code>43d16ded7a46d3f44844e8d71b2c4be4ff1eaf998125c44a6403561dd4ecf583  RELEASE_NOTES.md
+bec07b76b59b9c37c004f824f741230c022afe87c73fc95769414200d1a5bf9c  announcement/ANNOUNCEMENT_2026_12_REPO_LAUNCH.md
+5323bc1525cde343d23df2fe43bf70a0f369c70b52d6a6e7df2d95b052517955  announcement/launch_announcement-summary.html
+4842dc5b56caf033609c156119676f0971a338cd184f781cf4822fecab27abab  announcement/launch_announcement-summary.md
+20398b1519ad401a786a84a5f84ccfe14c425d1fcac9dfdf9be1d2a4fb00f1c7  announcement/launch_announcement.html
+6234d904a3baa508fbae18e72efa59ca251d2518ebaa8fb457f7333aff7a808d  audits/SHERLOCK_AUDIT_INDEX.md
+9c7bd4cbcaae6d7bc400a38652ef6e6a024b6abcd7c01e5e981d27e60891d50b  audits/audit_index_preview.html
+1e2dba03428dc2b31f780e0c78ee17cfed5c4a1721d3a17d59ee93aa96706c59  audits/pillar2_audits_preview-summary.html
+7ae2c0d8d6eb44e513dc87b7ebf992d975dfd9f5f8123b7e2c4e200b1519d254  audits/pillar2_audits_preview-summary.md
+5dec72d5083054beef3c6b2c58bcbba9b99533c4fd6e7bd15a4dabe488726f9a  blog/01_why_free_actions_dim6_reveal_the_geometry.md
+ef74a04097655bebfb1f424f0d478703ce00551454e37dccb54bb36f8a07aad2  blog/CantorSliceLift.mp4
+9aa19c013c78cf88bb84c6081b39090ed3d2460f917a76a85fb3e5bf91b7f4a2  blog/CharacterWheelCollapse.mp4
+ffb7af442f910676350ec92d58eb2ce59bc93a2d4a0d766bdadcc566d78d057e  blog/SheetPeelingBalls.mp4
+f4d70ede9e79c1f5d312fc254ee1e5ed271073c6661d6fd1f38928938336e01f  blog/VIDEO_PILOT_EP1_EP7.md
+529bab06a36707f8e7ac52f19eb9dbe6468d6962a065d771627026ab29d2dfa7  blog/part1_free_dim6_geometry-summary.html
+0fc90639dd61ee67e376a6d629570535d53a7305f24c711fe8ebfbcb6a8304f6  blog/part1_free_dim6_geometry-summary.md
+82051b5d6884e3d953d1360db8cbbb3557f89a9cc05b8433bc20c869776711ce  blog/part1_free_dim6_geometry.html
+7b03461c8373d0781d7409b2ceca406f382541286847c76b67a6a01088088097  blog/video_and_manim-summary.html
+fdafbbf52953779a0737135834c6a3ae2f7bbdf7ef8aa44910ca203affd15dec  blog/video_and_manim-summary.md
+8ec3865b5e00f55ee8f469ead7e61d6f1049f4a51e0db5fce108d3e1edbca3d8  blog/video_character_wheel.html
+e2bf5cd57c82f7819da831b2fb674a071c0e196e032b2c9a56309cd4c777120c  blog/video_pilot.html
+d7737448be26358cf68ca6f31ee3c51cde9fa74a93996980de65286f1ef06cf6  blog/video_sheet_peeling.html
+4a93bdc1d65fe226f0c850df8be362c5ebb29e81b671fa2c66d1769aa65f0bd9  docs/AI_DISCLAIMER.md
+4c1eb268d9481caa77e2c6ccadcb88bc215d3e448e603536d85b2cda86e447cb  docs/LEAN4_LEARNING_ROADMAP.md
+0fe229fc83b0743859ce3b04f2e1ed10fbe19f479493820a49545339ff4581f3  docs/ai_disclaimer.html
+9e028394ed9f556b50d5be3d180f5a9db8fb9f26e01713b89c17195d5c06d748  docs/lean4_and_docs-summary.html
+d134b148ad63541d7d8cb64b8a268c37ae25f25aa15a2f7e647a54b81ae63501  docs/lean4_and_docs-summary.md
+799021d08fce66ec3fb2582667ee10cb3a8b2dbd7106a1c76a83e79f48675992  docs/lean4_roadmap.html
+be87f35ac4e6dce5f6f524e61949ae56dda0d5ae53dbf93d169ae8726d474643  docs/lean_spine_README.md
+4c014ec7c6c3f0a27f270007e4907de69ef4eef0b69282f59192b05c0bddc92d  docs/lean_spine_readme.html
+151c921fcc54364d2043f7d9339c39829fecdab328992f0b91dd98c19a42074e  docs/lean_study_README.md
+88774134ff3d6726adeba7945f8ded1c50c6a370a0200baaef2c8f8134504422  docs/lean_study_readme.html
+9493ebfd46ed4357af970324bcfd77f496ef470ee01ea943c372cb7eeadec1e0  index.html
+56cc94108a60f23cd6862eb88c8f2089a49b6c63af405935c4d0438d3bfa1ab3  paper/FreeHS_Comparative_Monograph.pdf
+1530316a9c25f8fe2909c8059d712c1f0bd5023df21dac2dfaebd5487a334fb4  paper/FreeHS_Geometric_Reading_ArXiv.pdf
+0fb690276fc9cd2bfd732f64a6957de58f2d66a7c02877b4d7c9740aa2448e08  paper/arxiv_preprint-summary.html
+16b27c01440e35bfd456c03faa14ad4c69b686517e0aae5821f86c0e79a47dbc  paper/arxiv_preprint-summary.md
+ecd50f7cae76f358b855fb8172f89e1f15adb4b2628d6e0b0087aa8f83695782  paper/arxiv_preprint.html
+a62169c97f99d5dbb8967e4f9fa43330adb9fc988d35684617c656e4abb33ad2  paper/comparative_monograph-summary.html
+ea102227f6090a300fd963432d15931f48967bfe06c4a24af2b2ee234ecc5b26  paper/comparative_monograph-summary.md
+7726337bb22865cf487acdd220d381daea0c871c16b838995fcbb705384764ae  paper/comparative_monograph.html
+bdabc0982b1d34a4f4f4de5916405e3e6d00ea0eff1d88179941bc85e1f6b4d1  release_notes.html
+09266200a8a8ef1c0bf84fdd165a355e57a5adfdbe3baffe2869f8c5829abdd9  rollup_summary.html
+ed336c73bb21a0ee7898417a6ae340c75d324c11af1aa5a19e83b34035a58b7d  seminar/Seminar1_Paths_and_Covering_Tower.pdf
+bbd1875f1a7bebf504f5362a535f3a81224459ee2368a5e839385511d28c83ed  seminar/Seminar4_Dual_Limits_Qi_Fourier_and_Gates.pdf
+96ed3714864fbdf782a6c910198e951c908fa671670d8909f8dc90ec8a19bdc2  seminar/seminar1.html
+cd37a92593505c11f43a9441406912ae59fc24bdd724abcfb8c1804d7016a9da  seminar/seminar4.html
+98c0e773b2071610025900b5719a268388d59e0ee2371a0aca9709ff98bbe8db  seminar/seminars_README.md
+24c78b7a759cb211c97ff260650673e78044b80ee3850d2906c23633d2cf1396  seminar/seminars_readme.html
+9cf88d820fd11eac9f7faef17e2e99ed99931f78b1ecc9a9770adff95e3dcf04  seminar/seminars_suite-summary.html
+f7cb2be7a1ba16e29610517ece8fa2dbadfb1e70b2a060b2f8293f708b387fd0  seminar/seminars_suite-summary.md
+1a561d412931a581bac5a096384606ba9817420929f5132f410bf67992ff4733  serve.py
+7c937a9f67888312b04bc9f1ac196616e9be28bfa21a0f2809f8f5b5b4deb3f7  social/distribution_kit.html
+2f8376a002946a2ab344474c1d76eba34f8b2d78a50bd5456cd8003b1ae7f2c2  social/medium_launch_article.html
+e9450406417c571664b467552990dc72a45c7c1590ac6262fc157d2c6994f801  social/medium_launch_article.md
+990d4c98fe7813682de6baa98586935ed79707f54b3613eb8ef12bd637a0c933  social/social_posts_launch.md
+517a77731052d81f5703d28778f1906834688b3e7dde6a3b44de730cfd8de22a  social/substack_launch_article.html
+1f20afbfca41c9e9aec254092d5945a4031a7c0ae945fed56253cb19d4fe5dc4  social/substack_launch_article.md
+b44e7879c9f5448f309610f011c084cf954adf7430c3b3efb84a1d61a9cae0ea  v1.0-free-hs-launch-rollup-summary.md
+f63635a0ceeaa841b6467dab6c80fb251909c65d731c72bf820c6b228812598e  whiteboards/gallery.html
+fda868943df2b0d95efe858a18cbef9876b4e05bc88d61b7d128ebac36173159  whiteboards/wb00_hilberts5th_launch.jpg
+c544e861e3e3cab2f5f7bfadd9252509d42ae18bf50f76d3789bc464685abcfc  whiteboards/wb01_roadmap_comparing_paths.jpg
+84a64a8699d7fec28ccf9cc9b42d5d133cf1dd293652d8c2c812304084aa1f58  whiteboards/wb02_covering_tower_cantor_slice.jpg
+5c467721bfd01435bcdb3e83deb5cbe84241f0595cbd71922a81f313ee1300ac  whiteboards/wb05_witt_cobordism_3cylinders.jpg
+b065a74259a8fc4ed9bb1f1cb50cba42059915c5d86b85c2ece16c10d0b19e8a  whiteboards/wb07_three_line_qi_fourier_collision.jpg
+cbc463a7fe837af13488c643b92db22b9cb7c587aec7ab906df986b304a6b47d  whiteboards/wb08_six_gates_and_open_frontier.jpg
+dd335f42a91f4d482ced47f6e4b478145669430ce4548ff5e26811c7764bd1c1  whiteboards/whiteboards-pack-summary.html
+11721ec91b8682a293b660defb94c8ce3888267e8343944d982863548f5ce2eb  whiteboards/whiteboards-pack-summary.md
+</code></pre></article>
+</main></body></html>

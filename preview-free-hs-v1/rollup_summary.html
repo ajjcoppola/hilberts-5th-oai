@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roll-Up Collateral Summary Index — Hilbert–Smith Free-HS (v1.0-free-hs-launch)</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #102A43; background: #F8FAFC; margin: 0; line-height: 1.65; }
+header { background: linear-gradient(135deg, #0B192C 0%, #102A43 100%); color: #fff; padding: 2.2rem 1.5rem; border-bottom: 4px solid #0E7C7B; }
+header .wrap { max-width: 1080px; margin: 0 auto; }
+header h1 { margin: 0 0 0.4rem 0; font-size: 1.9rem; }
+header p { margin: 0; color: #CBD5E1; font-size: 1.02rem; }
+main { max-width: 1080px; margin: 2rem auto; padding: 0 1.5rem 3rem 1.5rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; margin: 1.2rem 0 2rem 0; }
+.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.15rem 1.25rem; box-shadow: 0 2px 8px rgba(16,42,67,0.05); }
+.card h3 { margin: 0 0 0.4rem 0; font-size: 1.08rem; color: #102A43; }
+.card p { margin: 0.3rem 0 0.7rem 0; font-size: 0.92rem; color: #334E68; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; background: #E6FFFA; color: #0E7C7B; margin-bottom: 0.45rem; }
+.tag.deferred { background: #FEF3C7; color: #B45309; }
+.btn { display: inline-block; font-size: 0.85rem; font-weight: 600; color: #fff; background: #0E7C7B; padding: 0.36rem 0.72rem; border-radius: 7px; text-decoration: none; margin: 0.2rem 0.3rem 0.2rem 0; }
+.btn.sec { background: #102A43; }
+.btn.amber { background: #D97706; }
+.btn.gh { background: #24292F; border: 1px solid #64748B; }
+.btn.gh:hover { background: #334155; }
+.btn:hover { filter: brightness(1.08); }
+article { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 2rem 2.2rem; box-shadow: 0 2px 10px rgba(16,42,67,0.05); }
+img.hero { width: 100%; border-radius: 10px; border: 1px solid #CBD5E1; margin: 1rem 0; }
+video { width: 100%; border-radius: 10px; border: 1px solid #1E293B; background: #0B192C; margin: 0.8rem 0; }
+table { width: 100%; border-collapse: collapse; margin: 1.1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid #CBD5E1; padding: 0.5rem 0.65rem; text-align: left; }
+th { background: #102A43; color: #fff; }
+tr:nth-child(even) { background: #F8FAFC; }
+pre { background: #0F172A; color: #E2E8F0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+code { background: #EEF2F6; color: #0F172A; padding: 0.1rem 0.32rem; border-radius: 4px; font-size: 0.88em; }
+pre code { background: transparent; color: inherit; padding: 0; }
+blockquote { border-left: 4px solid #0E7C7B; background: #F0FDFA; margin: 1rem 0; padding: 0.65rem 1rem; color: #134E4A; border-radius: 0 8px 8px 0; }
+nav.top { margin-bottom: 1.2rem; font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+nav.top a { color: #0E7C7B; font-weight: 600; text-decoration: none; }
+.banner { background: #0e7c7b; color: #fff; padding: .35rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 700; display: inline-block; margin-bottom: .6rem; }
+.banner.oss { background: #1E293B; border: 1px solid #38BDF8; color: #E0F2FE; margin-left: .45rem; }
+.hero-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.callout-oss { background: linear-gradient(135deg, #F0FDFA 0%, #EFF6FF 100%); border: 2px solid #0E7C7B; border-radius: 12px; padding: 1.25rem 1.4rem; margin: 0 0 1.8rem 0; }
+.callout-oss h2 { margin: 0 0 .45rem 0; font-size: 1.22rem; color: #0F172A; }
+.callout-oss p { margin: .35rem 0; color: #1E293B; font-size: .95rem; }
+.section-pill { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .22rem .7rem; border-radius: 999px; margin-bottom: .35rem; }
+.pill-today { background: #DCFCE7; color: #166534; }
+.pill-future { background: #FEF3C7; color: #92400E; }
+.part-head { border-bottom: 2px solid #CBD5E1; padding-bottom: .5rem; margin: 2.1rem 0 1.1rem 0; }
+.part-head h2 { margin: .15rem 0 .25rem 0; font-size: 1.45rem; color: #0F172A; }
+.part-head p { margin: 0; color: #475569; font-size: .95rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.1rem; margin: .9rem 0 1.6rem 0; }
+.pdf-frame { width: 100%; height: 78vh; min-height: 620px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; }
+.wb-thumb { width: 100%; border-radius: 8px; border: 1px solid #CBD5E1; margin: .6rem 0; display: block; }
+.wave-card { border-top: 4px solid #D97706; background: #FFFBEB; }
+.wave-card h3 { color: #78350F; }
+.oss-strip { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="banner">ROLL-UP SUMMARY INDEX · v1.0-free-hs-launch</span>
+  <h1>Hilbert–Smith Free-HS (v1.0-free-hs-launch) — All 9 Collateral Summaries</h1>
+  <p>Executive roll-up of every released collateral brief — read any item in 30 seconds or jump directly into the full blog, PDF preprint, Lean guide, seminar deck, whiteboard, Manim clip, or Pillar 2 audit preview.</p>
+</div></header>
+<main>
+<nav class="top"><a href="index.html">&larr; Back to Launch Summary Portal (v1.0-free-hs-launch)</a> <a href="v1.0-free-hs-launch-rollup-summary.md">Download Combined Roll-Up Markdown</a> <a href="social/distribution_kit.html">Substack &amp; Social Kit</a> <a href="release_notes.html">Release Notes</a> <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">GitHub Repo &nearr;</a></nav>
+<div class="card-grid"><div class="card"><span class="tag">ITEM 1 OF 9 · 30-SEC SUMMARY</span><h3>Launch Announcement: Reading the 2026 Hilbert–Smith Proofs Geometrically</h3><p>Introduces the newly reorganized two-pillar `hilberts-5th-oai` repository around a geometric topologist&#x27;s core question: *what does the mechanism behind the September/October 2026 Hilbert–Smith preprints (OpenAI and Alex Dabrowski) look like when you restrict on purpose to **free** $p$-adic actions on manifolds of dimension $N \ge 6$?* Launches **Part I today** (Pillar 1 `free-hs/`, `blog/`, and `docs/`) and previews **Part II following next** (Pillar 2 independent audits and the 2027 Substack/YouTube/seminar series).</p><a class="btn" href="announcement/launch_announcement-summary.html">Read Summary</a> <a class="btn sec" href="announcement/launch_announcement.html">Open Full Artifact</a> <a class="btn amber" href="announcement/launch_announcement-summary.md" download>Raw -summary.md</a></div><div class="card"><span class="tag">ITEM 2 OF 9 · 30-SEC SUMMARY</span><h3>Blog Part 1: Why Free Actions in Dimension ≥ 6 Reveal the Geometry</h3><p>Applies George Pólya&#x27;s heuristic—*&quot;is there a cleaner, easier subproblem where the mechanism stands in plain sight?&quot;*—to the 2026 Hilbert–Smith proofs. Walks readers through **why** fixed points in dimension 4 require extra machinery (via the smooth linear $C_p$-rotation on $\mathbb{CP}^2$ with 3 isolated fixed points) and previews the **five elementary geometric moves** that survive once we restrict to free actions on topological manifolds $M^N$ ($N \ge 6$).</p><a class="btn" href="blog/part1_free_dim6_geometry-summary.html">Read Summary</a> <a class="btn sec" href="blog/part1_free_dim6_geometry.html">Open Full Artifact</a> <a class="btn amber" href="blog/part1_free_dim6_geometry-summary.md" download>Raw -summary.md</a></div><div class="card"><span class="tag">ITEM 3 OF 9 · 30-SEC SUMMARY</span><h3>Pillar 1 Preprint: Free p-Adic Manifold Exclusion (18 pp, 10 Figures)</h3><p>Presents a concise, self-contained **18-page geometric reading** of why the $p$-adic integers $\mathbb{Z}_p$ cannot act freely and continuously on a connected topological manifold $M^N$ ($N \ge 6$), conditional on one explicitly isolated Classical Controlled-Surgery Interface (**Interface 7.1, `GeomPoincareTailSpec`**). Eliminates spectral sequences, Balmer–Schlichting Karoubi completion, and cyclotomic polynomials in favor of covering towers, smooth lens pullbacks, ball-by-ball sheet-peeling, three diagonal cylinder cobordisms, and a three-line $Q_i$-subcover Fourier restriction argument.</p><a class="btn" href="paper/arxiv_preprint-summary.html">Read Summary</a> <a class="btn sec" href="paper/arxiv_preprint.html">Open Full Artifact</a> <a class="btn amber" href="paper/arxiv_preprint-summary.md" download>Raw -summary.md</a></div><div class="card"><span class="tag">ITEM 4 OF 9 · 30-SEC SUMMARY</span><h3>Companion Monograph: 5 Paths &amp; 6-Gate Counterexample Stress Test</h3><p>Places our free $N \ge 6$ geometric reading side by side with **Yang (1960)**, **Pardon (2013, 3-manifolds)**, **OpenAI (Sept. 2026)**, and **Dabrowski (Oct. 2026)**, documenting the five-depth Sherlock simplification ledger (`free-hs/DEPTH_LEDGER.md`) and testing every step of the proof against **six concrete adversarial counterexample gates**.</p><a class="btn" href="paper/comparative_monograph-summary.html">Read Summary</a> <a class="btn sec" href="paper/comparative_monograph.html">Open Full Artifact</a> <a class="btn amber" href="paper/comparative_monograph-summary.md" download>Raw -summary.md</a></div><div class="card"><span class="tag">ITEM 5 OF 9 · 30-SEC SUMMARY</span><h3>Docs &amp; Lean 4 Stack: 3-Rung Roadmap, lean-spine (0 sorry) &amp; Workbook</h3><p>Gives working topologists both a **2-second zero-dependency Lean 4.16.0 verification skeleton** (`GeomFreeHS`, 6 modules, `0 sorry`) for every algebraic/arithmetic move in the preprint and a **3-Rung Learning Roadmap** moving smoothly from `lean-spine/` and hands-on `lean-study/` exercises (`Exercises.lean` / `Solutions.lean`) through Mathlib point-set topology (`U1Nowhere1LC.lean`) to auditing Alex Dabrowski&#x27;s 239-module `HSFormal/` certificate.</p><a class="btn" href="docs/lean4_and_docs-summary.html">Read Summary</a> <a class="btn sec" href="docs/lean4_roadmap.html">Open Full Artifact</a> <a class="btn amber" href="docs/lean4_and_docs-summary.md" download>Raw -summary.md</a></div><div class="card"><span class="tag">ITEM 6 OF 9 · 30-SEC SUMMARY</span><h3>4-Part Live &amp; YouTube Seminar Suite (Reveal.js, PDFs &amp; Scripts)</h3><p>Translates the entire free $N \ge 6$ geometric reading into **four 50-minute modular seminar decks** (interactive Reveal.js + KaTeX HTML and standalone 1920×1080 PDFs), each paired with a word-for-word presenter script (`SCRIPT.md`), cross-path comparison tables, 300-DPI geometric whiteboards, and tough audience Q&amp;A prep.</p><a class="btn" href="seminar/seminars_suite-summary.html">Read Summary</a> <a class="btn sec" href="seminar/seminar1.html">Open Full Artifact</a> <a class="btn amber" href="seminar/seminars_suite-summary.md" download>Raw -summary.md</a></div><div class="card"><span class="tag">ITEM 7 OF 9 · 30-SEC SUMMARY</span><h3>Studio Whiteboard Gallery (WB 00, 01, 02, 05, 07, 08)</h3><p>A cohesive studio gallery of **16:9 high-resolution geometric whiteboards** on a warm seminar-board canvas, anchored by our new launch overview board **`wb00_hilberts5th_launch`** alongside the 8 seminar whiteboards (`wb01`–`wb08`). Designed both for slide projection and for direct embedding into Substack, Medium, X, and LinkedIn posts.</p><a class="btn" href="whiteboards/whiteboards-pack-summary.html">Read Summary</a> <a class="btn sec" href="whiteboards/gallery.html">Open Full Artifact</a> <a class="btn amber" href="whiteboards/whiteboards-pack-summary.md" download>Raw -summary.md</a></div><div class="card"><span class="tag">ITEM 8 OF 9 · 30-SEC SUMMARY</span><h3>YouTube Pilot (Ep 1 &amp; Ep 7) + 6 Broadcast 1080p60 Manim Clips</h3><p>Pairs an 80/20 solo video production workflow (Alan&#x27;s real voice + zoomed SVG whiteboards + code-generated **Manim Community v0.22.1** animations) with **6 already-rendered 1080p60 MP4 clips in the repo** (of which **3 ship inside the static portal package**) and shot-by-shot pilot plans for **Episode 7** (*The 3-Line Fourier Argument, ~13 min*) and **Episode 1** (*Five Paths &amp; Why Free $N \ge 6$, ~14 min*).</p><a class="btn" href="blog/video_and_manim-summary.html">Read Summary</a> <a class="btn sec" href="blog/video_character_wheel.html">Open Full Artifact</a> <a class="btn amber" href="blog/video_and_manim-summary.md" download>Raw -summary.md</a></div><div class="card"><span class="tag">ITEM 9 OF 9 · 30-SEC SUMMARY</span><h3>Coming Next (Part II / Wave 1): Pillar 2 Audits of OpenAI &amp; Dabrowski 2026</h3><p>While today&#x27;s launch spotlights **Pillar 1 (`free-hs/`), `blog/`, and `docs/`**, our **Pillar 2 (`audits/`)** files are already open on GitHub and will be featured next in Wave 1. They provide side-by-side Sherlock-mode audits of both 2026 Hilbert–Smith preprints—**OpenAI (Sept. 23, 2026)** and **A. Dabrowski (Oct. 8, 2026 + 49-pp `tail_signatures_expanded.pdf`)**—mapping Dabrowski&#x27;s Foundational Theorem 5.1 directly onto our Interface 7.1 (`GeomPoincareTailSpec`).</p><a class="btn" href="audits/pillar2_audits_preview-summary.html">Read Summary</a> <a class="btn sec" href="audits/audit_index_preview.html">Open Full Artifact</a> <a class="btn amber" href="audits/pillar2_audits_preview-summary.md" download>Raw -summary.md</a></div></div>
+</main></body></html>

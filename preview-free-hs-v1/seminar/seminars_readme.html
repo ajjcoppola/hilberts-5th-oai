@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-Part Seminar &amp; Manim Production Suite — Hilbert–Smith Free-HS (v1.0-free-hs-launch)</title><style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #102A43; background: #F8FAFC; margin: 0; line-height: 1.65; }
+header { background: linear-gradient(135deg, #0B192C 0%, #102A43 100%); color: #fff; padding: 2.2rem 1.5rem; border-bottom: 4px solid #0E7C7B; }
+header .wrap { max-width: 1080px; margin: 0 auto; }
+header h1 { margin: 0 0 0.4rem 0; font-size: 1.9rem; }
+header p { margin: 0; color: #CBD5E1; font-size: 1.02rem; }
+main { max-width: 1080px; margin: 2rem auto; padding: 0 1.5rem 3rem 1.5rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; margin: 1.2rem 0 2rem 0; }
+.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.15rem 1.25rem; box-shadow: 0 2px 8px rgba(16,42,67,0.05); }
+.card h3 { margin: 0 0 0.4rem 0; font-size: 1.08rem; color: #102A43; }
+.card p { margin: 0.3rem 0 0.7rem 0; font-size: 0.92rem; color: #334E68; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; background: #E6FFFA; color: #0E7C7B; margin-bottom: 0.45rem; }
+.tag.deferred { background: #FEF3C7; color: #B45309; }
+.btn { display: inline-block; font-size: 0.85rem; font-weight: 600; color: #fff; background: #0E7C7B; padding: 0.36rem 0.72rem; border-radius: 7px; text-decoration: none; margin: 0.2rem 0.3rem 0.2rem 0; }
+.btn.sec { background: #102A43; }
+.btn.amber { background: #D97706; }
+.btn.gh { background: #24292F; border: 1px solid #64748B; }
+.btn.gh:hover { background: #334155; }
+.btn:hover { filter: brightness(1.08); }
+article { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 2rem 2.2rem; box-shadow: 0 2px 10px rgba(16,42,67,0.05); }
+img.hero { width: 100%; border-radius: 10px; border: 1px solid #CBD5E1; margin: 1rem 0; }
+video { width: 100%; border-radius: 10px; border: 1px solid #1E293B; background: #0B192C; margin: 0.8rem 0; }
+table { width: 100%; border-collapse: collapse; margin: 1.1rem 0; font-size: 0.92rem; }
+th, td { border: 1px solid #CBD5E1; padding: 0.5rem 0.65rem; text-align: left; }
+th { background: #102A43; color: #fff; }
+tr:nth-child(even) { background: #F8FAFC; }
+pre { background: #0F172A; color: #E2E8F0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+code { background: #EEF2F6; color: #0F172A; padding: 0.1rem 0.32rem; border-radius: 4px; font-size: 0.88em; }
+pre code { background: transparent; color: inherit; padding: 0; }
+blockquote { border-left: 4px solid #0E7C7B; background: #F0FDFA; margin: 1rem 0; padding: 0.65rem 1rem; color: #134E4A; border-radius: 0 8px 8px 0; }
+nav.top { margin-bottom: 1.2rem; font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+nav.top a { color: #0E7C7B; font-weight: 600; text-decoration: none; }
+.banner { background: #0e7c7b; color: #fff; padding: .35rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 700; display: inline-block; margin-bottom: .6rem; }
+.banner.oss { background: #1E293B; border: 1px solid #38BDF8; color: #E0F2FE; margin-left: .45rem; }
+.hero-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.callout-oss { background: linear-gradient(135deg, #F0FDFA 0%, #EFF6FF 100%); border: 2px solid #0E7C7B; border-radius: 12px; padding: 1.25rem 1.4rem; margin: 0 0 1.8rem 0; }
+.callout-oss h2 { margin: 0 0 .45rem 0; font-size: 1.22rem; color: #0F172A; }
+.callout-oss p { margin: .35rem 0; color: #1E293B; font-size: .95rem; }
+.section-pill { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .22rem .7rem; border-radius: 999px; margin-bottom: .35rem; }
+.pill-today { background: #DCFCE7; color: #166534; }
+.pill-future { background: #FEF3C7; color: #92400E; }
+.part-head { border-bottom: 2px solid #CBD5E1; padding-bottom: .5rem; margin: 2.1rem 0 1.1rem 0; }
+.part-head h2 { margin: .15rem 0 .25rem 0; font-size: 1.45rem; color: #0F172A; }
+.part-head p { margin: 0; color: #475569; font-size: .95rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.1rem; margin: .9rem 0 1.6rem 0; }
+.pdf-frame { width: 100%; height: 78vh; min-height: 620px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; }
+.wb-thumb { width: 100%; border-radius: 8px; border: 1px solid #CBD5E1; margin: .6rem 0; display: block; }
+.wave-card { border-top: 4px solid #D97706; background: #FFFBEB; }
+.wave-card h3 { color: #78350F; }
+.oss-strip { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="banner">v1.0-free-hs-launch</span>
+  <h1>4-Part Seminar &amp; Manim Production Suite</h1>
+  <p>Interactive Reveal.js decks, 1920x1080 PDFs, speaker scripts &amp; 6 broadcast animations</p>
+</div></header>
+<main>
+<nav class="top"><a href="../index.html">&larr; Back to Launch Summary Portal (v1.0-free-hs-launch)</a> <a href="seminar1.html">Seminar 1 PDF</a> <a href="seminar4.html">Seminar 4 PDF</a> <a href="seminars_README.md">Download Raw Markdown</a> <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">GitHub Repo &nearr;</a></nav>
+<article><h1><code>geom-free-hs-gt6</code> Seminar &amp; YouTube Production Suite (Depth-5 Geometric Edition)</h1>
+<p><strong>Author:</strong> <strong>Alan J. Coppola</strong> (<code>ajjcoppola@gmail.com</code>) <em>(with AI drafting, diagram-code, and verification assistance via Grok Build)</em></p>
+<p><strong>Location:</strong> <a href="https://github.com/ajjcoppola/hilberts-5th-oai/tree/main/free-hs/seminars" target="_blank" rel="noopener"><code>free-hs/seminars/</code></a> on <code>main</code></p>
+<p><strong>Preprint:</strong> <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/arxiv/main.pdf" target="_blank" rel="noopener"><code>../arxiv/main.pdf</code></a> · <strong>Companion monograph:</strong> <a href="../paper/comparative_monograph.html"><code>../paper/main.pdf</code></a> · <strong>Video Pilot Shot List:</strong> <a href="../blog/video_pilot.html"><code>../../blog/VIDEO_PILOT_EP1_EP7.md</code></a></p>
+<hr/>
+<h2>Four-Part Seminar Series (Live 50m + 10m Q&amp;A / 8-Episode YouTube Arc)</h2>
+<p>Every seminar includes an interactive <strong>Reveal.js + KaTeX</strong> deck (press <code>S</code> for presenter notes), a standalone <strong>1920×1080 PDF</strong>, <strong>cross-path comparison tables</strong>, <strong>300-DPI geometric whiteboards</strong>, and a <strong>word-for-word Live &amp; YouTube presenter script</strong> (<code>SCRIPT.md</code>) with Q&amp;A trap banks.</p>
+<table>
+<tr><th>Seminar</th><th>Focus &amp; Key Path-Comparison Tables</th><th>Interactive Deck &amp; PDF</th><th>Word-for-Word Script</th><th>Featured Whiteboards</th></tr>
+<tr><td><strong>Seminar 1</strong></td><td><strong>Five Paths to Hilbert–Smith (1960–2026) &amp; Part I: Covering Towers, Cantor Slices &amp; the Menger Wall</strong>&lt;br/&gt;• <em>Tables:</em> Five paths head-to-head; <code>9d15</code> bug audit vs. Depth-5; 5 sharpness test spaces ($\mu^N$, Walsh, Raymond, $S^3\times\mathbb{R}^{N-3}$, $M^N$)</td><td><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar1-paths-and-covering-tower/index.html" target="_blank" rel="noopener"><code>index.html</code></a> · <a href="../seminar/seminar1.html"><code>PDF</code></a></td><td><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar1-paths-and-covering-tower/SCRIPT.md" target="_blank" rel="noopener"><code>SCRIPT.md</code></a></td><td><code>wb01</code>, <code>wb02</code></td></tr>
+<tr><td><strong>Seminar 2</strong></td><td><strong>The Pullback Hinge &amp; Iterated Sheet-Peeling (Replacing Spectral Sequences)</strong>&lt;br/&gt;• <em>Tables:</em> 4 ways to tame wild $Y$; 4 regimes for $G$-signature vanishing (Hirzebruch vs. cut-first vs. transfer vs. sheet-peeling); 3 nilpotence frameworks</td><td><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar2-pullback-lens-and-sheet-peeling/index.html" target="_blank" rel="noopener"><code>index.html</code></a> · <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar2-pullback-lens-and-sheet-peeling/seminar2-pullback-lens-and-sheet-peeling.pdf" target="_blank" rel="noopener"><code>PDF</code></a></td><td><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar2-pullback-lens-and-sheet-peeling/SCRIPT.md" target="_blank" rel="noopener"><code>SCRIPT.md</code></a></td><td><code>wb03</code>, <code>wb04</code>, <code>wb_ref_cech_mv_staircase</code></td></tr>
+<tr><td><strong>Seminar 3</strong></td><td><strong>Witt Theory in 3 Sentences, the 3-Cylinder Lagrangian $\iota$ &amp; Why Dim 4 Needs Freeness</strong>&lt;br/&gt;• <em>Tables:</em> 5 candidate invariants tested against gates; Dim 3 vs. Dim 4 (linear $C_p$ on $\mathbb{CP}^2$) vs. Dim $N\ge 6$; 3 ways to split idempotent $E$ (OpenAI vs. Dabrowski vs. 3-cyl $\iota$)</td><td><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar3-witt-cobordism-and-3cylinders/index.html" target="_blank" rel="noopener"><code>index.html</code></a> · <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar3-witt-cobordism-and-3cylinders/seminar3-witt-cobordism-and-3cylinders.pdf" target="_blank" rel="noopener"><code>PDF</code></a></td><td><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar3-witt-cobordism-and-3cylinders/SCRIPT.md" target="_blank" rel="noopener"><code>SCRIPT.md</code></a></td><td><code>wb05</code>, <code>wb_ref_subdivision_scale</code></td></tr>
+<tr><td><strong>Seminar 4</strong></td><td><strong>Dual Inverse Limits, the 3-Line $Q_i$-Fourier Restriction, 6-Gate Stress Test &amp; Open Frontiers</strong>&lt;br/&gt;• <em>Tables:</em> Dual inverse limits unified; 4 divisibility engines head-to-head; Final Algebraic-to-Geometric Dictionary; 6-Gate gauntlet + Open Frontiers</td><td><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar4-dual-limits-qi-fourier-and-gates/index.html" target="_blank" rel="noopener"><code>index.html</code></a> · <a href="../seminar/seminar4.html"><code>PDF</code></a></td><td><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/seminar4-dual-limits-qi-fourier-and-gates/SCRIPT.md" target="_blank" rel="noopener"><code>SCRIPT.md</code></a></td><td><code>wb06</code>, <code>wb07</code>, <code>wb08</code></td></tr>
+</table>
+<hr/>
+<h2>AI Video Production Playbook &amp; Rendered Manim Clips</h2>
+<p>See <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/AI_VIDEO_PRODUCTION_GUIDE.md" target="_blank" rel="noopener"><code>AI_VIDEO_PRODUCTION_GUIDE.md</code></a> for:</p>
+<ul>
+<li>Why diffusion image/video AI fails on math diagrams (and our exact 80/20 hybrid stack: Alan&#x27;s real voice + Descript + zoomed SVG whiteboards + targeted <strong>Manim Community</strong> animations).</li>
+<li>Six ready-to-paste <strong>Manim scene blueprints</strong> (<code>CantorSliceLift</code>, <code>CosetBumpToWheel</code>, <code>SheetPeelingBalls</code>, <code>ThreeCylinderIota</code>, <code>MicroscopeGateI0</code>, <code>CharacterWheelCollapse</code>).</li>
+<li>Complete 8-episode YouTube arc, thumbnail concepts, and math-integrity QA checklist.</li>
+</ul>
+<p><strong>All 6 broadcast 1080p60 Manim clips are rendered and visually audited in <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/animations/README.md" target="_blank" rel="noopener"><code>animations/rendered/</code></a>:</strong></p>
+<ul>
+<li><a href="../blog/CantorSliceLift.mp4"><code>CantorSliceLift.mp4</code></a> <em>(16.7 s, 1080p60, 1.9 MB)</em> — Ep 2: Covering tower, Cantor slice $U\times\mathbb{Z}_p \subset \mathbb{R}^N$, Yang contradiction &amp; Menger $\mu^N$ gate.</li>
+<li><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/animations/rendered/CosetBumpToWheel.mp4" target="_blank" rel="noopener"><code>CosetBumpToWheel.mp4</code></a> <em>(15.7 s, 1080p60, 1.8 MB)</em> — Ep 3: Gaussian coset bumps $\to$ rigid $90^\circ$ rotation on $S^{2M-1}$ $\to$ pullback square over $L^{2M-1}(4)$.</li>
+<li><a href="../blog/video_sheet_peeling.html"><code>SheetPeelingBalls.mp4</code></a> <em>(20.8 s, 1080p60, 2.8 MB)</em> — Ep 4: Pullback lens space $L^{2M-1}(p^k)$ geodesic balls peeling off $S^{2M-1}$ across $\Delta_{\mathrm{lens}} &gt; 0$ into zero-diagonal block permutation matrices.</li>
+<li><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/animations/rendered/ThreeCylinderIota.mp4" target="_blank" rel="noopener"><code>ThreeCylinderIota.mp4</code></a> <em>(16.7 s, 1080p60, 2.1 MB)</em> — Ep 6: Reflection $J = 2E - 1$ wave flip, 3 literal cylinder cobordisms ($4\times 2$ Lagrangian $\iota$), non-free 4D fixed-point gate.</li>
+<li><a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/free-hs/seminars/animations/rendered/MicroscopeGateI0.mp4" target="_blank" rel="noopener"><code>MicroscopeGateI0.mp4</code></a> <em>(15.4 s, 1080p60, 2.3 MB)</em> — Ep 7: 2-tier cover, $3\times 3\to 12\times 12$ mesh refinement, coset clouds snapping crisp across Gate $i=i_0$, scale-$0^+$ germ.</li>
+<li><a href="../blog/video_character_wheel.html"><code>CharacterWheelCollapse.mp4</code></a> <em>(23.7 s, 1080p60, 2.8 MB)</em> — Ep 7: 3-Line $Q_i$-Subcover Fourier Restriction ($C_9 \to C_3$, $C_8 \to C_2$ parity fix, finite-stage contradiction $+2$ vs. $p^k \mid \sigma_i$).</li>
+</ul>
+<hr/>
+<h2>Upgraded Geometric Whiteboard Suite (<code>figures/</code>)</h2>
+<p>All 8 new whiteboards (300-DPI PNG + vector SVG) live in <a href="../whiteboards/gallery.html"><code>figures/</code></a> and are rebuilt deterministically via:</p>
+<pre><code>python3 free-hs/seminars/scripts/draw_seminar_whiteboards.py
+python3 free-hs/seminars/scripts/build_geom_seminars.py
+bash free-hs/seminars/scripts/export_seminar_pdfs.sh</code></pre></article>
+</main></body></html>
