@@ -34,7 +34,7 @@ To make that question concrete, I restricted on purpose to **free** actions of *
 
 ## Radical Candor: Three Strict Buckets
 
-1. **Proved unconditionally & machine-checked in `free-hs/lean-spine/` (zero `sorry`, ~2s build):** the algebraic, filtration, three-cylinder Lagrangian, Qᵢ-Fourier, and finite-stage arithmetic collision lemmas.
+1. **Proved unconditionally & machine-checked in `free-hs/lean-spine/` (zero `sorry`, ~2s build):** the algebraic, filtration, three-cylinder Lagrangian, Qᵢ-Fourier, and finite-stage arithmetic collision lemmas. **Not** machine-checked there: Haar integration / Fourier–Haar pullback classifying maps (classical geometry + Interface 7.1).
 2. **Explicitly isolated Classical Controlled-Surgery Interface 7.1 (`GeomPoincareTailSpec`):** shrinking-mesh rational symmetric forms and Witt-invariant equivariant signatures over L²ᴹ⁻¹(pᵏ) are **not** reproved in our preprint or formalized in `lean-spine/`; our audit addendum maps Interface 7.1 directly to Ranicki, Carlsson–Pedersen, and Dabrowski's `tail_signatures_expanded.pdf`.
 3. **Open Frontiers:** replacing that chain-level extraction with a direct geometric cobordism over the lens space, and formalizing Interface 7.1 in Mathlib.
 

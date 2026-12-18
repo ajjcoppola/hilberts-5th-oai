@@ -3,9 +3,10 @@
 *Subtitle:* Stripping away spectral sequences, Karoubi completion, and cyclotomic polynomials on the free high-dimensional case (N ≥ 6) — with 30-second HTML summaries, zero-sorry Lean 4 checks, and whiteboard diagrams.
 
 > **Substack Publishing Checklist (Before Hitting Publish):**
-> 1. Drag and drop the **4 whiteboard JPGs** from `blog/distribution/whiteboards/` at the exact `[EMBED WHITEBOARD ...]` markers below.
-> 2. Confirm the **Static Summary Portal** link (`https://ajjcoppola.github.io/hilberts-5th-oai/`) is live (flipped from preview to public).
-> 3. Copy the published Substack URL into **Medium → Import a Story** (for canonical SEO) and into Post 5 of the X thread and the LinkedIn post.
+> 1. Merge `audit/free-hs-2026-12-18` → `main` and republish GitHub Pages so the portal honesty banner matches this essay (Bucket 1 excludes Haar/pullback).
+> 2. Drag and drop the **4 whiteboard JPGs** from `blog/distribution/whiteboards/` at the exact `[EMBED WHITEBOARD ...]` markers below (`wb00`, `wb01`, `wb05`, `wb07`).
+> 3. Confirm the **Static Summary Portal** link (`https://ajjcoppola.github.io/hilberts-5th-oai/`) shows the corrected honesty banner.
+> 4. Publish this essay, then paste its URL into X Post 5/6 and the LinkedIn post (`[INSERT SUBSTACK URL after publishing]`).
 
 ---
 
@@ -40,7 +41,7 @@ Here is what ships today:
 - **Formal Expository Preprint (18 pages, 10 programmatic whiteboards):** *A Geometric Reading of the Free p-Adic Manifold Exclusion (N ≥ 6)* — traces the five geometric moves from Yang's dimension obstruction on the orbit space, through a two-mode Fourier–Haar pullback to a smooth lens bundle S²ᴹ⁻¹ → L²ᴹ⁻¹(pᵏ), ball-by-ball sheet-peeling over finitely many geodesic balls (νₖˢ = 0, replacing spectral sequences), three diagonal cylinder cobordisms (avoiding Karoubi idempotent completion), and a three-line discrete Fourier divisibility argument that collides with signature +2 at a single finite stage (using exponent k = 2 at p = 2, where 4 ∤ 2).
 - **Companion Comparative Monograph & 6-Gate Counterexamples:** Places this geometric reading beside Yang (1960), Pardon's three-manifold theorem (2013), OpenAI (2026), and Dabrowski (2026), and stress-tests every step against the Menger compactum μᴺ and the smooth Cₚ-rotation on ℂP².
 - **Zero-Dependency Lean 4 Algebraic Skeleton & 3-Rung Learning Workbook:** A 6-module Lean 4.16.0 verification skeleton (`free-hs/lean-spine/`) that compiles in **two seconds with zero `sorry`s**, paired with a hands-on topologist's Lean 4 workbook (`free-hs/lean-study/`), our [3-Rung Lean 4 Learning Roadmap](https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/docs/LEAN4_LEARNING_ROADMAP.md), and three standalone Python numerical checks.
-- **4-Part Seminar Suite & 6 Broadcast 1080p60 Manim Clips:** Interactive Reveal.js + KaTeX slide decks, 1920×1080 PDFs, word-for-word presenter scripts, and rendered animations ready for graduate seminars and our upcoming YouTube pilot episodes.
+- **4-Part Seminar Suite & 6 Broadcast 1080p60 Manim Clips (in-repo; 3 embedded in the static portal package):** Interactive Reveal.js + KaTeX slide decks, 1920×1080 PDFs, word-for-word presenter scripts, and rendered animations ready for graduate seminars and our upcoming YouTube pilot episodes.
 
 ---
 
