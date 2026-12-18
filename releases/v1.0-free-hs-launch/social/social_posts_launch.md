@@ -44,16 +44,16 @@
 
 > Strict honesty boundary — zero overclaiming:
 >
-> 1️⃣ Proved & machine-checked in our 6-file zero-dep Lean 4 skeleton (`free-hs/lean-spine/`, 0 sorry, ~2s build): all algebraic, Lagrangian, Qᵢ-Fourier & arithmetic steps.
+> 1️⃣ Proved & machine-checked in our 6-file zero-dep Lean 4 skeleton (`free-hs/lean-spine/`, 0 sorry, ~2s build): Yang-patch / covering-tower schema, filtration, 3-cylinder Lagrangian, Qᵢ-Fourier & arithmetic collision. Not Lean-checked: Haar / Fourier–Haar pullback maps.
 > 2️⃣ Explicitly isolated as Classical Interface 7.1 (`GeomPoincareTailSpec`): shrinking-mesh controlled surgery & Witt trace (NOT formalized in `lean-spine/`, mapped directly onto Dabrowski's 49-pp expanded exposition).
 > 3️⃣ Open: direct geometric cobordism replacement & Mathlib formalization.
 
 ### Post 5/6 (Links — Substack + Static HTML Summary Portal + GitHub)
 
-> Everything releasing today (Pillar 1 preprint, 10 whiteboards, 4 seminars, 6 Manim clips, Lean 4 learning workbook, and Blog Part 1) has 30-second executive summaries on our static GitHub Pages portal:
+> Everything releasing today (Pillar 1 preprint, 10 whiteboards, 4 seminars, 6 Manim clips in-repo / 3 in the portal package, Lean 4 learning workbook, and Blog Part 1) has 30-second executive summaries on our static GitHub Pages portal:
 >
 > 📄 Static Summary Portal: https://ajjcoppola.github.io/hilberts-5th-oai/
-> ✍️ Substack Launch Essay: [INSERT SUBSTACK URL]
+> ✍️ Substack Launch Essay: [INSERT SUBSTACK URL after publishing]
 > 💻 GitHub Repo: https://github.com/ajjcoppola/hilberts-5th-oai
 
 ### Post 6/6 (What's Next + Open Invitation)
@@ -79,13 +79,13 @@
 > **What we are releasing today (`v1.0-free-hs-launch` — Pillar 1 + Blog + Docs):**
 > • **18-page formal expository preprint** with 10 programmatically rendered whiteboards (no spectral sequences, no Karoubi/Balmer–Schlichting splitting, and a 3-line discrete Fourier divisibility argument replacing cyclotomic polynomials)
 > • **Zero-dependency Lean 4.16.0 algebraic verification skeleton** (`0 sorry`, builds in ~2 seconds) + a **3-Rung Lean 4 Learning Roadmap & workbook** for topologists learning to read Lean certificates
-> • **4-part seminar suite** (Reveal.js + PDFs + scripts) and **6 broadcast 1080p60 Manim animations**
+> • **4-part seminar suite** (Reveal.js + PDFs + scripts) and **6 broadcast 1080p60 Manim animations in-repo** (3 embedded in the static portal package)
 > • **A static HTML Summary Portal on GitHub Pages** with nine 30-second briefs so anyone can scan the project before opening a PDF
 >
-> **Strict Honesty Boundary:** We are not claiming a standalone general proof or a Lean formalization of manifold topology. Everything algebraic/arithmetic is machine-checked in `free-hs/lean-spine/`; the shrinking-mesh controlled-surgery extraction is isolated explicitly as **Interface 7.1 (`GeomPoincareTailSpec`)** and mapped directly to Dabrowski's 49-page expanded exposition (`audits/`, spotlighted next in our rollout alongside our 2027 Substack + YouTube series).
+> **Strict Honesty Boundary:** We are not claiming a standalone general proof or a Lean formalization of manifold topology. The algebraic / filtration / Lagrangian / Qᵢ-Fourier / arithmetic lemmas are machine-checked in `free-hs/lean-spine/` (`0 sorry`); Haar integration and the Fourier–Haar pullback square are **not**. The shrinking-mesh controlled-surgery extraction is isolated explicitly as **Interface 7.1 (`GeomPoincareTailSpec`)** and mapped to Dabrowski's 49-page expanded exposition (`audits/`, spotlighted next alongside our 2027 Substack + YouTube series).
 >
 > 🔗 **30-Second HTML Summary Portal:** https://ajjcoppola.github.io/hilberts-5th-oai/
-> ✍️ **Substack Launch Article:** [INSERT SUBSTACK URL]
+> ✍️ **Substack Launch Article:** [INSERT SUBSTACK URL after publishing]
 > 💻 **GitHub Repository:** https://github.com/ajjcoppola/hilberts-5th-oai
 >
 > Feedback, sharper cobordism ideas for Interface 7.1, Lean workbook critiques, and audit corrections are very welcome — open a GitHub issue or reach out at ajjcoppola@gmail.com.
@@ -107,8 +107,8 @@
 > • 3 diagonal cylinder cobordisms (4×2 free Lagrangian, σ = +2, no Karoubi/BS splitting)
 > • 3-line Qᵢ-subcover Fourier restriction (no cyclotomics; k = 2 gives 4 ∤ 2 at p = 2)
 >
-> Explicitly conditional on Controlled-Surgery Interface 7.1 (`GeomPoincareTailSpec`); algebraic skeleton checked in Lean 4 (`0 sorry`, ~2s build). Pillar 2 audits of both 2026 preprints follow next.
+> Explicitly conditional on Controlled-Surgery Interface 7.1 (`GeomPoincareTailSpec`); algebraic skeleton checked in Lean 4 (`0 sorry`, ~2s build) — not Haar/pullback maps. Pillar 2 audits of both 2026 preprints follow next.
 >
 > 30-sec HTML summaries: https://ajjcoppola.github.io/hilberts-5th-oai/
 > Repo: https://github.com/ajjcoppola/hilberts-5th-oai
-> Substack: [INSERT SUBSTACK URL] `#mathsky` `#topology` `#leanprover`
+> Substack: [INSERT SUBSTACK URL after publishing] `#mathsky` `#topology` `#leanprover`
