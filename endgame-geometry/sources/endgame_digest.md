@@ -322,3 +322,46 @@ Which pictures show an actual space and which only record a controlled or sheaf-
 #### Step 5 Suggestions: the sharper question
 
 Can one construct a geometric representative of even one angular sector whose controlled scalar class realizes the sector charge without using a global sheet choice? The normalized **total** is not yet such a representative.
+
+## Round 4
+
+Source key: [D, expanded manuscript](https://api.github.com/repos/adbrw/HS_proof/contents/tail_signatures_expanded.pdf) and [O, vendored manuscript](https://api.github.com/repos/openai/math/contents/preprints/The-Hilbert-Smith-conjecture-in-every-finite-dimension-September-23-2026/paper.pdf?ref=adc7f1241b42e322a6451854ab7e4b4c146bf78a). Each answer inherits its opening status. “Interface” identifies a dependency, not a claim that either manuscript invokes the free draft's Interface 7.1 by name.
+
+Q1. [DERIVED] D (1.3), p. 4; (12.1)–(12.3), p. 33: G_i acts strictly by left translation on C_i ⊗ ℚ[G_i], not on the chart; C_p acts on detector labels.
+The signature belongs to the extracted nonsingular G_i-form (V_i,b_i) on a finite projective ℚ[G_i]-module, not to this entire sheet complex (Prop. 6.2, pp. 18–19).
+With q_i=|G_i|, 1/q_i enters both the average E_i (12.2) and the split corner q⁻¹rΦr* (12.5), p. 34.
+After forgetting, uΦu* ≃ q φ̂, so the second factor cancels q, leaving the single scalar model m_f ((12.10)–(12.12), pp. 35–36).
+One endpoint after n cuts, orientation corrected, yields total +1 eventually ((15.7)–(15.8), p. 42; (16.1)–(16.2), p. 43).
+By contrast δ_gh/m on m sheets tensored with V has signature m σ(V), hence m for a positive line: scaling alone removes no summands (Remark 7.4, p. 21).
+Interface: normalized splitting, natural localization and Witt extraction, not a point-set action on the surviving projective plane.
+
+Q2. [DERIVED] Yes, for i≥k when G_i=C_{p^i}; more generally replace i by the exponent a_i in |G_i|=p^{a_i}.
+Each half-open arc of width 1/p^k turns contains one point of every μ_{p^k}-orbit in μ_{p^i}, by equal spacing.
+Inflation identifies the quotient dual μ_{p^k} with the characters trivial on Q_i. Their common kernel is Q_i.
+Thus χSign vanishes off Q_i iff λχSign=χSign for every such λ, iff m_i(λχ)=m_i(χ) by uniqueness of the character expansion.
+Every sector therefore sums to σ_i/p^k. D §6.2–Lemma 6.1, pp. 17–18; (7.4), p. 21 uses only k=1 and tests a generator.
+General k needs the free C_{p^k}-detector and compatible support/extraction interface; O (6.12), p. 39 permits any transversal.
+
+Q3. [DERIVED] Neither paper computes a list of individual signed multiplicities from the scalar unit. D (6.2)–(6.3), p. 17; (7.4), p. 21; (16.2), p. 43.
+D defines m_i via the chosen Witt tail; orbit equality and total suffice. If the quotient dual acts transitively, equality fixes every weight; otherwise these equations alone fix only orbit equality and the sum.
+O Lemmas 6.1–2, pp. 35–36 and Def. 6.3, p. 37 define subset classes, not a summable singleton expansion. Thm. 6.8, p. 40 computes the equal rational sector shares 4/m.
+In neither argument does forgetting put the entire mass on the trivial character: forgetting sums all signed weights in D; O uses the partition sum (Prop. 6.4, p. 37).
+
+Q4. [DERIVED] O §2.3, p. 11; §6.1, p. 36: z_A(a) ∈ E_d(S^d)=W_d(𝒯(S^d)), the degree-d triangular Witt group of the real test-sheaf category with shifted Verdier duality.
+A_a=R(aqc)_*ℂ_{S^d} has the sphere orientation pairing α_a with positive real coefficient plane. Localize away a contractible neighborhood of a(y∞).
+Def. 6.3, (6.6)–(6.7), p. 37: z_A lifts [A_a,α_a]+[A_a,α_a(2e_A−1)] in that quotient. No split image or manifold/pseudomanifold sector cycle is supplied.
+Lemma 5.6, p. 32 and Prop. 6.7, p. 39: multiplication by β is a sheaf isometry sending λ to ζ⁻¹λ and e_j to e_{j−1} at h, not a sector bordism.
+Prop. 5.8, pp. 33–34 slides the pinch upstairs and obtains a genuine homotopy h≃D_s a downstairs. Prop. 6.6, pp. 38–39 also uses homotopic projections.
+Props. 6.5–6 and 4.8 transfer equality and cancel s rationally (Thm. 6.8, p. 40). Interface: germ identification Thm. 3.3, integral localization Prop. 4.9, lattice Thm. 4.7.
+
+Q5. [DERIVED] D (1.3), p. 4 and (3.1), p. 8 explicitly choose CP² for its oriented middle form ⟨1⟩, not just its dimension; all control maps ignore that factor.
+Prop. 15.2, p. 42 uses the actual product flag, retaining one CP² after n boundaries. Foundational Thm. 5.1(d), p. 16 and Prop. 6.2, p. 18 use projective L₄ and its Witt comparison.
+At the scalar Witt-group level a finite signed set gives ⊕⟨±1⟩: each opposite pair is metabolic via its diagonal, so signed count +1 gives the same Witt unit (D §3.4, p. 10).
+[OPEN] A degree-zero controlled replacement, an L₀ version of the extraction, or a transverse point model of the actual averaged map is not stated in D. No claim of necessity or equivalence follows.
+
+Q6. [DERIVED] D has two different operations, not a defined “compensated overlap bordism.” Lemma 7.1, pp. 19–20 uses compact patches in T/C_p inside trivializing opens of T→T/C_p.
+Locally c_α(tx)=t c_α(x); on overlaps c_β=d_{βα}c_α for a locally constant base function d_{βα}, since their ratio is invariant.
+The copy index c_α(ℓ_i(b))⁻¹a of (7.2) changes by d_{βα}⁻¹. D (12.1)–(12.2), p. 33 instead pairs A_g globally with right translation R_{g⁻¹} to undo detector rotation.
+The positive permutation tensor τ_i=ℚ[G_i/P_i] defines ν=p id−τ⊗(−) on L_*(𝒜_G(T)), not on an unrestricted representation ring ((7.1), p. 19).
+One global sheet choice would give ν=0. A fixed finite cover of s compact patches gives ν^s=0 by support Mayer–Vietoris (Lemma 7.2, (7.3), p. 20); s is sufficient, not necessarily minimal.
+Interface: Prop. 4.3, pp. 12–13 and Foundational Thm. 5.1, p. 16. The patches used to construct T in §8.4, p. 23 need not be these s patches.

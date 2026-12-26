@@ -360,6 +360,7 @@ Points that correct earlier pictures:
 | One non-effective control radius r_*(T, m) for strict free-sheet duality packages | [DERIVED], conditional |
 | A computable threshold from displacement and mesh | [OPEN] |
 | Geometric (bordism) realisation of the equivariant corner, of one two-patch transition, or of one sector | [OPEN] |
+| The same, written out as a standalone problem with its closed model, no-go observations and test cases: `open-problems/ONE_SECTOR_BORDISM.md` | [OPEN] |
 | Any new theorem about Z_p actions on manifolds | none claimed |
 
 ---

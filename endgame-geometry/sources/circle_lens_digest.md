@@ -371,3 +371,67 @@ Step 5 Suggestions (for round 3):
 - Every fibre of degree prime to p of a hypothetical action contains an invariant non-degenerate continuum. [DERIVED; likely folklore, no reference found]
 - Tower: M′ is a genuine manifold with a free Σ_p action. The E_i are not manifolds. Euler class z_i = 1/p^i, z² = 0 (primary obstruction to a 3-sphere detector). "E_i bound ⇒ σ = 0 at each scale" is KILLED by CP² × S¹.
 - Toric CP²: the three isotropy slopes are Wall's Maslov triple, |σ| = 1, and in the torus-equivariant version the unit sits on the trivial character. [COMPUTED + DERIVED]
+
+---
+
+## Round 3 — corner holonomy
+
+Script: `checks/corner_holonomy_maslov.py` (numpy only, exits 0, prints `ALL CHECKS PASSED`). Question from `open-problems/ONE_SECTOR_BORDISM.md` Problem B′.
+
+## Loop 7 — Are the individual χ-isotypic Wall corner terms regular (independent of χ)?
+
+Step 1 Reflect: (1) the scalar phases give the cyclic-order sign × g′; (2) the scalar phases give 0, because the χ-part of the form is skew; (3) the dependence on χ enters only through the monodromies of the fillings, as a twisted Meyer cocycle; (4) the dependence is a ρ-invariant jump; (5) closing up forces a coboundary; (6) the total is regular only via the index theorem.
+
+Step 2 Distill: test (1) against (2); find the smallest non-regular corner; test (5).
+
+Step 3 Investigate: [W69] p.270 (definition of W and ψ) and p.274 (equivariant version), opened in Round 2. Everything else is computed in the script.
+
+Conventions:
+- V = H₁(Σ₁;C) ⊕ H₁(Σ₂;C) with skew-Hermitian form Φ(x,y) = xᵀ(J ⊕ −J)ȳ, where Σ₂ carries the opposite orientation.
+- Fillings are graphs Γ(uT) = {(x, uTx)}, with |u| = 1 and T ∈ Sp(2g,Z). Each is Lagrangian because uū = 1 and TᵀJT = J.
+- Wall's form is evaluated on the null space of [A|B|C], whose radical contains A∩B + A∩C. The script checks numerically that the form is Hermitian.
+- Sanity checks pass. Random real line triples in R² give |σ| = 1, flip sign under odd permutations, and agree with the closed form sign(Φ(a,b)Φ(b,c)Φ(c,a)). The CP² triple (1,0), (0,1), (1,1) gives ±1.
+
+Step 4 Analysis.
+
+(a) Scalar-phase cylinder model: identically 0 [COMPUTED for g = 1, 2, m = 3, 5, 7, all (g_B, g_C), all χ; DERIVED in general].
+- Proof. Let A = Δ, B = Γ(u), C = Γ(v), with 1, u, v distinct (otherwise W = 0).
+  1. B and C are transverse, so B + C = V and W = A.
+  2. Write a′ = (y,y) = −b′ − c′. Solving gives b′ = (s, us) with s = −y(1−v)/(u−v).
+  3. Hence ψ(x,y) = λ·xᵀJȳ with λ = −(1−ū)·conj((1−v)/(u−v)).
+  4. λ is purely imaginary (checked on 200 samples).
+  5. iJ is Hermitian with eigenvalues ±1, each of multiplicity g.
+  6. So sign(ψ) = 0, i.e. g′ = 0.
+- In words: the χ-part of a cylinder corner is a line triple tensored with the skew form of H₁(Σ). The line triple carries all the cyclic-order information, but the tensor product with a form of signature (g,g) kills it. The cyclic-order cocycle of the phases therefore does not appear. [DERIVED]
+- A common phase on all three fillings never changes the index, because diag(1,u) is unitary and preserves Φ. [COMPUTED, 100 samples; DERIVED]
+
+(b) The smallest non-regular corner [COMPUTED]:
+- Data: g = 1, Z̄ = T² ⊔ T̄², m = 3, T_A = T_B = I, T_C = t = [[1,1],[0,1]] (Dehn twist), e_B = 1, e_C = 0.
+- Then σ_χ = (0, 1, 1) for χ = (1, χ₁, χ₂), i.e. regular − trivial. The same pattern holds for m = 5 and 7.
+- Other examples:
+
+| T_B, T_C | e_B, e_C | m = 3 | m = 5 | m = 7 |
+|---|---|---|---|---|
+| I, t | 1, 0 | 0, 1, 1 | 0, 1, 1, 1, 1 | 0, 1, …, 1 |
+| t, t² | 1, 0 | −1, 1, 1 | −1, 1, 1, 1, 1 | −1, 1, …, 1 |
+| S, S² (S of order 4) | 1, 0 | 2, −2, −2 | 2, 2, −2, −2, 2 | 2, 2, −2, −2, −2, −2, 2 |
+| R, R² (R of order 6) | 0, 1 | 2, 1, 1 | 2, 0, 2, 2, 0 | 2, 2, 0, 2, 2, 0, 2 |
+
+- Every row is symmetric under χ ↔ χ̄, because T is real. The cyclic-order sign is odd under χ ↔ χ̄, so the dependence is NOT the cyclic-order (Euler) cocycle of the phases. [COMPUTED]
+- It is the Meyer cocycle of the U(1,1)-valued monodromies uT, evaluated as Wall(Δ, Γ(a), Γ(ab)) [HEURISTIC identification with Meyer's cocycle; the cocycle identity itself is COMPUTED, see (c)].
+- For unipotent T (Dehn twists), the dependence is a jump between χ = 1 and χ ≠ 1, independent of which χ ≠ 1. This is consistent with a ρ-invariant jump at the eigenvalue 1 [HEURISTIC].
+- For elliptic T (S, R), the dependence follows the position of the phase relative to the eigenvalues of T [COMPUTED pattern; HEURISTIC reading].
+- Answer: individual corner terms are NOT regular in general. They are regular in the pure-phase cylinder model, where they vanish.
+
+(c) Closing up [COMPUTED for G′ = C_m × ⟨R⟩, m = 3, 5, 7; DERIVED in outline].
+- Define c_χ(a,b) := Wall(Δ, Γ(a), Γ(ab)), with a = χ(h)R^j acting on H₁(T²;C).
+- c_χ satisfies the 2-cocycle identity (300 random triples per χ).
+- d_χ = c_χ − c₁ equals δφ_χ exactly, with φ_χ(a) = |G′|⁻¹ Σ_b d_χ(a,b), φ_χ(a⁻¹) = −φ_χ(a), and φ_χ ≠ 0 (e.g. φ_χ(χ₁R) = −2 for m = 3, 5). For a finite group, being a coboundary is automatic, since H²(G′;Q) = 0.
+- Closing up the manifold imposes the cocycle condition on the sheet names: around each loop of the nerve, the relative names e_J multiply to the holonomy of Y → Ȳ.
+- In this model, the χ-dependent part of each corner term is then a coboundary term φ_χ(a) + φ_χ(b) − φ_χ(ab). Each monodromy edge occurs twice, with opposite orientations, so these terms cancel in the total, which is therefore regular.
+- The identification of φ_χ with a ρ-type invariant of the twisted mapping torus (an Atiyah η-type invariant; Atiyah 1987 recalled-not-verified) is [HEURISTIC]. For infinite-order monodromies such as Dehn twists, the existence of φ_χ is not automatic, and the script does not test it.
+- So I could see why the total is regular in the finite-monodromy model, but not why in general. A direct argument would need a ρ-invariant φ_χ defined on the whole holonomy group, with δφ_χ = c_χ − c₁. This is a statement about the twisted Meyer class, not about the cyclic order of the phases.
+
+Step 5 Suggestions: Problem B′ reduces to a sharper question. Is c_χ − c₁ a coboundary on the group of monodromies u·T, with u ∈ μ_m and T ∈ Sp(2g,Z), by a φ_χ that is well defined on the whole group? Two things are needed for this:
+- For g = 1, compute φ_χ on ⟨t⟩ by telescoping and test it against the relations of SL(2,Z) (S⁴ = 1, (ST)³ = S²).
+- If such a φ_χ exists, it is the direct cut-and-paste proof Problem B′ asks for.

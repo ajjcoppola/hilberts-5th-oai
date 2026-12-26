@@ -415,3 +415,22 @@ through Y, back to S^d, with L_d fixed before m.
 
 Verdict. The document survives as an exposition with a research plan. The unifying slogan was too strong and
 is replaced by three separate statements.
+
+## Loop 14 — The one-sector bordism problem as a standalone note
+
+Question. Can restart item 3 (realise one sector, or one two-patch transition, by a bordism) be stated as a
+problem someone could work on?
+
+Outcome. `open-problems/ONE_SECTOR_BORDISM.md`. Four things changed in the writing.
+
+| Item | Status | Content |
+|---|---|---|
+| Closed model | [DERIVED] | Sector = quotient with flat line bundle; in dimension four Ω_4(BC_m) = Z by signature, so the quotient with its covering is bordant to σ copies of CP² with trivial covering; two sectors are compared by gluing two copies of that bordism at the trivial end. |
+| First formulation of the problem (cycle V over the quotient, rotate by bordism, total = unit) | [KILLED] | For closed manifolds over BG the rotation is automatic and the total alone forces the contradiction; a cylinder cannot change holonomy; a full Prüfer sector is not a finite bundle; O's classes live in odd degree over a sphere; D's reduction gives a free residual C_p only. |
+| Problem B (control side) | [OPEN] | On Ranicki–Yamasaki's controlled group of the lens quotient with coefficients Q: every class rationally a multiple of CP² over a point (expected from stability); the comparison with D's sequences and eventual relation is the open part. |
+| Problem B′ (corners with holonomy) | [COMPUTED] + [DERIVED] + [OPEN] | Algebraic graph triples are not regular (two tori, Dehn twist, m = 3: regular minus trivial). The χ-dependent part of the graph cocycle is a coboundary on C_m × Sp(2g, Z) by a splitting argument found in refereeing, conditional on the cocycle identity. Open: reduce an actual closed sheeted decomposition to a closed chain of graph triples. |
+| Problem A (hypothetical side) | [OPEN] | A schema: cycles, comparison map to a torsion-free group with a lattice fixed in advance, a common multiplier, bordisms between neighbours. The definitions are part of the problem. |
+| Routes "average the slices over Haar measure" and "fill Pardon's surface inside U" | [KILLED] | Haar weights do not normalise a signature; the surface generates H_2(U). |
+
+Scripts: `checks/sector_comb.py`, `checks/corner_holonomy_maslov.py`, `checks/make_figure_one_sector.py`.
+Refereeing: `review/skeptic_report.md` Rounds 4, 4b, 4c (19 + 7 items applied; final verdict: fit to circulate as an open-problem note).
