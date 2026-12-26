@@ -361,6 +361,7 @@ Points that correct earlier pictures:
 | A computable threshold from displacement and mesh | [OPEN] |
 | Geometric (bordism) realisation of the equivariant corner, of one two-patch transition, or of one sector | [OPEN] |
 | The same, written out as a standalone problem with its closed model, no-go observations and test cases: `open-problems/ONE_SECTOR_BORDISM.md` | [OPEN] |
+| Study material for all of the above: `LEARNING_PATH.md` and the eight worked modules in `areas/` | study guide, not an argument |
 | Any new theorem about Z_p actions on manifolds | none claimed |
 
 ---

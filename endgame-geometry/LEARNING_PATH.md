@@ -215,7 +215,8 @@ Read.
 - `open-problems/ONE_SECTOR_BORDISM.md` §3, with `fig_one_sector.png`, panels a and b.
 - [Atiyah–Patodi–Singer II](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/aps002.pdf) [opened], §2,
   Thm 2.2 p. 407: twisting by a flat unitary bundle multiplies the signature by the rank.
-- [Crowley–Macko](https://arxiv.org/abs/1002.1917) §2.1 [opened]. Conner–Floyd §§19–20 are RECALLED.
+- [Crowley–Macko](https://arxiv.org/abs/1002.1917) §2.1 [opened]. [Conner–Floyd](https://www.uio.no/studier/emner/matnat/math/MAT9580/v23/documents/conner-floyd-differentiable-periodic-maps-1964.pdf) §§19–20, pp. 50–54
+  [opened]: (19.1) p. 51 identifies oriented principal G-bordism with oriented bordism of BG.
 - Then the manuscript version: `sources/endgame_digest.md` Round 4, Q6, and `fig_storyboard_D.png`.
 
 Do.
@@ -341,9 +342,10 @@ Read. `LOOP_LEDGER.md` Loops 11–13; `review/skeptic_report.md` Round 3; `ENDGA
 
 Do. For each adversary and each of stages 3, 5, 6, 7, name the input that is missing. Then repeat
 Pardon's averaging proof of Newman's theorem for C_p on a ball, replace C_p by Z_p with Haar measure, and
-find the line that no longer holds. Answer [HEURISTIC]: for small displacement the Haar average still has
-local degree one upstairs. Factoring through M/K_i gives a finite-sheeted map M/K_i → M/H, not a finite
-cover M → M/K_i; no integral degree-one input on M/K_i follows, and p is invertible over Q.
+find the line that no longer holds. Answer [HEURISTIC]: for small displacement the Haar average has
+degree one on the isolated test upstairs. For a free H-action it factors through M → M/K_i, with Cantor
+fibres, then the regular p^i-sheeted cover M/K_i → M/H. No integral degree-one test on M/K_i follows, and
+in compatible rational orientations the covering degree p^i is a unit. See `areas/08_padic_orbit_spaces.md`.
 
 You have it when you can take a new proposed argument and say within a page which gate it fails or why
 it passes all six.
@@ -365,3 +367,6 @@ it passes all six.
 
 The first three rows are where pictures come fastest. The fifth and sixth are where the open problems of
 the one-sector note live.
+
+Each of the eight is worked through in `areas/`, one module per area, with a figure, hand examples, a
+check script and the pages opened. Start from `areas/README.md`.

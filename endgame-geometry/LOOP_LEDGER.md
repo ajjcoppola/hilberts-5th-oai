@@ -434,3 +434,28 @@ Outcome. `open-problems/ONE_SECTOR_BORDISM.md`. Four things changed in the writi
 
 Scripts: `checks/sector_comb.py`, `checks/corner_holonomy_maslov.py`, `checks/make_figure_one_sector.py`.
 Refereeing: `review/skeptic_report.md` Rounds 4, 4b, 4c (19 + 7 items applied; final verdict: fit to circulate as an open-problem note).
+
+## Loop 15 — A learning path keyed to the sharper questions
+
+`LEARNING_PATH.md`: ten stages, one per sharper question of Loops 1–14, each with a picture, opened pages,
+hand exercises, a script to compare with, and the area it opens. Refereed for factual errors (Round 5, ten
+replacements applied; one more to Stage 10 in Round 6). A study guide, not an argument.
+
+## Loop 16 — The eight areas, worked
+
+`areas/README.md` and `areas/01`–`08`. One module per area of the learning path's last table, each with a
+figure and a script `checks/areaNN_*.py`. Refereed module by module (Round 6).
+
+| Item | Status | Content |
+|---|---|---|
+| The unit as a corner term | [CLASSICAL] | Slopes (1,0), (0,1), (1,1) on one torus give Wall's correction +1; the triangle of CP² shows the same (01, 02). |
+| Equal weights for closed free actions | [CLASSICAL] | Ω_4(BC_m) ≅ Z by the quotient signature; Conner–Floyd (19.1) p. 51 now opened, upgrading earlier RECALLED citations (04). |
+| Boundary deviations are −ρ | [CLASSICAL] | APS II (2-4), (2-5), (2-12) with signs pinned to the printed formulas; ρ-invariants are not multiplicities (03). |
+| Per-sheet averages lose the comparison | [DERIVED] | Totals 1 and 0 both tend to 0 after division by the sheet count; a band model tends to −1/3 (07). |
+| Small mesh is not control | [COMPUTED] | Banded form with long-range inverse and positive projection decaying like 1/(πd) (05). |
+| Identification of controlled groups with homology over Q | [OPEN] | The opened statements are for R = Z; Problem B(a) still needs the rational case written out (05). |
+| Equal twisted signatures on normal Witt spaces | [DERIVED] | On closed oriented Whitney-stratified normal Witt spaces of dimension 4k, finite-holonomy unitary lines defined on the whole space give the ordinary signature via Banagl–Cappell–Shaneson Thm 1 applied to the underlying real system. This bypasses, does not prove, corner cancellation (06). |
+| Stage 10 wording on the Haar average | [DERIVED] | For a free action M/K_i → M/H is a regular p^i-sheeted cover; the non-cover is M → M/K_i (08). |
+| "Dimension n + 2 means no integral fundamental class" | [KILLED] | Does not follow from dimension alone (08, referee). |
+| Direct cancellation of corner terms from sheeted gluing data | [OPEN] | Unchanged; now the single place the modules point to (README, last paragraph). |
+
