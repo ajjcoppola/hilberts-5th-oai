@@ -1,5 +1,7 @@
 # Lean 4 Learning Workbook (`free-hs/lean-study/`)
 
+> **Work in progress into 2027. No new proof of Hilbert–Smith is claimed.** These exercises illustrate individual algebraic steps, not a formalization of the entire argument.
+
 **Author:** **Alan J. Coppola** *(with AI-assisted exercise scaffolding via Grok Build)*  
 **Toolchain:** Lean `4.16.0` (zero dependencies; builds in ~2 seconds)
 

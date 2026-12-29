@@ -1,5 +1,7 @@
 # Historical Archive (`archive/`)
 
+> **Work in progress into 2027. No new proof of Hilbert–Smith is claimed.** These historical drafts are preserved as written. Their titles and proof language do not describe the present status.
+
 This directory holds collapsed historical drafts and exploratory campaigns preserved for provenance and reference. **Active work lives outside `archive/`** in the two main repository pillars:
 
 - **Pillar 1 (Canonical Free $N \ge 6$ Geometric Reading & Lean 4 Skeleton):** [`../free-hs/`](../free-hs/)

@@ -678,8 +678,8 @@ def write_landing_html(out_path: Path) -> None:
 <header><div class="wrap">
   <span class="banner">RELEASE {RELEASE_TAG} · PILLAR 1 + BLOG + DOCS</span>
   <span class="banner oss">OPEN SOURCE ON GITHUB · STATIC SUMMARY PORTAL</span>
-  <h1>Reading the 2026 Hilbert–Smith Proofs as a Geometric Topologist</h1>
-  <p>Stripping away spectral sequences, Karoubi completion, and cyclotomic polynomials on the cleaner <strong>free high-dimensional case (N &ge; 6)</strong> — with 30-second summaries, zero-<code>sorry</code> Lean 4 checks, whiteboards, seminars, and Manim animations.</p>
+  <h1>Reading Hilbert–Smith as a geometric topologist</h1>
+  <p>I came back to my PhD problem at Binghamton when I read about the two 2026 arguments. Can we start with a ball and its covering sheets and see what the algebra is telling us? We’re looking for geometric realizations, beginning with free actions in dimensions six and higher.</p>
   <div class="hero-actions">
     <a class="btn gh" href="{GITHUB_URL}" target="_blank" rel="noopener">Open GitHub Repository (ajjcoppola/hilberts-5th-oai) &nearr;</a>
     <a class="btn" href="announcement/launch_announcement.html">Read Launch Announcement Blog</a>
@@ -893,6 +893,19 @@ def write_checksums(release_dir: Path) -> int:
         lines.append(f"{digest}  {rel}")
     (release_dir / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n")
     return len(lines)
+
+
+def add_reading_status(folder: Path) -> None:
+    """Keep scope visible on direct links, including seminar and audit pages."""
+    notice = ('<aside aria-label="Research status" style="background:#fff5d9;color:#432f10;'
+              'padding:1rem max(5%,1rem);font:1rem/1.5 system-ui">'
+              '<strong>Work in progress into 2027. We claim no new proof of Hilbert–Smith.</strong> '
+              'Our geometric reading assumes Interface 7.1. The Lean checks cover selected steps only.</aside>')
+    for path in folder.rglob("*.html"):
+        page = path.read_text()
+        if notice not in page:
+            path.write_text(re.sub(r"<body\b[^>]*>", lambda m: m.group() + notice,
+                                   page, count=1, flags=re.I))
 
 
 def main() -> None:
@@ -1149,8 +1162,10 @@ def main() -> None:
     )
     write_serve_script(RELEASE_DIR / "serve.py")
     write_landing_html(RELEASE_DIR / "index.html")
+    add_reading_status(RELEASE_DIR)
     n_files = write_checksums(RELEASE_DIR)
     render_checksums_html(RELEASE_DIR / "SHA256SUMS.txt", RELEASE_DIR / "checksums.html")
+    add_reading_status(RELEASE_DIR)
     print(f"Built {RELEASE_DIR} ({n_files} hashed artifacts + checksums.html)")
 
     if args.archive:

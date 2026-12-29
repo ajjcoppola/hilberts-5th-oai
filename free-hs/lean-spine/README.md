@@ -1,5 +1,7 @@
 # `GeomFreeHS` — Lean 4 Algebraic and Arithmetic Verification Skeleton
 
+> **Work in progress into 2027. No new proof of Hilbert–Smith is claimed.** These checks cover selected algebraic steps, not the geometric input in Interface 7.1.
+
 This standalone, zero-dependency Lean 4.16.0 library machine-checks the **algebraic, filtration, Lagrangian-cobordism, Fourier-periodicity, and arithmetic-germ lemmas** in [`../arxiv/main.pdf`](../arxiv/main.pdf) with **zero `sorry`** and **zero custom axioms**.
 
 ## Honest Scope & Boundary

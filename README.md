@@ -1,4 +1,10 @@
-# Hilbert–Smith Conjecture (2026): Free-Action Geometric Reading & Preprint Audits
+# Reading Hilbert–Smith as a geometric topologist
+
+> **Work in progress, continuing into 2027. We claim no new proof of Hilbert–Smith.** This repository is a record of our reading of the OpenAI and Alex Dabrowski arguments. The release number identifies a collection of study materials, not a completed proof.
+
+I worked on Hilbert–Smith as a graduate student at Binghamton. When I [read the news in October](https://mathoverflow.net/questions/515824/how-to-complete-an-ai-generated-verification-of-an-openai-proof-for-the-hilbert), I wanted to understand the arguments for myself. I wrote about [that first reading](https://ajjcop.substack.com/p/hilberts-5th-and-the-hilbertsmith) and [the geometric questions I’m taking into 2027](https://ajjcop.substack.com/p/reading-the-2026-hilbertsmith-proofs).
+
+The question now is concrete. Can we build a geometric object whose boundary and symmetries realize a step described in algebra? We are starting from first principles with free actions in dimensions six and higher. **Interface 7.1 is assumed here, not proved.** The Lean files check selected algebraic steps. Neither those checks nor our audits verify the entire argument. Older drafts should be read in that light.
 
 **Author:** **Alan J. Coppola** (`ajjcoppola@gmail.com`; Ph.D., SUNY Binghamton, 1980, advisor Louis F. McAuley)  
 **AI assistance disclosure:** AI research tools (Grok, Anthropic, Google, and OpenAI models inside Cursor / Grok Build) assisted with drafting exposition, programmatic whiteboard figures, Python checks, and Lean 4 skeleton verification under the author's continuous mathematical direction and review. See [`docs/AI_DISCLAIMER.md`](docs/AI_DISCLAIMER.md).  
@@ -11,7 +17,7 @@
 This repository concentrates on two tightly linked objectives:
 
 1. **Pillar 1 — Free $p$-Adic Actions on Manifolds ($N \ge 6$) ([`free-hs/`](free-hs/)):**  
-   Finding the cleanest **geometric topologist's proof** on the easier, cleaner free high-dimensional subproblem—removing fixed-point strata and four-dimensional surgery obstructions so covering towers, pullback lens bundles, ball-by-ball sheet-peeling, three-cylinder cobordisms, and $Q_i$-subcover Fourier restriction stand out directly—stated explicitly as conditional on **Classical Controlled-Surgery Interface 7.1 (`GeomPoincareTailSpec`)**, paired with a zero-dependency Lean 4 algebraic verification skeleton, an interactive Lean 4 learning workbook, and a 4-part seminar / YouTube suite.
+   Work from covering spaces and their sheets toward a geometric realization of the algebraic steps. The [study notes](free-hs/README.md) identify the missing geometric input and distinguish it from the calculations we can already check.
 
 2. **Pillar 2 — Sherlock-Mode Audits of the 2026 Hilbert–Smith Preprints ([`audits/`](audits/)):**  
    Independent reverse-verification ledgers, counterexample stress tests, and interface maps for the two major 2026 Hilbert–Smith claims—**OpenAI (Sept. 23, 2026)** and **A. Dabrowski (Oct. 8, 2026)**, including an audit addendum for Dabrowski's 49-page expanded exposition **`tail_signatures_expanded.pdf`** mapping directly onto our Interface 7.1.

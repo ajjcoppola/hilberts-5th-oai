@@ -1,5 +1,7 @@
 # Free $p$-Adic Actions on Manifolds ($N \ge 6$): Geometric Reading (`free-hs/`)
 
+> **Work in progress into 2027. No new proof of Hilbert–Smith is claimed.** We are looking for geometric realizations of the existing arguments. Interface 7.1 remains an assumption here.
+
 **Author:** **Alan J. Coppola** (`ajjcoppola@gmail.com`; Ph.D., SUNY Binghamton, 1980)  
 *(with AI drafting, diagram-code, numerical-check, and Lean-skeleton assistance via Grok Build; see [`../docs/AI_DISCLAIMER.md`](../docs/AI_DISCLAIMER.md))*
 

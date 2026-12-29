@@ -1,5 +1,7 @@
 # Blog & YouTube Companion Series: A Geometric Topologist Reads the 2026 Hilbert–Smith Proofs
 
+> **Work in progress into 2027. No new proof of Hilbert–Smith is claimed.** The essays follow our attempts to understand the geometry of the two 2026 arguments.
+
 **Author:** **Alan J. Coppola** (`ajjcoppola@gmail.com`; Ph.D., SUNY Binghamton, 1980)  
 *(with AI drafting, diagram-code, and Lean verification assistance via Grok Build)*
 
