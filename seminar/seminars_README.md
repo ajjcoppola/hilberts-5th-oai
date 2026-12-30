@@ -1,5 +1,7 @@
 # `geom-free-hs-gt6` Seminar & YouTube Production Suite (Depth-5 Geometric Edition)
 
+> **Work in progress into 2027. No new proof of Hilbert–Smith is claimed.** The talks explore how to picture the argument from first principles. Interface 7.1 is assumed.
+
 **Author:** **Alan J. Coppola** (`ajjcoppola@gmail.com`) *(with AI drafting, diagram-code, and verification assistance via Grok Build)*  
 **Location:** [`free-hs/seminars/`](./) on `main`  
 **Preprint:** [`../arxiv/main.pdf`](../arxiv/main.pdf) · **Companion monograph:** [`../paper/main.pdf`](../paper/main.pdf) · **Video Pilot Shot List:** [`../../blog/VIDEO_PILOT_EP1_EP7.md`](../../blog/VIDEO_PILOT_EP1_EP7.md)

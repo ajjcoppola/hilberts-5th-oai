@@ -56,7 +56,7 @@ nav.top a { color: #0E7C7B; font-weight: 600; text-decoration: none; }
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
-<body>
+<body><aside aria-label="Research status" style="background:#fff5d9;color:#432f10;padding:1rem max(5%,1rem);font:1rem/1.5 system-ui"><strong>Work in progress into 2027. We claim no new proof of Hilbert–Smith.</strong> Our geometric reading assumes Interface 7.1. The Lean checks cover selected steps only.</aside>
 <header><div class="wrap">
   <span class="banner">v1.0-free-hs-launch</span>
   <h1>GeomFreeHS — Lean 4.16.0 Algebraic Verification Skeleton (0 sorry)</h1>
@@ -65,6 +65,7 @@ nav.top a { color: #0E7C7B; font-weight: 600; text-decoration: none; }
 <main>
 <nav class="top"><a href="../index.html">&larr; Back to Launch Summary Portal (v1.0-free-hs-launch)</a> <a href="lean4_roadmap.html">3-Rung Roadmap</a> <a href="lean_study_readme.html">Workbook Guide</a> <a href="lean_spine_README.md">Download Raw Markdown</a> <a href="https://github.com/ajjcoppola/hilberts-5th-oai" target="_blank" rel="noopener">GitHub Repo &nearr;</a></nav>
 <article><h1><code>GeomFreeHS</code> — Lean 4 Algebraic and Arithmetic Verification Skeleton</h1>
+<blockquote><strong>Work in progress into 2027. No new proof of Hilbert–Smith is claimed.</strong> These checks cover selected algebraic steps, not the geometric input in Interface 7.1.</blockquote>
 <p>This standalone, zero-dependency Lean 4.16.0 library machine-checks the <strong>algebraic, filtration, Lagrangian-cobordism, Fourier-periodicity, and arithmetic-germ lemmas</strong> in <a href="https://github.com/ajjcoppola/hilberts-5th-oai/blob/main/arxiv/main.pdf" target="_blank" rel="noopener"><code>../arxiv/main.pdf</code></a> with <strong>zero <code>sorry</code></strong> and <strong>zero custom axioms</strong>.</p>
 <h2>Honest Scope &amp; Boundary</h2>
 <ul>

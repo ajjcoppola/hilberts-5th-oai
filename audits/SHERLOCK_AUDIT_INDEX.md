@@ -1,5 +1,7 @@
 # Sherlock-Mode Audit Index: The 2026 Hilbert–Smith Preprints & Our Free $N \ge 6$ Reading
 
+> **Work in progress into 2027. No new proof of Hilbert–Smith is claimed.** These are reading notes and checks on individual steps, not certification of either preprint.
+
 **Author:** **Alan J. Coppola** (`ajjcoppola@gmail.com`) *(with AI-assisted verification via Grok Build)*
 
 This directory collects independent reverse-verification audits of the two major 2026 preprints claiming the Hilbert–Smith conjecture in every finite dimension, together with a direct interface map to our cleaner **free $N \ge 6$ geometric reading** in [`../free-hs/`](../free-hs/).
